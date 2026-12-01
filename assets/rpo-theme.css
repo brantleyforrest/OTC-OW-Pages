@@ -1,0 +1,266 @@
+/* Styles shared by the RIC tools and Test 2 Practice: the dual and five-view stages, pane
+   badges, the scale label, and small tables. Page-only styles stay in each page. */
+
+/* The stage fills the view box and picks its arrangement from the box's own shape. */
+.rpo-host { container-type: size; }
+
+/* Wide but short windows, such as a 1920x1080 laptop at 150 percent scaling (about 1280 by
+   570 CSS pixels): the stage fills the window below the bar instead of 62 percent of it, so it
+   stays over the small-stage size and keeps the full view. */
+@media (min-width: 1081px) and (max-height: 599px) {
+    .rpo-host.tool-canvas-box {
+        height: max(440px, calc(100vh - var(--nav-h) - 1.5rem));
+        height: max(440px, calc(100svh - var(--nav-h) - 1.5rem));
+    }
+}
+
+.rpo-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.rpo-pane {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #03060c;
+}
+
+.rpo-pane canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.rpo-pane .tool-status { font-size: 0.8rem; padding: 1rem; }
+
+.rpo-badge {
+    position: absolute;
+    top: 0.35rem;
+    left: 0.45rem;
+    padding: 0 0.3rem;
+    border-radius: 3px;
+    background: rgba(6, 11, 20, 0.72);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+}
+.rpo-badge.ric { color: var(--frame-ric); }
+.rpo-badge.eci { color: var(--frame-eci); }
+.rpo-badge.ecef { color: var(--frame-ecef); }
+
+/* "Offsets magnified N×" or "True scale": always visible on the inertial pane. */
+.rpo-scale {
+    position: absolute;
+    left: 0.45rem;
+    bottom: 0.35rem;
+    padding: 0 0.3rem;
+    border-radius: 3px;
+    background: rgba(6, 11, 20, 0.72);
+    color: var(--text-main);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.rpo-note {
+    position: absolute;
+    left: 50%;
+    bottom: 1.8rem;
+    transform: translateX(-50%);
+    max-width: 86%;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(6, 11, 20, 0.82);
+    border: 1px solid var(--border-subtle);
+    color: #fbbf24;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    text-align: center;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* The 3D box's view buttons, and the pane switch used on small stages. */
+.rpo-viewbuttons.segmented,
+.rpo-switch.segmented {
+    position: absolute;
+    z-index: 3;
+    font-size: 0.68rem;
+}
+.rpo-viewbuttons.segmented { top: 0.3rem; right: 0.35rem; }
+.rpo-viewbuttons.segmented button,
+.rpo-switch.segmented button { padding: 0.15rem 0.45rem; font-size: 0.68rem; }
+.rpo-switch.segmented { display: none; top: 0.3rem; right: 0.35rem; }
+
+.rpo-pane + .rpo-pane,
+.rpo-stage > * + * { border-top: 1px solid var(--border-subtle); }
+
+/* ---------- Five-view stage (Tool 1) ----------
+   (owner, 2026-11-17) The inertial pane and the 3D RIC box side by side on top, 62 percent of
+   the height; the three flat panes in a row across the full width below. .rpo-ricside takes no
+   box of its own (display: contents), so the box and the flat panes sit straight in the grid. */
+.rpo-stage.rpo-five {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 62fr) minmax(0, 38fr);
+    grid-template-areas: "eci box" "planes planes";
+}
+.rpo-five .rpo-ricside { display: contents; }
+.rpo-five .rpo-inertial { grid-area: eci; }
+.rpo-five .rpo-box { grid-area: box; border-top: 0; border-left: 1px solid var(--border-subtle); }
+.rpo-five .rpo-planes {
+    grid-area: planes;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    background: #0d1828;
+    border-top: 1px solid var(--border-subtle);
+}
+/* Each flat pane framed on its own, so the 2D planes read apart from the 3D views above. */
+.rpo-five .rpo-planes .rpo-pane {
+    border: 1px solid #2a4266;
+    border-radius: 6px;
+}
+.rpo-five .rpo-planes .rpo-pane + .rpo-pane { border-top: 1px solid #2a4266; border-left: 1px solid #2a4266; }
+
+/* Small stage (phones): the two 3D frames, the inertial pane above the 3D RIC box (owner,
+   2026-11-17), or, from the switch, the RI and RC planes (owner, 2026-11-18). The box's own view
+   buttons are hidden; the box still turns by drag. */
+@container (max-width: 519px), (max-height: 419px) {
+    .rpo-stage.rpo-five {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas: "eci" "box";
+    }
+    .rpo-five .rpo-box { border-left: 0; border-top: 1px solid var(--border-subtle); }
+    .rpo-five .rpo-viewbuttons.segmented { display: none; }
+    .rpo-five .rpo-planes { display: none; }
+    /* A narrow inertial pane: lift its scale bar above the "Offsets magnified" label. */
+    .rpo-five .rpo-inertial .rpo-scalebar { bottom: 1.6rem; }
+    /* The switch (top right): 3D shows the two 3D frames; RI · RC shows the view from the left
+       (radial and in-track) above the view from behind (radial and cross-track). */
+    .rpo-five .rpo-switch.segmented { display: inline-flex; }
+    .rpo-stage.rpo-five[data-show="flat"] { grid-template-rows: minmax(0, 1fr); grid-template-areas: "planes"; }
+    .rpo-five[data-show="flat"] .rpo-inertial,
+    .rpo-five[data-show="flat"] .rpo-box,
+    .rpo-five[data-show="flat"] .rpo-above { display: none; }
+    .rpo-five[data-show="flat"] .rpo-planes {
+        display: grid; border-top: 0;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+/* ---------- Dual stage (Tools 2 to 4, practice) ----------
+   Two RIC panes side by side (the left view twice as wide), and the inertial pane. */
+.rpo-dual .rpo-ric {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.rpo-dual .rpo-ric .rpo-pane + .rpo-pane { border-top: 0; border-left: 1px solid var(--border-subtle); }
+.rpo-dual .rpo-inertial { flex: 1 1 0; }
+.rpo-dual .rpo-second canvas.rpo-hidden { display: none; }
+/* The second pane is narrow, so its 3D view buttons sit at the bottom, clear of the badge. */
+.rpo-dual .rpo-viewbuttons.segmented { top: auto; bottom: 0.3rem; }
+
+@container (min-aspect-ratio: 3/2) {
+    .rpo-dual { flex-direction: row; }
+    .rpo-dual .rpo-ric { flex: 0 0 58%; }
+    .rpo-dual > * + * { border-top: 0; border-left: 1px solid var(--border-subtle); }
+}
+
+@container (max-width: 519px) {
+    .rpo-dual .rpo-switch.segmented { display: inline-flex; }
+    .rpo-dual .rpo-ric { grid-template-columns: minmax(0, 1fr); }
+    .rpo-dual .rpo-ric .rpo-pane { display: none; }
+    .rpo-dual[data-show="left"] .rpo-left,
+    .rpo-dual[data-show="second"] .rpo-second { display: block; }
+}
+
+/* A dual stage that has no inertial pane (some practice views). */
+.rpo-dual.rpo-noinertial .rpo-inertial { display: none; }
+
+/* ---------- Tables ---------- */
+.rpo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+.rpo-table th,
+.rpo-table td {
+    padding: 0.2rem 0.3rem;
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: right;
+    white-space: nowrap;
+}
+.rpo-table th:first-child,
+.rpo-table td:first-child { text-align: left; }
+.rpo-table th { color: var(--text-muted); font-weight: 600; }
+.rpo-table td { font-family: var(--font-mono); }
+.rpo-table tr.hl td { background: rgba(224, 182, 79, 0.12); }
+.rpo-table td.changed { color: var(--accent-gold); }
+
+/* ---------- Scale bars (3D box and inertial pane; the flat panes draw theirs on the canvas) ---------- */
+.rpo-scalebar {
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.35rem;
+    z-index: 2;
+    pointer-events: none;
+    padding: 0.2rem 0.35rem 0.15rem;
+    border-radius: 4px;
+    background: rgba(6, 11, 20, 0.72);
+    font: 600 10px "JetBrains Mono", monospace;
+    line-height: 1.25;
+    color: #e8edf5;
+    text-align: center;
+}
+.rpo-scalebar.left { right: auto; left: 0.4rem; }
+.rpo-scalebar .bar {
+    height: 5px;
+    margin: 0 auto 2px;
+    border: 1.5px solid #f0f4fa;
+    border-top: 0;
+}
+.rpo-scalebar span { font-weight: 400; color: var(--text-muted); }
+
+/* In the dual stage the 3D view buttons sit at the bottom of the second pane: keep the bar above them. */
+.rpo-dual .rpo-second .rpo-scalebar.left { bottom: 2.1rem; }
+
+/* The 3D box's zoomed-out Earth inset (drawn in WebGL; this is its outline and caption). It shows
+   when Earth is out of the box's own view, as the Reference Frame Observatory's RIC view does. */
+.rpo-earthinset {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    border: 1px solid var(--frame-ric);
+    border-radius: 5px;
+}
+.rpo-earthinset span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin-top: 0.15rem;
+    font-size: 0.62rem;
+    line-height: 1.2;
+    color: var(--text-muted);
+    text-align: center;
+    white-space: nowrap;
+}
