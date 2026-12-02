@@ -25,7 +25,7 @@
     const D2R = Math.PI / 180;
     const R2D = 180 / Math.PI;
     const TWO_PI = 2 * Math.PI;
-    const MU_TEX = global.TestReviewMath.course.MU_TEX;
+    const MU_TEX = global.TestReviewMath.otc.MU_TEX;
 
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
     const wrap360 = (deg) => ((deg % 360) + 360) % 360;
@@ -137,7 +137,7 @@
         const periodH = shift / EARTH_DEG_PER_HOUR;
         const P = periodH * 3600;
         const n = TWO_PI / P;
-        const a = Math.cbrt(MU * (P / TWO_PI) ** 2);
+        const a = GT.semimajorAxisFromPeriod(P, MU); // Equation (198), same OTC Constants
         const elliptical = entry.family === 'elliptical';
         const e = elliptical ? eccentricityFor(entry.apsisHours, P) : 0;
         const i = Array.isArray(entry.i) ? pick(entry.i) : entry.i;

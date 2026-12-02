@@ -1,11 +1,8 @@
 # Local Claude Code settings (never commit)
 .claude/
 
-# Ignore all Markdown files except README.md
-*.md
-!README.md
-!readme.md
-!math/SETTINGS-EFFECTS.md
+# Markdown documentation is part of this development repository.
+# Do not ignore MATHEMATICS.md, architecture, module guides or audit reports.
 
 # Microsoft Word documents and lock files
 *.doc
@@ -35,8 +32,14 @@ _server/data/
 _server/deploy/out/
 node_modules/
 
-# Three.js is the one library not committed: scripts/fetch_vendor.py downloads it into
-# vendor/three/, and pages fall back to the CDN without it. vendor/fonts and vendor/katex are committed.
-/vendor/three/
+# Third-party assets in vendor/three/, vendor/fonts/ and vendor/katex/ are committed.
+# Temporary fetch directories only.
 /vendor/*-*/
 /vendor-*/
+
+# Temporary repository update patches
+/*.patch
+
+# Local browser acceptance screenshots and logs
+/browser-acceptance-output/
+__pycache__/

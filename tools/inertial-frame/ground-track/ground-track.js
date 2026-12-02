@@ -1,3 +1,8 @@
+import {modelInputs} from "../../../app/model-inputs.mjs";
+import {LOAD_TIME_MS} from "../../../app/settings.mjs";
+import {getTimeDisplay} from "../../../app/time-display.mjs";
+import {getTrajectory} from "../../../app/trajectory.mjs";
+import {getGroundTrackModel} from "./ground-track-math.js";
 // Ground Track Visualizer
 // A split view of one orbit: in 3D around a turning Earth, and as its ground track on a map.
 // The ground track is the path of the point directly below the satellite. Earth turns under the
@@ -11,26 +16,26 @@
     /* In ground-track-math.js, section groundTrack.                   */
     /* Constants follow the site settings (orbit-settings-panel.js).      */
     /* ================================================================== */
-    const OM = window.OrbitMath;   // its sections follow the constants setting
+    
     let {
         R_E, MU, OMEGA_E, D2R, R2D, TWO_PI, EARTH_DEG_PER_HOUR, CIRCULAR_E, POINTS_PER_ORBIT,
         MAX_PAST_ORBITS, TRACK_POINTS, MARKER_MAX, meanMotion, periodOf, isCircular, isEquatorial,
         orbitBasis, radiusAt, positionAt, nodeRadii, eccentricAnomaly, meanAnomaly,
         shortestTimeBetween, earthTurn, lastAscendingNode, subSatellitePoint,
         computeGroundTrack, longitudeOf, latitudeOf, wrapLongitude
-    } = OM.groundTrack;
-    // The satellite, stored as r and v and kept in step with the sliders (OrbitMath.propagate).
-    let satTrack = OM.propagate.tracker();
+    } = getGroundTrackModel();
+    // The satellite, stored as r and v and kept in step with the sliders (canonical math.propagate).
+    let satTrack = getTrajectory().tracker();
     // Read the math again after the constants setting changes.
     function rebindMath() {
-        satTrack = OM.propagate.tracker();
+        satTrack = getTrajectory().tracker();
         ({
             R_E, MU, OMEGA_E, D2R, R2D, TWO_PI, EARTH_DEG_PER_HOUR, CIRCULAR_E, POINTS_PER_ORBIT,
             MAX_PAST_ORBITS, TRACK_POINTS, MARKER_MAX, meanMotion, periodOf, isCircular, isEquatorial,
             orbitBasis, radiusAt, positionAt, nodeRadii, eccentricAnomaly, meanAnomaly,
             shortestTimeBetween, earthTurn, lastAscendingNode, subSatellitePoint,
             computeGroundTrack, longitudeOf, latitudeOf, wrapLongitude
-        } = OM.groundTrack);
+        } = getGroundTrackModel());
     }
 
     /* ================================================================== */
@@ -109,12 +114,12 @@
         },
         geo: {
             name: 'Geostationary orbit',
-            a: window.OrbitConstants.LESSON.rGeo, e: 0, i: 0, raan: 0, argp: 0, nu: 0,
+            a: modelInputs.LESSON.rGeo, e: 0, i: 0, raan: 0, argp: 0, nu: 0,
             desc: 'One orbit takes one sidereal day and follows the equator, so the track is a single point.'
         },
         geoInclined: {
             name: 'Inclined geosynchronous orbit',
-            a: window.OrbitConstants.LESSON.rGeo, e: 0, i: 30, raan: 0, argp: 0, nu: 0,
+            a: modelInputs.LESSON.rGeo, e: 0, i: 30, raan: 0, argp: 0, nu: 0,
             desc: 'One orbit takes one sidereal day, but the tilt carries the satellite north and south, so the track is a figure eight.'
         },
         sso: {
@@ -977,12 +982,12 @@
     // Earth's orientation. With the start date chosen, Earth is turned as it was at the start date
     // and time (Greenwich mean sidereal time), plus the time the satellite has moved since.
     function startMs() {
-        const set = window.OrbitConstants.Settings.startMs();
-        return set === null ? OM.LOAD_TIME_MS : set;
+        const set = modelInputs.Settings.startMs();
+        return set === null ? LOAD_TIME_MS : set;
     }
     function syncEarth() {
         if (state.earthMode !== 'date') return;
-        const T = OM.time;
+        const T = getTimeDisplay();
         state.theta = ((T.gmst(T.julianDate(startMs())) + earthTurn(state.elapsed)) % TWO_PI + TWO_PI) % TWO_PI;
     }
     function showEarthDate() {

@@ -1,3 +1,4 @@
+import {getRelativeDisplay} from "../app/relative-display.mjs";
 /* Drawing shared by the RIC tools and Test 2 Practice. It never owns time or state:
  * the page works out the motion and passes it in.
  *
@@ -15,11 +16,11 @@
 (function () {
     'use strict';
 
-    // The relative-motion math these views draw with: the page passes its own (OrbitMath
+    // The relative-motion math these views draw with: the page passes its own (canonical math
     // on the tools, TestReviewMath on Test 2 Practice) through RpoViews.useMath.
     let viewMath = null;
     function rpoMath() {
-        return viewMath || (window.OrbitMath && window.OrbitMath.rpo) || (window.TestReviewMath && window.TestReviewMath.rpo);
+        return viewMath || (window.TestReviewMath && window.TestReviewMath.rpo) || getRelativeDisplay();
     }
     function useMath(m) { viewMath = m; }
 

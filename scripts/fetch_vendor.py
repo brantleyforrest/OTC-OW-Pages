@@ -1,18 +1,13 @@
 #!/usr/bin/env python3
-"""Download the site's third-party files into vendor/.
+"""Download pinned third-party assets into vendor/.
 
 Run from anywhere:
-    python scripts/fetch_vendor.py           # Three.js only (vendor/three/, git-ignored)
-    python scripts/fetch_vendor.py --all     # also refresh the fonts and KaTeX (committed)
+    python scripts/fetch_vendor.py                 # pinned Three.js + MIT license
+    python scripts/fetch_vendor.py --verify-three  # offline byte-integrity verification
+    python scripts/fetch_vendor.py --all           # also refresh committed fonts and KaTeX
 
-The site hosts everything itself except Three.js:
-    vendor/fonts/  Inter, JetBrains Mono, and Roboto Condensed, with their licenses. Committed.
-    vendor/katex/  KaTeX script, stylesheet, fonts, and license. Committed.
-    vendor/three/  Three.js module build. Git-ignored: pages load it from here when it exists
-                   and from the CDN otherwise (see assets/vendor.js).
-
-Keep versions in sync with assets/vendor.js. After --all, commit the changes under vendor/fonts
-and vendor/katex.
+Commit vendor/three/ with the other third-party assets after successful verification.
+The pinned release must match vendor/three-pin.json. No network is used by --verify-three.
 """
 
 import base64
@@ -30,11 +25,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VENDOR = ROOT / "vendor"
 
-THREE_VERSION = "0.170.0"
+THREE_PIN = json.loads((VENDOR / "three-pin.json").read_text(encoding="utf-8"))
+THREE_VERSION = THREE_PIN["version"]
 KATEX_VERSION = "0.16.11"
 
-THREE_BASE = f"https://cdn.jsdelivr.net/npm/three@{THREE_VERSION}/build/"
-THREE_ENTRY = "three.module.min.js"
 
 KATEX_BASE = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/dist/"
 KATEX_LICENSE = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/LICENSE"
@@ -80,20 +74,28 @@ def sri(data):
     return "sha384-" + base64.b64encode(hashlib.sha384(data).digest()).decode()
 
 
+def git_blob_sha(data):
+    # Exact release-blob identity, including newline bytes. Not a signature check.
+    return hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
+
+
+def verify_three(out):
+    for name, entry in THREE_PIN["files"].items():
+        data = (out / name).read_bytes()
+        if len(data) != entry["bytes"] or git_blob_sha(data) != entry["gitBlobSha1"]:
+            raise RuntimeError(f"{name} does not match the pinned Three.js release blob.")
+    print(f"Verified Three.js {THREE_VERSION} module and MIT license against release blob identities.")
+
+
 def fetch_three(out):
     print(f"Three.js {THREE_VERSION}")
-    # Follow relative imports (newer Three.js builds split into several files).
-    pending, seen = [THREE_ENTRY], set()
-    import_re = re.compile(rb"""(?:from|import)\s*\(?\s*["'](\./[^"']+)["']""")
-    while pending:
-        name = pending.pop()
-        if name in seen:
-            continue
-        seen.add(name)
-        data = fetch(THREE_BASE + name)
+    # Fetch the exact upstream tag rather than an unversioned URL. Verify all bytes before replacing.
+    for name, entry in THREE_PIN["files"].items():
+        data = fetch(entry["url"])
+        if len(data) != entry["bytes"] or git_blob_sha(data) != entry["gitBlobSha1"]:
+            raise RuntimeError(f"{name} does not match its pinned upstream release; refusing to save.")
         save(out / name, data)
-        for m in import_re.finditer(data):
-            pending.append(m.group(1).decode()[2:])
+    verify_three(out)
 
 
 def fetch_katex(out):
@@ -150,11 +152,15 @@ def replace_folder(name, fill):
 def main():
     everything = "--all" in sys.argv[1:]
     try:
+        if "--verify-three" in sys.argv[1:]:
+            verify_three(VENDOR / "three")
+            return 0
         replace_folder("three", fetch_three)
         if everything:
             replace_folder("katex", fetch_katex)
             replace_folder("fonts", fetch_google_fonts)
             manifest = {
+                "three": THREE_VERSION,
                 "katex": KATEX_VERSION,
                 "fonts": GOOGLE_FONTS_CSS,
                 "downloaded": time.strftime("%Y-%m-%d %H:%M:%S"),

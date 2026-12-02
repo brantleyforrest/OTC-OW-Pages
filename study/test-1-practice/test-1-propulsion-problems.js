@@ -1,3 +1,4 @@
+import {rocketDeltaV,rocketMassRatio,rocketFinalMass,rocketInitialMass,rocketSpecificImpulse,thrustAcceleration,ignitionBurnDuration,ignitionThrust} from '../../math/index.mjs';
 // Propulsion problems for the Test 1 Practice page. Every problem is solved with only three
 // equations, their algebraic rearrangements, and mass accounting (m_i = m_dry + m_p,
 // m_p = m_i - m_f):
@@ -15,7 +16,7 @@
 //   advanced      6.5-7.5  three or four steps, usually all three equations, with constraints
 // Successive problems never repeat a template, and each draws its own spacecraft, engine,
 // numbers, and units. These problems have no 3D view.
-// Load as a classic script, after test-1-rendezvous-problems.js (for its time parser).
+// Load as a native module, after test-1-rendezvous-problems.js (for its time parser).
 (function (global) {
     'use strict';
 
@@ -23,7 +24,13 @@
     const Rendezvous = global.Test1RendezvousProblems;
     const { math, prose, calc, note } = global.PracticeMath;
 
-    const G0 = global.TestReviewMath.course.G0;
+    const G0 = global.TestReviewMath.otc.G0;
+    // Practice uses SI m/s and m/s²; the canonical API uses km/s and km/s².
+    // Equations (157–159), (205–206); ignition estimates are deliberately not
+    // the ideal changing-mass burn duration.
+    const available=(mi,mf,isp)=>1000*rocketDeltaV(mi,mf,isp,G0);
+    const finalMass=(mi,dv,isp)=>rocketFinalMass(mi,dv/1000,isp,G0);
+    const accel=(F,m)=>1000*thrustAcceleration(F,m);
     const ISP = 'I_{\\text{sp}}';
     const ROCKET = `\\Delta V = ${ISP}\\, g_0 \\ln\\!\\left(\\dfrac{m_i}{m_f}\\right)`;
 
@@ -314,8 +321,8 @@
         const v = vehicle(['leo', 'geoRcs', 'electric']);
         const m = v.dry + v.prop;
         const dv = v.electric ? snap(between(1, 5), 0.5) : snap(between(0.5, 8), 0.1);
-        const a = v.F / m;
-        const dt = dv / a;
+        const a = accel(v.F,m);
+        const dt = ignitionBurnDuration(dv/1000,v.F,m);
         const thrust = thrustGiven(v.F);
         const op = pick(v.electric ? ['north-south stationkeeping', 'east-west stationkeeping'] : ['stationkeeping', 'drag-makeup', 'orbit-trim']);
         return {
@@ -335,7 +342,7 @@
     function availableDv() {
         const v = vehicle(['leo', 'geo', 'servicer', 'electric']);
         const mi = v.dry + v.prop;
-        const dv = v.isp * G0 * Math.log(mi / v.dry);
+        const dv = available(mi,v.dry,v.isp);
         return {
             scenario: 'Propellant Gauge Check', difficulty: 4,
             prompt: prose(`Telemetry from ${v.name} shows how much usable propellant is left. Its ${v.engine} has specific impulse $${ISP}$. Find the spacecraft's current mass, then the total $\\Delta V$ it could still deliver if it burned all of the propellant.`),
@@ -357,7 +364,7 @@
         const dv = snap(between(4, 60), 1);
         const dur = durationGiven(60, 900);
         const a = dv / dur.s;
-        const F = m * a;
+        const F = ignitionThrust(dv/1000,dur.s,m);
         const why = pick([
             'so that it reaches the next rendezvous waypoint on schedule',
             'before the spacecraft leaves ground-station contact',
@@ -382,7 +389,7 @@
         const v = vehicle(['leo', 'geo', 'servicer', 'electric']);
         const mi = v.dry + v.prop;
         const dv = v.electric ? snap(between(50, 600), 10) : snap(between(10, 250), 5);
-        const mf = mi / Math.exp(dv / (v.isp * G0));
+        const mf = finalMass(mi,dv,v.isp);
         const mp = mi - mf;
         const op = pick(['an inclination trim', 'an orbit-raising burn', 'a phasing maneuver', 'a relocation burn']);
         return {
@@ -405,7 +412,7 @@
         const m = v.dry + v.prop;
         const thrust = thrustGiven(v.F);
         const dur = durationGiven(v.F >= 100 ? 20 : 60, v.F >= 100 ? 240 : 900);
-        const a = v.F / m;
+        const a = accel(v.F,m);
         const dv = a * dur.s;
         const op = pick(['an orbit-correction burn', 'a collision-avoidance burn', 'a phasing burn']);
         return {
@@ -426,9 +433,9 @@
     function minimumIsp() {
         const v = vehicle(['leo', 'geo', 'servicer', 'electric']);
         const mi = v.dry + v.prop;
-        const dv = snap(v.isp * G0 * Math.log(mi / v.dry) * between(0.9, 1.1), 10);
+        const dv = snap(available(mi,v.dry,v.isp) * between(0.9, 1.1), 10);
         const R = mi / v.dry;
-        const isp = dv / (G0 * Math.log(R));
+        const isp = rocketSpecificImpulse(mi,v.dry,dv/1000,G0);
         return {
             scenario: 'Engine Selection', difficulty: 5,
             prompt: prose(`Engineers are choosing the propulsion system for ${v.name}. Its dry mass is $m_{\\text{dry}}$, its tank holds $m_p$ of propellant, and the mission needs a total $\\Delta V$. Find the mass ratio when the tank is used up, then the minimum specific impulse an engine needs.`),
@@ -451,8 +458,8 @@
     function fullTankBurn() {
         const v = vehicle(['leo', 'geo', 'servicer']);
         const mi = v.dry + v.prop;
-        const dv = v.isp * G0 * Math.log(mi / v.dry);
-        const a0 = v.F / mi;
+        const dv = available(mi,v.dry,v.isp);
+        const a0 = accel(v.F,mi);
         const dt = dv / a0;
         const thrust = thrustGiven(v.F);
         return {
@@ -476,9 +483,9 @@
         const mi = v.dry + v.prop;
         const thrust = thrustGiven(v.F);
         const dur = durationGiven(v.F >= 100 ? 20 : 60, v.F >= 100 ? 240 : 900);
-        const a = v.F / mi;
+        const a = accel(v.F,mi);
         const dv = a * dur.s;
-        const mf = mi / Math.exp(dv / (v.isp * G0));
+        const mf = finalMass(mi,dv,v.isp);
         const mp = mi - mf;
         const op = pick(['a collision-avoidance burn', 'a debris-avoidance burn', 'an evasive burn']);
         return {
@@ -500,12 +507,12 @@
     function burnoutAcceleration() {
         const v = vehicle(['geo', 'servicer', 'electric', 'leo']);
         const mi = v.dry + v.prop;
-        const dvMax = v.isp * G0 * Math.log(mi / v.dry);
+        const dvMax = available(mi,v.dry,v.isp);
         const dv = snap(dvMax * between(0.35, 0.85), v.electric ? 10 : 5);
-        const mf = mi / Math.exp(dv / (v.isp * G0));
+        const mf = finalMass(mi,dv,v.isp);
         const mp = mi - mf;
-        const af = v.F / mf;
-        const a0 = v.F / mi;
+        const af = accel(v.F,mf);
+        const a0 = accel(v.F,mi);
         const thrust = thrustGiven(v.F);
         return {
             scenario: 'Orbit Raising', difficulty: 6,
@@ -528,9 +535,9 @@
         const geo = chance(0.5);
         const v = vehicle(geo ? ['geoRcs'] : ['leo']);
         const dv = geo ? snap(between(9, 15), 0.5) : snap(between(60, 160), 5);
-        const mi = v.dry * Math.exp(dv / (v.isp * G0));
+        const mi = rocketInitialMass(v.dry,dv/1000,v.isp,G0);
         const mp = mi - v.dry;
-        const a0 = v.F / mi;
+        const a0 = accel(v.F,mi);
         const dt = dv / a0;
         const where = geo
             ? 'raise it into a graveyard orbit above the GEO belt'
@@ -555,7 +562,7 @@
     function maximumDryMass() {
         const v = vehicle(['leo', 'geo', 'servicer', 'electric']);
         const dv = v.electric ? snap(between(400, 2000), 50) : snap(between(150, 1200), 25);
-        const R = Math.exp(dv / (v.isp * G0));
+        const R = rocketMassRatio(dv/1000,v.isp,G0);
         const mp = snap(v.dry * (R - 1), 5) || 5;
         const dry = mp / (R - 1);
         const mi = dry + mp;
@@ -588,12 +595,12 @@
         for (let tries = 0; tries < 50; tries++) {
             const v = vehicle(['geoRcs', 'leo', 'electric']);
             const mi = v.dry + v.prop;
-            const dvTotal = v.isp * G0 * Math.log(mi / v.dry);
+            const dvTotal = available(mi,v.dry,v.isp);
             const each = v.electric ? snap(between(1, 5), 0.5) : (v.F >= 10 && v.dry >= 1500 ? snap(between(1.5, 6), 0.5) : snap(between(0.5, 3), 0.1));
             const share = dvTotal / each;
             const n = Math.floor(share);
             if (share - n < 0.03 || share - n > 0.97 || n < 3) continue;
-            const a0 = v.F / mi;
+            const a0 = accel(v.F,mi);
             const dt = each / a0;
             const thrust = thrustGiven(v.F);
             const kind = v.electric ? 'north-south stationkeeping' : v.dry >= 1500 ? 'north-south stationkeeping' : 'drag-makeup';
@@ -623,11 +630,11 @@
         for (let tries = 0; tries < 50; tries++) {
             const v = vehicle(['geo', 'servicer', 'leo']);
             const mi = v.dry + v.prop;
-            const dvAvail = v.isp * G0 * Math.log(mi / v.dry);
+            const dvAvail = available(mi,v.dry,v.isp);
             const outcome = pick(['ok', 'ok', 'propellant', 'time']);
             const dvReq = snap(dvAvail * (outcome === 'propellant' ? between(1.1, 1.5) : between(0.35, 0.85)), dvAvail > 200 ? 5 : 1);
-            const a0 = v.F / mi;
-            const dt = dvReq / a0;
+            const a0 = accel(v.F,mi);
+            const dt = ignitionBurnDuration(dvReq/1000,v.F,mi);
             const limit = limitGiven(dt * (outcome === 'time' ? between(0.4, 0.8) : between(1.3, 2.5)), '\\Delta t_{\\max}');
             const propOk = dvAvail >= dvReq;
             const timeOk = dt <= limit.s;
@@ -674,8 +681,8 @@
         const dv = snap(between(30, 250), 5);
         const op = pick(['relocate along the GEO belt to a new slot', 'raise its orbit to clear a crowded altitude band', 'phase ahead of a planned rendezvous']);
         const side = (sys) => {
-            const mf = mi / Math.exp(dv / (sys.isp * G0));
-            const a0 = sys.F / mi;
+            const mf = finalMass(mi,dv,sys.isp);
+            const a0 = accel(sys.F,mi);
             return { mf, mp: mi - mf, a0, dt: dv / a0, thrust: thrustGiven(sys.F) };
         };
         const A_ = side(chem);
@@ -709,11 +716,11 @@
         const mi = v.dry + v.prop;
         const dv = snap(between(1, 25), 0.5);
         const limit = limitGiven(between(90, 900), '\\Delta t_{\\max}');
-        const mf = mi / Math.exp(dv / (v.isp * G0));
+        const mf = finalMass(mi,dv,v.isp);
         const mp = mi - mf;
         const left = v.prop - mp;
         const a = dv / limit.s;
-        const F = mi * a;
+        const F = ignitionThrust(dv/1000,limit.s,mi);
         return {
             scenario: 'Conjunction Response', difficulty: 7.5,
             prompt: prose(`A conjunction warning gives ${v.name} until $\\Delta t_{\\max}$ from now to complete an avoidance burn of $\\Delta V$, and the burn can start right away. Find the propellant the burn uses, the propellant left afterward, and the minimum thrust that finishes the burn in time (estimated with the mass at ignition).`),
@@ -740,13 +747,14 @@
             const trueMass = v.dry + v.prop;
             const dur = durationGiven(v.F >= 100 ? 30 : 120, v.F >= 100 ? 300 : 1200);
             const dv = snap((v.F / trueMass) * dur.s, 0.01);
-            const mpTrue = trueMass * (1 - Math.exp(-dv / (v.isp * G0 * between(0.94, 1))));
+            const mpTrue = trueMass - finalMass(trueMass,dv,v.isp * between(0.94, 1));
             const mp = snap(mpTrue, 0.01);
             if (mp < 4 || dv < 2) continue;
             const a = dv / dur.s;
             const mi = v.F / a;
             const mf = mi - mp;
-            const isp = dv / (G0 * Math.log(mi / mf));
+            if(!(mf>0&&mf<mi))continue;
+            const isp = rocketSpecificImpulse(mi,mf,dv/1000,G0);
             const thrust = thrustGiven(v.F);
             return {
                 scenario: 'Thruster Performance Check', difficulty: 7.5,
@@ -770,13 +778,13 @@
     function rendezvousWindow() {
         const v = vehicle(['servicer', 'geo']);
         const mi = v.dry + v.prop;
-        const a0 = v.F / mi;
-        const dvAvail = v.isp * G0 * Math.log(mi / v.dry);
+        const a0 = accel(v.F,mi);
+        const dvAvail = available(mi,v.dry,v.isp);
         const window = limitGiven(between(0.15, 0.6) * dvAvail / a0, '\\Delta t_{\\text{window}}');
         const dv = a0 * window.s;
-        const mf = mi / Math.exp(dv / (v.isp * G0));
+        const mf = finalMass(mi,dv,v.isp);
         const mp = mi - mf;
-        const dvLeft = v.isp * G0 * Math.log(mf / v.dry);
+        const dvLeft = available(mf,v.dry,v.isp);
         const thrust = thrustGiven(v.F);
         return {
             scenario: 'Rendezvous Burn Window', difficulty: 7,

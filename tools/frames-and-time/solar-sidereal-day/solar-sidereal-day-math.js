@@ -1,32 +1,25 @@
-// solar-sidereal-day-math.js
-// The Solar vs. Sidereal Day page's own math: solar and sidereal days.
-// It joins OrbitMath like the shared sections, built from the constants the reader chose. Only this
-// page uses it; it moves to math/ if another page comes to need it.
-// No DOM. Load after the math/ files (math/index.js lists them in order).
-(function (global) {
-    'use strict';
+// Tool-local mathematical composition. Reusable scientific relationships are implemented
+// in the canonical math library (see MATHEMATICS.md and its equation-to-source references).
+// Inputs use the selected profile; preserve the tool’s displayed degrees, km, km/s and seconds.
+// The model owns no DOM or rendering; the controller calls its exported functions.
+import * as API from '../../../math/index.mjs';
+import {modelInputs} from '../../../app/model-inputs.mjs';
+import {perProfile} from '../../../app/profile-cache.mjs';
 
-    const OM = global.OrbitMath;
-    if (!OM) throw new Error('solar-sidereal-day-math.js: load math/common.js first');
+export function createEarthRotationModel(C, OC){
+    const D2R = Math.PI / 180;
 
-    /* Solar and sidereal days (Solar vs. Sidereal Day page) --------------------------------------- */
-    OM.define('earthRotation', [], function (C, OC) {
-        const D2R = Math.PI / 180;
+    const periods=API.solarSiderealPeriods(OC.TIME.DAY_S,OC.TIME.TROPICAL_YEAR_DAYS*OC.TIME.DAY_S);
+    const SOLAR_DAY=periods.solarDay,TROPICAL_YEAR=periods.year;
+    const REAL_ORBIT_RATE=periods.orbitalRate/D2R,SIDEREAL_DAY=periods.siderealDay,SPIN_RATE=periods.spinRate/D2R;
+    const EXTRA_ROTATION_PER_DAY=periods.extraRotation/D2R,SOLAR_DAY_ROTATION=360+EXTRA_ROTATION_PER_DAY;
 
-        const SOLAR_DAY = OC.TIME.DAY_S;             // average solar day, s
-        const TROPICAL_YEAR = OC.TIME.TROPICAL_YEAR_DAYS * SOLAR_DAY;  // s
-        const REAL_ORBIT_RATE = 360 / TROPICAL_YEAR; // degrees per second, Earth around the Sun
+    const timeForRotation = (deg) => deg / SPIN_RATE;                  // s
+    const orbitTravelDuring = (seconds) => REAL_ORBIT_RATE * seconds;  // deg
+    return { D2R, SOLAR_DAY, TROPICAL_YEAR, REAL_ORBIT_RATE, SIDEREAL_DAY, SPIN_RATE, SOLAR_DAY_ROTATION, EXTRA_ROTATION_PER_DAY, timeForRotation, orbitTravelDuring };
+}
+export const getEarthRotationModel=perProfile(C=>createEarthRotationModel(C,modelInputs));
 
-        // In one solar day Earth spins 360 deg plus the angle it moved along its orbit.
-        const SIDEREAL_DAY = 360 / (360 / SOLAR_DAY + REAL_ORBIT_RATE); // s
-        const SPIN_RATE = 360 / SIDEREAL_DAY;        // degrees per second
 
-        // Spin needed for the Sun to return to the same place in the sky.
-        const SOLAR_DAY_ROTATION = 360 * SPIN_RATE / (SPIN_RATE - REAL_ORBIT_RATE); // deg
-        const EXTRA_ROTATION_PER_DAY = SOLAR_DAY_ROTATION - 360;                     // deg
-
-        const timeForRotation = (deg) => deg / SPIN_RATE;                  // s
-        const orbitTravelDuring = (seconds) => REAL_ORBIT_RATE * seconds;  // deg
-        return { D2R, SOLAR_DAY, TROPICAL_YEAR, REAL_ORBIT_RATE, SIDEREAL_DAY, SPIN_RATE, SOLAR_DAY_ROTATION, EXTRA_ROTATION_PER_DAY, timeForRotation, orbitTravelDuring };
-    });
-})(typeof window !== 'undefined' ? window : globalThis);
+// Mathematical relationships used by this tool (MATHEMATICS.md, stable equation IDs):
+// CEL-001: Equation (174); see the traceability matrix for exact source ranges.

@@ -1,3 +1,4 @@
+import {getPerturbationModel} from "./perturbations-math.js";
 // Perturbations Explorer. Each mode shows one perturbation from the lesson "Perturbations & Orbit Types":
 // a gray ghost of the two-body orbit, fixed at its starting state, and a colored orbit that actually changes.
 //
@@ -16,9 +17,9 @@
     const Kit = window.ToolKit;
     // Physics from perturbations-math.js (section perturbation), on the constants the site's
     // settings choose.
-    let M = window.OrbitMath.perturbation;
+    let M = getPerturbationModel();
     // Read the math again after the constants setting changes.
-    function rebindMath() { M = window.OrbitMath.perturbation; }
+    function rebindMath() { M = getPerturbationModel(); }
     // A constant as the text prints it, digits grouped by thousands.
     const groupDigits = (x, sep) => {
         const [whole, frac] = String(x).split('.');
@@ -130,7 +131,7 @@
         if (Math.abs(w) < 0.05 || Math.abs(Math.abs(w) - 180) < 0.05) return `${Math.abs(w).toFixed(1)}°`;
         return `${Math.abs(w).toFixed(1)}° ${w > 0 ? 'E' : 'W'}`;
     }
-    const lonName = (deg) => `${Math.abs(deg)}° ${deg >= 0 ? 'E' : 'W'}`;
+    const lonName = (deg) => `${Number(Math.abs(deg).toFixed(3))}° ${deg >= 0 ? 'E' : 'W'}`;
     const setText = (el, text) => {
         if (el.textContent !== text) el.textContent = text;
     };
@@ -967,22 +968,27 @@
         const s = { lon0: 30, sim: { lon: 30 * D2R, rate: 0 }, t: 0, hold: false, dv: 0, offsetMin: 0, offsetMax: 0 };
         const lonVec = (deg, r, target = new THREE.Vector3()) => target.set(r * Math.cos(deg * D2R), r * Math.sin(deg * D2R), 0);
 
+        // All equilibrium geometry shares the active phase; rotate the original geometry
+        // on profile changes rather than leaving static OTC wedges and axes behind.
+        const equilibriumGroup = new THREE.Group();
+        group.add(equilibriumGroup);
+        const initialPhase = M.LON22;
         // Orange slices: mass excess on the long axis, mass deficit on the short axis.
-        for (const [center, color] of [[-15, '#fb923c'], [165, '#fb923c'], [75, '#60a5fa'], [-105, '#60a5fa']]) {
+        for (const [center, color] of [...M.UNSTABLE_LON.map(lon => [lon, '#fb923c']), ...M.STABLE_LON.map(lon => [lon, '#60a5fa'])]) {
             const slice = new THREE.Mesh(
                 new THREE.RingGeometry(1.02, GEO_DRAW, 48, 1, (center - 45) * D2R, 90 * D2R),
                 new THREE.MeshBasicMaterial({ color: hex(color), transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false })
             );
-            group.add(slice);
+            equilibriumGroup.add(slice);
         }
-        const axisLine = (deg, color) => group.add(new THREE.Line(
+        const axisLine = (deg, color) => equilibriumGroup.add(new THREE.Line(
             new THREE.BufferGeometry().setFromPoints([lonVec(deg, GEO_DRAW * 1.12), lonVec(deg + 180, GEO_DRAW * 1.12)]),
             new THREE.LineBasicMaterial({ color: hex(color), transparent: true, opacity: 0.6 })
         ));
-        axisLine(-15, COLOR.j22);
-        axisLine(75, '#60a5fa');
-        const longLabel = { label: layer.add(`<span style="color:${COLOR.j22}">Long axis</span>`, { rank: 3, optional: true }), point: lonVec(165, GEO_DRAW * 1.12) };
-        const shortLabel = { label: layer.add('<span style="color:#60a5fa">Short axis</span>', { rank: 3, optional: true }), point: lonVec(-105, GEO_DRAW * 1.12) };
+        axisLine(M.UNSTABLE_LON[0], COLOR.j22);
+        axisLine(M.STABLE_LON[0], '#60a5fa');
+        const longLabel = { label: layer.add(`<span style="color:${COLOR.j22}">Long axis</span>`, { rank: 3, optional: true }), point: lonVec(M.UNSTABLE_LON[1], GEO_DRAW * 1.12) };
+        const shortLabel = { label: layer.add('<span style="color:#60a5fa">Short axis</span>', { rank: 3, optional: true }), point: lonVec(M.STABLE_LON[1], GEO_DRAW * 1.12) };
 
         const geoRing = new THREE.Mesh(new THREE.TorusGeometry(GEO_DRAW, 0.008, 6, 240), new THREE.MeshBasicMaterial({ color: hex(COLOR.j22), transparent: true, opacity: 0.55 }));
         group.add(geoRing);
@@ -991,8 +997,8 @@
         for (const lon of M.STABLE_LON) {
             const m = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.014, 8, 32), new THREE.MeshBasicMaterial({ color: hex(COLOR.stable) }));
             lonVec(lon, GEO_DRAW, m.position);
-            group.add(m);
-            markers.push({ point: m.position, label: layer.add(`<b style="color:${COLOR.stable}">Stable</b><span class="hint">${lonName(lon)}</span>`, { rank: 2, optional: true }) });
+            equilibriumGroup.add(m);
+            markers.push({ object: m, kind: "stable", label: layer.add(`<b style="color:${COLOR.stable}">Stable</b><span class="hint">${lonName(lon)}</span>`, { rank: 2, optional: true }) });
         }
         for (const lon of M.UNSTABLE_LON) {
             const x = new THREE.Group();
@@ -1002,8 +1008,20 @@
                 x.add(bar);
             }
             lonVec(lon, GEO_DRAW, x.position);
-            group.add(x);
-            markers.push({ point: x.position, label: layer.add(`<b style="color:${COLOR.unstable}">Unstable</b><span class="hint">${lonName(lon)}</span>`, { rank: 2, optional: true }) });
+            equilibriumGroup.add(x);
+            markers.push({ object: x, kind: "unstable", label: layer.add(`<b style="color:${COLOR.unstable}">Unstable</b><span class="hint">${lonName(lon)}</span>`, { rank: 2, optional: true }) });
+        }
+
+        function refreshEquilibria() {
+            equilibriumGroup.rotation.z = (M.LON22 - initialPhase) * D2R;
+            lonVec(M.UNSTABLE_LON[1], GEO_DRAW * 1.12, longLabel.point);
+            lonVec(M.STABLE_LON[1], GEO_DRAW * 1.12, shortLabel.point);
+            let si = 0, ui = 0;
+            for (const marker of markers) {
+                const stable = marker.kind === 'stable';
+                const lon = stable ? M.STABLE_LON[si++] : M.UNSTABLE_LON[ui++];
+                setLabel(marker.label, `<b style="color:${stable ? COLOR.stable : COLOR.unstable}">${stable ? 'Stable' : 'Unstable'}</b><span class="hint">${lonName(lon)}</span>`);
+            }
         }
 
         const swing = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: hex(COLOR.j22), transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
@@ -1054,6 +1072,7 @@
             chartTitle: 'Drift Potential W(λ)',
             lightDirection: () => [0.3, -0.4, 1],
             rebuild() {
+                refreshEquilibria();
                 s.sim = { lon: startLon() * D2R, rate: 0 };
                 s.t = 0;
                 s.dv = 0;
@@ -1121,7 +1140,7 @@
                 }
                 setLabel(satelliteLabel, `<b>GEO satellite</b><span class="hint">over ${formatLon(lonDeg())}</span>`);
                 showAt(satelliteLabel, satellite);
-                for (const m of markers) showLabel(m.label, m.point);
+                for (const m of markers) showAt(m.label, m.object);
                 if (startDot.visible) showAt(startLabel, startDot);
                 showLabel(longLabel.label, longLabel.point);
                 showLabel(shortLabel.label, shortLabel.point);

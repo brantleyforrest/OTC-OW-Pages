@@ -19,7 +19,7 @@
 
     const { math, prose, calc, note, rule, column } = global.PracticeMath;
     const D2R = Math.PI / 180;
-    const R_EARTH = global.TestReviewMath.course.R_EARTH;
+    const R_EARTH = global.TestReviewMath.otc.R_EARTH;
     const MIN_PERIGEE = 6578;               // Perigee at least 200 km up
 
     // The kinds of orbit, and how often each comes up
@@ -93,11 +93,9 @@
     };
 
     function direction(m) {
-        if (m.equatorial) return [clean(Math.cos(m.L * D2R)), clean(Math.sin(m.L * D2R)), 0];
-        const [cO, sO] = [Math.cos(m.raan * D2R), Math.sin(m.raan * D2R)];
-        const [cu, su] = [Math.cos(m.u * D2R), Math.sin(m.u * D2R)];
-        const [ci, si] = [Math.cos(m.i * D2R), Math.sin(m.i * D2R)];
-        return [clean(cO * cu - sO * su * ci), clean(sO * cu + cO * su * ci), clean(su * si)];
+        // Equations (30), (46–48): same unit radial direction; preserve exact-axis cleaning.
+        const geometry=global.TestReviewMath.groundTrack.circularOrbitGeometry;
+        return (m.equatorial?geometry(1,0,0,m.L*D2R):geometry(1,m.i*D2R,m.raan*D2R,m.u*D2R)).r.map(clean);
     }
 
     function boxesFor(m) {

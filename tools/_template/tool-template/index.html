@@ -142,40 +142,28 @@
     <script>
         (function () {
             const t = Date.now();
-            [
-                '../../../assets/vendor.js',
-                '../../../assets/tool-kit.js',
-                // Orbital math: every constant and the shared formulas (math/index.js lists them in
-                // this order), then the Model settings badge and panel.
-                '../../../math/constants/shared.js',
-                '../../../math/constants/course.js',
-                '../../../math/constants/wgs84.js',
-                '../../../math/propagation/solvers.js',
-                '../../../math/settings.js',
-                '../../../math/common.js',
-                '../../../math/time.js',
-                '../../../math/elements.js',
-                '../../../math/propagation/kepler.js',
-                '../../../math/propagation/perturbations.js',
-                '../../../math/propagation/cowell.js',
-                '../../../math/propagation/propagate.js',
-                '../../../math/relative-motion/cw.js',
-                '../../../math/relative-motion/exact.js',
-                '../../../math/relative-motion/rpo.js',
-                // The tool's own math, if it has any (delete the line and the file if not).
-                'tool-template-math.js',
-                '../../../assets/orbit-settings-panel.js',
-                'tool-template-2d.js'
-                // For a 3D tool, uncomment:
-                // '../../../assets/earth-land.js',
-                // '../../../assets/earth-scene.js',
-                // 'tool-template-3d.js'
-            ].forEach(function (src) {
-                const s = document.createElement('script');
-                s.src = src + '?t=' + t;
-                s.async = false;
-                document.body.appendChild(s);
-            });
+            import('../../../app/load-page.mjs').then(({loadPage}) => loadPage([
+    [
+        "../../../assets/vendor.js",
+        "classic"
+    ],
+    [
+        "../../../assets/tool-kit.js",
+        "classic"
+    ],
+    [
+        "tool-template-math.js",
+        "module"
+    ],
+    [
+        "../../../assets/orbit-settings-panel.js",
+        "module"
+    ],
+    [
+        "tool-template-2d.js",
+        "module"
+    ]
+], document.baseURI, t)).catch(console.error);
         })();
     </script>
 </body>

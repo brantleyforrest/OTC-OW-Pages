@@ -1,9 +1,13 @@
+import {orbitalPlaneAngle} from "../../../math/index.mjs";
+import {modelInputs} from "../../../app/model-inputs.mjs";
+import {getOrbitDisplay} from "../../../app/orbit-display.mjs";
+import {getRelativeDisplay} from "../../../app/relative-display.mjs";
 // Relative Motion Explorer. Three ways to set the same motion of chase relative to the target:
 //  - Set COEs: the target's classical orbital elements and chase's differences from them. Both
-//    spacecraft fly their own two-body orbits (the exact model, OrbitMath.rpo.relativeState), so the
+//    spacecraft fly their own two-body orbits (the exact model, canonical math.rpo.relativeState), so the
 //    target's orbit may be eccentric (Advanced only).
 //  - Set RMOEs: the six relative motion orbital elements, with sliders (the course model, the CW
-//    solution in OrbitMath.rpo.stateFromRmoe; needs a circular target).
+//    solution in canonical math.rpo.stateFromRmoe; needs a circular target).
 //  - Set Position and Velocity: chase's RIC state at epoch, with each RMOE worked from it.
 // Switching modes keeps the motion. CW always starts from chase's position and velocity: the RMOEs
 // are rmoeFromState of chase's relative state at epoch (on CW's straight axes), and from RMOEs chase's
@@ -16,11 +20,11 @@
 
     const $ = id => document.getElementById(id);
     // Relative-motion math from ../../math/relative-motion/rpo.js (section rpo), on the constants the site's
-    // settings choose; RpoViews reads OrbitMath.rpo itself.
+    // settings choose; RpoViews reads canonical math.rpo itself.
     const Kit = window.ToolKit, V = window.RpoViews;
-    let M = window.OrbitMath.rpo;
+    let M = getRelativeDisplay();
     // Read the math again after the constants setting changes.
-    function rebindMath() { M = window.OrbitMath.rpo; }
+    function rebindMath() { M = getRelativeDisplay(); }
 
     /* ---------- Data tables ----------
      * TARGETS: the three target orbits (the Target buttons). RANGES: RMOE slider [min, max, step]
@@ -31,7 +35,7 @@
      * numbers are for GEO; the other targets scale them.
      * Add a preset by adding one row. */
     const TARGETS = {
-        geo: { a: window.OrbitConstants.LESSON.rGeo, e: 0, i: 0, raan: 0, argp: 0, nu: 0 },
+        geo: { a: modelInputs.LESSON.rGeo, e: 0, i: 0, raan: 0, argp: 0, nu: 0 },
         gps: { a: 26562, e: 0, i: 55, raan: 30, argp: 0, nu: 0 },
         leo: { a: 8000, e: 0, i: 51.6, raan: 30, argp: 0, nu: 0 }
     };
@@ -145,7 +149,7 @@
     const isCircular = () => state.target.e < 1e-6;
     const isAdvanced = () => document.body.classList.contains('advanced-on');
     // CW assumes a circular target: an eccentric one needs Advanced on and the exact RIC model.
-    const isExactRic = () => window.OrbitConstants.Settings.get().ricModel === 'exact';
+    const isExactRic = () => modelInputs.Settings.get().ricModel === 'exact';
     const eccOk = () => isAdvanced() && isExactRic();
     const chaseCoe = () => M.coeFromDifference(state.target, state.diff);
     function isGeoTarget() { const t = state.target; return Math.abs(t.a - M.GEO_A) < 0.5 && t.i < 1e-6 && t.e < 1e-6; }
@@ -169,7 +173,7 @@
     // orbit leaves undefined (so a circular chase keeps its ω and ν split).
     function chaseOfState(s, target, axes) {
         const cSat = M.chaseSatFromRic(s, M.targetSat(target), 0, axes || 'rectilinear');
-        const el = window.OrbitMath.elements.elementsFromRv(cSat.r, cSat.v, chaseCoe());
+        const el = getOrbitDisplay().elementsFromRv(cSat.r, cSat.v, chaseCoe());
         return { a: el.a, e: el.e, i: el.i, raan: el.raan, argp: el.argp, nu: el.nu };
     }
     const diffOfRmoe = (target, r) => M.coeDifference(target, chaseOfState(M.stateFromRmoe(r, M.meanMotion(target.a), 0), target));
@@ -181,7 +185,7 @@
     // straight axes. With the exact model both spacecraft fly their own orbits, the same ones in
     // every mode, and the RIC axes are rectilinear or curvilinear as chosen; its RMOEs are CW's
     // prediction, started from chase's position and velocity on those axes.
-    const ricModel = () => window.OrbitConstants.Settings.get();
+    const ricModel = () => modelInputs.Settings.get();
     function rebuild() {
         const oldP = sim ? sim.P : 0;
         const settings = ricModel();
@@ -473,8 +477,9 @@
         const c = sim.chase, t0 = sim.coe;
         $('co-da').textContent = fmt(c.a - t0.a, 3) + ' km';
         $('co-e').textContent = c.e.toExponential(3);
-        const cosTh = Math.cos(c.i * M.D2R) * Math.cos(t0.i * M.D2R) + Math.sin(c.i * M.D2R) * Math.sin(t0.i * M.D2R) * Math.cos((c.raan - t0.raan) * M.D2R);
-        $('co-th').textContent = fmt(Math.acos(Math.min(1, Math.max(-1, cosTh))) * M.R2D, 5) + '°';
+        // Equation (160): use atan2 of the normal cross/dot products, including small angles.
+        const theta=orbitalPlaneAngle({i:t0.i*M.D2R,raan:t0.raan*M.D2R},{i:c.i*M.D2R,raan:c.raan*M.D2R});
+        $('co-th').textContent = fmt(theta * M.R2D, 5) + '°';
         const P = sim.P;
         $('co-p').textContent = P > 7200 ? (P / 3600).toFixed(3) + ' h' : (P / 60).toFixed(2) + ' min';
         const row = state.mode === 'rmoe' ? ROWS.find(x => x.key === state.lastRow) : null;
@@ -587,7 +592,7 @@
         // An eccentric target only with Advanced on.
         const eOk = eccOk();
         cells.e.target.disabled = !eOk;
-        cells.e.target.title = eOk ? 'The target’s eccentricity. Above 0 the course model (RMOEs) does not apply.'
+        cells.e.target.title = eOk ? 'The target’s eccentricity. Above 0 the circular-reference CW model (RMOEs) does not apply.'
             : isExactRic() ? 'Turn on Advanced to give the target an eccentric orbit.'
             : 'CW assumes a circular target. Turn on Advanced and set Relative motion to Exact difference in Settings to give the target an eccentric orbit.';
     }
@@ -672,7 +677,7 @@
         if (state.mode !== 'coe') return;
         const t = state.target, c = chaseCoe(), notes = [];
         if (t.i < 1 && Math.abs(state.diff.draan) > 1e-9) notes.push('At zero inclination, turning the node only moves chase along the orbit.');
-        if (t.e > 1e-6) notes.push('The target’s orbit is not circular, so the course model (RMOEs) does not apply. Switching to RMOEs makes it circular.');
+        if (t.e > 1e-6) notes.push('The target’s orbit is not circular, so the circular-reference CW model (RMOEs) does not apply. Switching to RMOEs makes it circular.');
         if (Math.abs(state.diff.dnu) > 1e-12 && (t.e > 1e-6 || c.e > 1e-6 || Math.abs(state.diff.da) > 1e-9))
             notes.push('A difference in ν is a fixed distance along the track only when both orbits are circular and the same size.');
         $('el-notes').innerHTML = notes.map(s => '<li>' + s + '</li>').join('');
@@ -902,7 +907,7 @@
     // A settings change a choice makes: the settings panel and this page follow without asking again.
     function setSettings(patch) {
         resolving = true;
-        try { window.OrbitConstants.Settings.set(patch); } finally { resolving = false; }
+        try { modelInputs.Settings.set(patch); } finally { resolving = false; }
     }
     // The target made circular; chase keeps its difference in e (at least 0).
     function makeCircular() {

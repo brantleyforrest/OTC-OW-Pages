@@ -1,11 +1,15 @@
+import {modelInputs} from "../app/model-inputs.mjs";
+import {cowellAvailable} from "../app/tool-capabilities.mjs";
+import {LOAD_TIME_MS,PAGE_CAPABILITIES} from "../app/settings.mjs";
+export const shareCodec = {};
 // orbit-settings-panel.js
 // The Model badge in the top bar and the settings panel it opens: which constants the tools use,
-// Reset, and Share. Display only: the choices live in OrbitConstants.Settings and the math reads
+// Reset, and Share. Display only: the choices live in model inputs.Settings and the math reads
 // them; this file only shows them and changes them.
 //
 // A tool page tells the panel how to redraw and how to save and restore its own options:
 //   OrbitSettingsPanel.registerPage({
-//       onSettingsChange(settings, changedKeys) { ... },   // re-read OrbitMath and redraw
+//       onSettingsChange(settings, changedKeys) { ... },   // re-read canonical math and redraw
 //       getShareState() { return {...} },                    // optional; default: every input
 //       applyShareState(obj) { ... }                         // optional; default: every input
 //   });
@@ -13,7 +17,7 @@
 // applies them for that visit only and cleans the address bar; nothing is saved until the reader
 // presses "Keep these settings".
 //
-// On the practice pages (no OrbitMath loaded) the panel is shown greyed out: practice always uses
+// On the practice pages (no canonical math loaded) the panel is shown greyed out: practice always uses
 // the course material. The home page has its own Settings button in the nav bar, marked
 // data-orbit-settings; the panel opens from it and changes the settings every tool reads.
 // Works in the browser (window.OrbitSettingsPanel); the link encoding also loads in Node for tests.
@@ -48,16 +52,17 @@
     }
 
     const api = { PARAM, VERSION, encodeShare, decodeShare };
-    if (typeof module !== 'undefined' && module.exports) module.exports = api;
+    Object.assign(shareCodec, api);
     if (typeof document === 'undefined') return;   // Node: the encoding only
 
-    const OC = global.OrbitConstants;
+    const OC = modelInputs;
     if (!OC) throw new Error('orbit-settings-panel.js: load math/settings.js first');
     const S = OC.Settings;
     // The home page's Settings button. With it, the panel sets the site's settings with no tool open.
     const SITE_BUTTON = document.querySelector('[data-orbit-settings]');
-    const PRACTICE = !global.OrbitMath && !SITE_BUTTON;
-    const PRACTICE_NOTE = 'Test 1 and Test 2 Practice always use the course material: course constants, two-body motion, and CW.';
+    const CAP = PAGE_CAPABILITIES;
+    const PRACTICE = CAP.kind === 'educational';
+    const PRACTICE_NOTE = 'Test 1 and Test 2 Practice always use the course material: OTC Constants, two-body motion, and CW.';
 
     /* Propagation choices --------------------------------------------------------------------------- */
     const FORCES = [
@@ -70,7 +75,7 @@
         ['srp', 'Solar radiation pressure']
     ];
     const SOLAR_LEVELS = { min: 'Solar minimum', mean: 'Average', max: 'Solar maximum' };
-    const loadTimeMs = () => (global.OrbitMath ? global.OrbitMath.LOAD_TIME_MS : Date.now());
+    const loadTimeMs = () => LOAD_TIME_MS;
     // The start time as the datetime-local field shows it, in UTC.
     const toField = (ms) => new Date(ms).toISOString().slice(0, 16);
     const fromField = (text) => Date.parse(text + 'Z');
@@ -171,7 +176,7 @@
     /* Badge and panel --------------------------------------------------------------------------- */
     function summary(s) {
         if (PRACTICE) return 'Course material';
-        return [OC.SETS[s.constants].name, s.propagator === 'cowell' ? 'Cowell' : 'Kepler', s.ricModel === 'exact' ? 'Exact RIC' : 'CW'].join(' · ');
+        return [CAP.profile ? OC.SETS[s.constants].name : null, CAP.propagation === 'none' ? 'Analytical model' : s.propagator === 'cowell' ? 'Cowell' : 'Kepler', CAP.relative ? (s.ricModel === 'exact' ? 'Exact RIC' : 'CW') : null].filter(Boolean).join(' · ');
     }
 
     // Every page has the badge in its own top bar, so the bar is drawn whole before any script
@@ -290,11 +295,17 @@
         const s = S.get();
         badge.title = PRACTICE ? PRACTICE_NOTE : `Settings: ${summary(s)}`;
         badge.classList.toggle('practice', PRACTICE);
-        const shown = PRACTICE ? 'course' : s.constants;   // practice always uses the course set
-        for (const r of overlay.querySelectorAll('input[name="orbit-constants"]')) r.checked = r.value === shown;
+        const shown = PRACTICE ? 'otc' : s.constants;   // practice always uses the OTC set
+        for (const r of overlay.querySelectorAll('input[name="orbit-constants"]')) {
+            r.checked = r.value === shown;
+            r.disabled = !CAP.profile;
+        }
         // Propagation: practice always shows the course model (Kepler, no forces).
         const cowell = !PRACTICE && s.propagator === 'cowell';
-        for (const r of overlay.querySelectorAll('input[name="orbit-propagator"]')) r.checked = r.value === (cowell ? 'cowell' : 'kepler');
+        for (const r of overlay.querySelectorAll('input[name="orbit-propagator"]')) {
+            r.checked = (PRACTICE || CAP.propagation !== 'none') && r.value === (cowell ? 'cowell' : 'kepler');
+            r.disabled = CAP.propagation === 'none' || (r.value === 'cowell' && !cowellAvailable(CAP,s));
+        }
         const solver = q('#orbit-settings-solver');
         solver.value = s.solver;
         solver.disabled = !cowell;
@@ -323,7 +334,10 @@
         }
         // Relative motion: practice always shows CW.
         const exact = !PRACTICE && s.ricModel === 'exact';
-        for (const r of overlay.querySelectorAll('input[name="orbit-ric-model"]')) r.checked = r.value === (exact ? 'exact' : 'cw');
+        for (const r of overlay.querySelectorAll('input[name="orbit-ric-model"]')) {
+            r.checked = (PRACTICE || CAP.relative) && r.value === (exact ? 'exact' : 'cw');
+            r.disabled = !CAP.relative;
+        }
         for (const r of overlay.querySelectorAll('input[name="orbit-ric-axes"]')) {
             r.checked = r.value === (exact ? s.ricAxes : 'rectilinear');
             r.disabled = !exact;
@@ -333,7 +347,7 @@
         ov.disabled = !exact;
         q('.orbit-settings-ric-exact').hidden = !exact;   // axes and the CW overlay show with the exact model only
         const note = q('.orbit-settings-pagenote');
-        note.textContent = cowell && page && page.modelNote ? page.modelNote : '';
+        note.textContent = PRACTICE ? PRACTICE_NOTE : CAP.note || (cowell && page && page.modelNote ? page.modelNote : '');
         note.hidden = !note.textContent;
         q('.orbit-settings-note.shared').hidden = PRACTICE || !!SITE_BUTTON || !S.isShared();
         q('.orbit-settings-note.bad').hidden = linkState !== 'bad';
@@ -392,6 +406,7 @@
             S.set({ spacecraft: sc });
             render();   // a value out of range falls back, and the field shows what is used
         }
+        render();
     });
     q('.orbit-settings-now').addEventListener('click', () => S.set({ startMs: Date.now() }));
     q('.orbit-settings-reset').addEventListener('click', () => {
@@ -407,7 +422,7 @@
     function shareLink() {
         const s = S.get();
         // A page on the computer clock shares the instant it is showing.
-        if (s.startMs === null && global.OrbitMath) s.startMs = global.OrbitMath.LOAD_TIME_MS;
+        if (s.startMs === null && !PRACTICE) s.startMs = LOAD_TIME_MS;
         let pageState = null;
         try { pageState = page && page.getShareState ? page.getShareState() : genericState(); }
         catch (err) { console.error(err); }

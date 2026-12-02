@@ -1,3 +1,4 @@
+import {getFramesModel} from "./frame-observatory-math.js";
 // Reference Frame Observatory.
 // One scene is simulated in ECI. Selecting a frame only changes the transform
 // applied to the whole scene, so the motion itself never changes.
@@ -5,9 +6,9 @@
     'use strict';
 
     // Math from frame-observatory-math.js (section frames), on the constants the site's settings choose.
-    let FM = window.OrbitMath.frames;
+    let FM = getFramesModel();
     // Read the math again after the constants setting changes.
-    function rebindMath() { FM = window.OrbitMath.frames; ({ RE, D2R } = FM); }
+    function rebindMath() { FM = getFramesModel(); ({ RE, D2R } = FM); }
     let { RE, D2R } = FM;
     const $ = (id) => document.getElementById(id);
 
@@ -1154,7 +1155,8 @@
             const c = FM.coordinates(key, p, state.t, scenario);
             const cells = coordCells[key];
             for (let i = 0; i < 3; i++) cells.c[i].textContent = formatKm(c[i]);
-            cells.speed.textContent = FM.speedInFrame(key, positionAt, state.t, scenario).toFixed(2);
+            const speed=FM.speedInFrame(key,state.object,state.t,scenario);
+            cells.speed.textContent = speed===null ? "—" : speed.toFixed(2);
         }
         const elapsedMin = Math.floor(state.t / 60);
         const days = Math.floor(elapsedMin / 1440);

@@ -405,33 +405,28 @@
     <script>
         (function () {
             const t = Date.now();
-            [
-                '../../../assets/vendor.js',
-                '../../../assets/earth-land.js',
-                '../../../math/constants/shared.js',
-                '../../../math/constants/course.js',
-                '../../../math/constants/wgs84.js',
-                '../../../math/propagation/solvers.js',
-                '../../../math/settings.js',
-                '../../../math/common.js',
-                '../../../math/time.js',
-                '../../../math/elements.js',
-                '../../../math/propagation/kepler.js',
-                '../../../math/propagation/perturbations.js',
-                '../../../math/propagation/cowell.js',
-                '../../../math/propagation/propagate.js',
-                '../../../math/relative-motion/cw.js',
-                '../../../math/relative-motion/exact.js',
-                '../../../math/relative-motion/rpo.js',
-                'frame-observatory-math.js',
-                '../../../assets/orbit-settings-panel.js',
-                'frame-observatory.js'
-            ].forEach(function (src) {
-                const s = document.createElement('script');
-                s.src = src + '?t=' + t;
-                s.async = false;
-                document.body.appendChild(s);
-            });
+            import('../../../app/load-page.mjs').then(({loadPage}) => loadPage([
+    [
+        "../../../assets/vendor.js",
+        "classic"
+    ],
+    [
+        "../../../assets/earth-land.js",
+        "classic"
+    ],
+    [
+        "frame-observatory-math.js",
+        "module"
+    ],
+    [
+        "../../../assets/orbit-settings-panel.js",
+        "module"
+    ],
+    [
+        "frame-observatory.js",
+        "module"
+    ]
+], document.baseURI, t)).catch(console.error);
         })();
     </script>
 </body>

@@ -1,3 +1,5 @@
+import {getTrajectory} from "../../../app/trajectory.mjs";
+import {getOrbitModel} from "./orbit-equation-math.js";
 // Orbital Equation Explorer: r = a (1 - e^2) / (1 + e cos nu), drawn around a 3D Earth.
 (async function () {
     'use strict';
@@ -7,20 +9,20 @@
     /* In orbit-equation-math.js, section orbit.                         */
     /* Constants follow the site settings (orbit-settings-panel.js).      */
     /* ================================================================== */
-    const OM = window.OrbitMath;   // its sections follow the constants setting
+    
     let {
         MU, R_E, D2R, TWO_PI, wrap360, radiusAt, perigeeRadius, apogeeRadius, semiMinorAxis,
         circularSpeed, positionAt, positionAtEccentric, orbitValues, meanMotion
-    } = OM.orbit;
-    // The satellite, stored as r and v and kept in step with the sliders (OrbitMath.propagate).
-    let track = OM.propagate.tracker();
+    } = getOrbitModel();
+    // The satellite, stored as r and v and kept in step with the sliders (canonical math.propagate).
+    let track = getTrajectory().tracker();
     // Read the math again after the constants setting changes.
     function rebindMath() {
-        track = OM.propagate.tracker();
+        track = getTrajectory().tracker();
         ({
             MU, R_E, D2R, TWO_PI, wrap360, radiusAt, perigeeRadius, apogeeRadius, semiMinorAxis,
             circularSpeed, positionAt, positionAtEccentric, orbitValues, meanMotion
-        } = OM.orbit);
+        } = getOrbitModel());
     }
 
     /* ================================================================== */

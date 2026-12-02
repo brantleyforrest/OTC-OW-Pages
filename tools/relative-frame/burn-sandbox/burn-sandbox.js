@@ -1,33 +1,37 @@
+import {modelInputs} from "../../../app/model-inputs.mjs";
+import {getRelativeDisplay} from "../../../app/relative-display.mjs";
+import {getTrajectory} from "../../../app/trajectory.mjs";
+import {getBurnsModel} from "./burn-sandbox-math.js";
 // RIC Burn Sandbox. Chase starts at rest at the target, on a perch, or on an NMC; each burn adds
 // a velocity change in R, I, or C at the current time, and the motion after it is the course
-// model (the CW closed form, OrbitMath.rpo.cwPropagate) from the state just after the burn. The page
+// model (the CW closed form, canonical math.rpo.cwPropagate) from the state just after the burn. The page
 // shows the RMOEs just before and after the last burn, the rule of thumb that applies with its
 // numbers, four basic burns side by side, and natural against forced motion with real costs
-// (OrbitMath.rpo.transferVelocity).
+// (canonical math.rpo.transferVelocity).
 (async function () {
     'use strict';
 
     const $ = id => document.getElementById(id);
     // Relative-motion math from ../../math/relative-motion/rpo.js (section rpo), on the constants the site's
-    // settings choose. RpoViews reads OrbitMath.rpo itself.
+    // settings choose. RpoViews reads canonical math.rpo itself.
     const Kit = window.ToolKit, V = window.RpoViews;
-    let M = window.OrbitMath.rpo;
+    let M = getRelativeDisplay();
 
     /* ================================================================== */
     /* RELATIVE MOTION MATH                                               */
     /* In burn-sandbox-math.js, section burns.                         */
     /* Constants follow the site settings (orbit-settings-panel.js).      */
     /* ================================================================== */
-    const OM = window.OrbitMath;   // its sections follow the constants setting
+    
     let {
         initialState, chaseStateAt, timeToCoastStop, coastPath, naturalNmc, forcedCircle, teardropHold
-    } = OM.burns;
+    } = getBurnsModel();
     // Read the math again after the constants setting changes.
     function rebindMath() {
-        M = OM.rpo;
+        M = getRelativeDisplay();
         ({
             initialState, chaseStateAt, timeToCoastStop, coastPath, naturalNmc, forcedCircle, teardropHold
-        } = OM.burns);
+        } = getBurnsModel());
     }
 
     /* ================================================================== */
@@ -86,7 +90,7 @@
     // The RIC model setting (site settings): CW, the course model (default), or the exact model:
     // target and chase stored as r and v and propagated on their own (with the settings'
     // propagator); each burn adds its Δv, turned from RIC into ECI, to the chase's velocity.
-    const model = () => window.OrbitConstants.Settings.get();
+    const model = () => modelInputs.Settings.get();
     const isExact = () => model().ricModel === 'exact';
     const chains = new Map();
     function exactChain(upTo) {
@@ -95,7 +99,7 @@
         const key = JSON.stringify([state.orbit, state.start, state.corner, s.ricAxes, s.propagator, s.forces, s.solver, s.constants, s.startMs, burns.map(b => [b.t, b.dv])]);
         let ch = chains.get(key);
         if (ch) return ch;
-        const P = OM.propagate;
+        const P = getTrajectory();
         const tSat = M.targetSat(coe);
         let sat = M.chaseSatFromRic(initialState(state.start, state.corner, n), tSat, 0, s.ricAxes);
         const legs = [{ t: -Infinity, sat }];

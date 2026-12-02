@@ -1,3 +1,5 @@
+import {modelInputs} from "../../../app/model-inputs.mjs";
+import {getRendezvousGeometryModel, getRendezvousModel} from "./inertial-rendezvous-math.js";
 // tools/inertial-frame/inertial-rendezvous/inertial-rendezvous-scene.js
 // 3D scene visualizer for orbital rendezvous in the inertial (ECI) frame.
 // Builds upon orbital-maneuvers-scene.js conventions, colors, and controls.
@@ -12,12 +14,12 @@
     /* In inertial-rendezvous-math.js, section rendezvousGeometry.            */
     /* Geometry only: no constants.                                       */
     /* ================================================================== */
-    // Test 1 Practice loads TestReviewMath (the practice math) instead of OrbitMath.
-    const OM = window.TestReviewMath || window.OrbitMath;   // practice passes its own copy
+    // Test 1 Practice loads TestReviewMath (the practice math) instead of canonical math.
+    
     const {
         D2R, R2D, TWO_PI, circularPeriod, conicRadius, pointAtAngle, departureAngle,
         targetAngleAtDeparture, transferPoint, phasingPoint
-    } = OM.rendezvousGeometry;
+    } = (window.TestReviewMath?.rendezvousGeometry || getRendezvousGeometryModel());
 
     /* ================================================================== */
     /* TIMELINE, SCENE, AND CAMERA                                        */
@@ -29,7 +31,7 @@
     function segments(model) {
         if (!model) return [{ key: 'overview', from: 0, to: 1, t0: 0, t1: 1 }];
 
-        const mu = (model.constants && model.constants.MU) || window.OrbitConstants.SETS.course.mu;
+        const mu = (model.constants && model.constants.MU) || modelInputs.SETS.otc.mu;
         const T_target = circularPeriod(model.Rtarget || model.Rchase, mu);
         const t_together = 0.08 * T_target;
 
@@ -95,7 +97,7 @@
     /* 3D Scene Constructor                                               */
     /* ------------------------------------------------------------------ */
     function create(THREE, dom, constants = {}) {
-        const R_E = constants.R_EARTH || window.OrbitConstants.SETS.course.re;
+        const R_E = constants.R_EARTH || modelInputs.SETS.otc.re;
         const FOV_DEG = 40;
         const TAN_HALF_FOV = Math.tan((FOV_DEG / 2) * D2R);
         const MIN_CAMERA_DISTANCE = 1.8;
@@ -1465,11 +1467,11 @@
     /* ------------------------------------------------------------------ */
     /* Export                                                             */
     /* ------------------------------------------------------------------ */
-    // The rendezvous math this scene uses: the page passes its own (OrbitMath on the tool,
+    // The rendezvous math this scene uses: the page passes its own (canonical math on the tool,
     // TestReviewMath on Test 1 Practice) through useMath.
     let sceneMath = null;
     function rendezvousMath() {
-        return sceneMath || (global.OrbitMath && global.OrbitMath.rendezvous) || (global.TestReviewMath && global.TestReviewMath.rendezvous);
+        return sceneMath || (global.TestReviewMath && global.TestReviewMath.rendezvous) || getRendezvousModel();
     }
     function useMath(m) { sceneMath = m; }
 

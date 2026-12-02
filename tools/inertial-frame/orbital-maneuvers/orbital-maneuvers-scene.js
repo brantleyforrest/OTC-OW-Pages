@@ -1,3 +1,7 @@
+import {ellipsePeriod} from "../../../math/index.mjs";
+import {getActiveProfile} from "../../../app/settings.mjs";
+import {getTrajectory} from "../../../app/trajectory.mjs";
+import {getManeuverGeometryModel} from "./orbital-maneuvers-math.js";
 // The 3D view for the Orbital Maneuvers tool. It is drawn the same way as the maneuver view on
 // the Test 1 Practice page (study/test-1-practice/test-1-maneuver-scene.js): the same colors, tube and arrow
 // sizes, camera framing, and labels. Unlike that view, every part is shown at once and is
@@ -14,10 +18,10 @@
     /* In orbital-maneuvers-math.js, section maneuverGeometry.              */
     /* Geometry only: no constants.                                       */
     /* ================================================================== */
-    const OM = window.OrbitMath;
+    
     const {
         D2R, R2D, orbitPosition, orbitDirection, orbitNormal, transferEllipse, transferU, planeChangeDv
-    } = OM.maneuverGeometry;
+    } = getManeuverGeometryModel();
 
     /* ================================================================== */
     /* TIMELINE, SCENE, AND CAMERA                                        */
@@ -853,18 +857,18 @@
 
         // The satellite on the transfer, from r and v: burn 1 leaves it at the start of the transfer
         // moving at v_tx1 along its path, and r and v are propagated for the share k of the flight
-        // time (OrbitMath.propagate, read live so it follows the settings).
+        // time (canonical Kepler two-body propagation, using the selected physical profile).
         function transferPropagated(d, k, out) {
             const m = d.model;
             if (!d.transferSat) {
                 const p = orbitPosition(m.R1, d.iTransfer, 0, 0), dir = orbitDirection(d.iTransfer, 0, 0);
                 const r0 = [p.x, p.y, p.z], v0 = [dir.x * m.v_tx1, dir.y * m.v_tx1, dir.z * m.v_tx1];
                 const a = (m.R1 + m.R2) / 2;
-                d.transferSat = OM.propagate.satellite(r0, v0, 0);
-                d.transferTime = Math.PI * Math.sqrt(a * a * a / OM.constants.mu);
+                d.transferSat = getTrajectory().satellite(r0, v0, 0);
+                d.transferTime = ellipsePeriod(a,getActiveProfile().mu)/2;
             }
-            // The propagator the settings choose (Kepler, or Cowell with its forces).
-            const { r } = OM.propagate.stateAt(d.transferSat, k * d.transferTime);
+            // Ideal transfer only: explicitly use Kepler, even if this scene is reused on another page.
+            const { r } = getTrajectory().kepler(d.transferSat.r, d.transferSat.v, k * d.transferTime);
             return out.set(r[0] / R_E, r[1] / R_E, r[2] / R_E);
         }
 

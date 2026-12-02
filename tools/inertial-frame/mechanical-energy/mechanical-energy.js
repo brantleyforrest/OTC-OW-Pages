@@ -1,3 +1,6 @@
+import {getOrbitDisplay} from "../../../app/orbit-display.mjs";
+import {getTrajectory} from "../../../app/trajectory.mjs";
+import {getEnergyModel} from "./mechanical-energy-math.js";
 // Mechanical Energy: a spacecraft trading kinetic and potential energy in an elliptical orbit
 // around a 3D Earth, beside a live bar chart of specific kinetic, potential, and mechanical energy.
 (async function () {
@@ -8,20 +11,20 @@
     /* In mechanical-energy-math.js, section energy.                        */
     /* Constants follow the site settings (orbit-settings-panel.js).      */
     /* ================================================================== */
-    const OM = window.OrbitMath;   // its sections follow the constants setting
+    
     let {
         MU, RE, D2R, TWO_PI, wrap, orbitFromAltitudes, eccentricAnomaly, trueFromMean, meanFromTrue,
         ellipsePoint, pointAt, meanMotion, energies
-    } = OM.energy;
-    // The satellite, stored as r and v: built at perigee from the altitudes (OrbitMath.propagate).
-    let track = OM.propagate.tracker();
+    } = getEnergyModel();
+    // The satellite, stored as r and v: built at perigee from the altitudes (canonical math.propagate).
+    let track = getTrajectory().tracker();
     // Read the math again after the constants setting changes.
     function rebindMath() {
-        track = OM.propagate.tracker();
+        track = getTrajectory().tracker();
         ({
             MU, RE, D2R, TWO_PI, wrap, orbitFromAltitudes, eccentricAnomaly, trueFromMean, meanFromTrue,
             ellipsePoint, pointAt
-        } = OM.energy);
+        } = getEnergyModel());
     }
 
     /* ================================================================== */
@@ -524,10 +527,10 @@
     // Its speed, radius and energies are read from r and v.
     function satPoint(o) {
         const atPerigee = track.sat({ a: o.a, e: o.e, nu: 0 });
-        const s = OM.propagate.stateAt(atPerigee, state.M / meanMotion(o.a));
+        const s = getTrajectory().stateAt(atPerigee, state.M / meanMotion(o.a));
         const R = Math.hypot(s.r[0], s.r[1], s.r[2]);
         const V = Math.hypot(s.v[0], s.v[1], s.v[2]);
-        const nu = OM.elements.angleOnOrbit(s.r, { i: 0, raan: 0, argp: 0 }) * D2R;   // where it sits on the drawn orbit
+        const nu = getOrbitDisplay().angleOnOrbit(s.r, { i: 0, raan: 0, argp: 0 }) * D2R;   // where it sits on the drawn orbit
         return { nu, R, V, x: s.r[0], y: s.r[1], vx: s.v[0], vy: s.v[1], ...energies(R, V) };
     }
 

@@ -321,35 +321,36 @@
             v.src = '../../../assets/vendor.js?t=' + t;
             v.onload = v.onerror = function () {
                 (window.Vendor ? Vendor.script('katex') : Promise.resolve()).then(function () {
-                    [
-                        '../../../assets/tool-kit.js',
-                        '../../../assets/earth-land.js',
-                        '../../../assets/earth-scene.js',
-                        '../../../math/constants/shared.js',
-                        '../../../math/constants/course.js',
-                        '../../../math/constants/wgs84.js',
-                        '../../../math/propagation/solvers.js',
-                        '../../../math/settings.js',
-                        '../../../math/common.js',
-                        '../../../math/time.js',
-                        '../../../math/elements.js',
-                        '../../../math/propagation/kepler.js',
-                        '../../../math/propagation/perturbations.js',
-                        '../../../math/propagation/cowell.js',
-                        '../../../math/propagation/propagate.js',
-                        '../../../math/relative-motion/cw.js',
-                        '../../../math/relative-motion/exact.js',
-                        '../../../math/relative-motion/rpo.js',
-                        'burn-sandbox-math.js',
-                        '../../../assets/orbit-settings-panel.js',
-                        '../../../assets/rpo-views.js',
-                        'burn-sandbox.js'
-                    ].forEach(function (src) {
-                        const s = document.createElement('script');
-                        s.src = src + '?t=' + t;
-                        s.async = false;
-                        document.body.appendChild(s);
-                    });
+                    import('../../../app/load-page.mjs').then(({loadPage}) => loadPage([
+    [
+        "../../../assets/tool-kit.js",
+        "classic"
+    ],
+    [
+        "../../../assets/earth-land.js",
+        "classic"
+    ],
+    [
+        "../../../assets/earth-scene.js",
+        "classic"
+    ],
+    [
+        "burn-sandbox-math.js",
+        "module"
+    ],
+    [
+        "../../../assets/orbit-settings-panel.js",
+        "module"
+    ],
+    [
+        "../../../assets/rpo-views.js",
+        "module"
+    ],
+    [
+        "burn-sandbox.js",
+        "module"
+    ]
+], document.baseURI, t)).catch(console.error);
                 });
             };
             document.body.appendChild(v);

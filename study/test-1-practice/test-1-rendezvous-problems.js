@@ -1,8 +1,8 @@
 // Rendezvous problems for the Test 1 Practice page: coplanar rendezvous (wait for the right phase
 // angle, then fly a Hohmann transfer) and co-orbital rendezvous (phasing orbits). The numbers come
 // from the course rendezvous solvers (test-1-practice-math.js, section rendezvous). The worked
-// steps follow the Inertial Frame Rendezvous lesson, with the course constants (mu and R_earth
-// from test-1-practice-math.js, section course), and its order: Example 1 for coplanar, the Practice
+// steps follow the Inertial Frame Rendezvous lesson, with the OTC Constants (mu and R_earth
+// from test-1-practice-math.js, section otc), and its order: Example 1 for coplanar, the Practice
 // Problem for co-orbital.
 // Load as a classic script, after test-1-practice-math.js and maneuvers-problems.js.
 (function (global) {
@@ -13,9 +13,9 @@
     const Check = global.AnswerCheck;
     const { math, prose, calc, note, rule } = global.PracticeMath;
 
-    const { MU, R_EARTH, MIN_ALT } = global.TestReviewMath.course;   // MIN_ALT: lowest safe perigee altitude (km)
+    const { MU, R_EARTH, MIN_ALT } = global.TestReviewMath.otc;   // MIN_ALT: lowest safe perigee altitude (km)
     const R2D = 180 / Math.PI;
-    const { MU_TEX, RE_TEX } = global.TestReviewMath.course;
+    const { MU_TEX, RE_TEX } = global.TestReviewMath.otc;
 
     // Coplanar: the lower orbit, the higher orbit as a multiple of it, and how often the chase
     // starts on the higher one

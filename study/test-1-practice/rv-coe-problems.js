@@ -205,7 +205,7 @@
     const R_V = '\\bar{\\mathbf{r}}', V_V = '\\bar{\\mathbf{v}}';
     const I_HAT = '\\mathbf{\\hat{I}}', J_HAT = '\\mathbf{\\hat{J}}', K_HAT = '\\mathbf{\\hat{K}}';
     const V_CIRC = 'v_{\\text{circ}}';
-    const MU_TEXT = global.TestReviewMath.course.MU_TEXT;
+    const MU_TEXT = global.TestReviewMath.otc.MU_TEXT;
 
     const KM = '\\text{ km}', KM_S = '\\text{ km/s}', KM2_S2 = '\\text{ km}^2/\\text{s}^2';
 

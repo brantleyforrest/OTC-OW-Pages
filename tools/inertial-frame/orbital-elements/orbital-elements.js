@@ -1,3 +1,7 @@
+import {modelInputs} from "../../../app/model-inputs.mjs";
+import {getOrbitDisplay} from "../../../app/orbit-display.mjs";
+import {getTrajectory} from "../../../app/trajectory.mjs";
+import {getCoeModel} from "./orbital-elements-math.js";
 // Orbital Elements Visualizer
 // Classical Orbital Elements (COEs) in the Earth-Centered Inertial (ECI) frame:
 // a (semi-major axis), e (eccentricity), i (inclination),
@@ -12,20 +16,20 @@
     /* In orbital-elements-math.js, section coe.                           */
     /* Constants follow the site settings (orbit-settings-panel.js).      */
     /* ================================================================== */
-    const OM = window.OrbitMath;   // its sections follow the constants setting
+    
     let {
         R_E, MU, OMEGA_E, D2R, R2D, TWO_PI, periodOf, isEquatorial, isCircular, orbitBasis, radiusAt,
         inPlane, positionAt, velocityAt, orbitState
-    } = OM.coe;
-    // The satellite, stored as r and v and kept in step with the sliders (OrbitMath.propagate).
-    let track = OM.propagate.tracker();
+    } = getCoeModel();
+    // The satellite, stored as r and v and kept in step with the sliders (canonical math.propagate).
+    let track = getTrajectory().tracker();
     // Read the math again after the constants setting changes.
     function rebindMath() {
-        track = OM.propagate.tracker();
+        track = getTrajectory().tracker();
         ({
             R_E, MU, OMEGA_E, D2R, R2D, TWO_PI, periodOf, isEquatorial, isCircular, orbitBasis, radiusAt,
             inPlane, positionAt, velocityAt, orbitState
-        } = OM.coe);
+        } = getCoeModel());
     }
 
     /* ================================================================== */
@@ -105,7 +109,7 @@
         },
         geo: {
             name: 'Geostationary orbit',
-            a: window.OrbitConstants.LESSON.rGeo, e: 0.001, i: 0.2, raan: 0, argp: 0, nu: 0,
+            a: modelInputs.LESSON.rGeo, e: 0.001, i: 0.2, raan: 0, argp: 0, nu: 0,
             desc: 'An orbit over the equator, once in the time Earth takes to rotate once.'
         },
         sso: {
@@ -815,7 +819,7 @@
             `a ${formatNumber(back.a, 0)} km`, `e ${back.e.toFixed(3)}`, `i ${back.i.toFixed(1)}°`,
             `Ω ${angle('raan', back.raan, 0)}`, `ω ${angle('argp', back.argp, 0)}`, `ν ${angle('nu', back.nu, 0)}`
         ].join('  ');
-        const note = undefinedNote(back, OM.elements.elementsFromRv(now.sat.r, now.sat.v));
+        const note = undefinedNote(back, getOrbitDisplay().elementsFromRv(now.sat.r, now.sat.v));
         $('val-coe-note').textContent = note;
         $('val-coe-note').hidden = !note;
 
@@ -1303,8 +1307,8 @@
 
     // The model settings panel (../../assets/orbit-settings-panel.js): redraw on a settings change.
     if (window.OrbitSettingsPanel) window.OrbitSettingsPanel.registerPage({
-        // Shown in the settings panel when Cowell is chosen.
-        modelNote: "The sliders set the orbit at the start. With Cowell, the satellite moves under the chosen forces, and the elements read back from r and v change as it does.",
+        // This visualizer is restricted to Keplerian two-body motion by its capability policy.
+        modelNote: "The sliders define the Keplerian orbit. During propagation, only true anomaly changes for a nonsingular orbit.",
         onSettingsChange() {
             rebindMath();
             dirty = true;

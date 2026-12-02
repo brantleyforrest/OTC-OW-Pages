@@ -1,3 +1,4 @@
+import {getEarthRotationModel} from "./solar-sidereal-day-math.js";
 // Solar vs. Sidereal Day Visualizer. Runs on a 2D canvas with no outside libraries.
 (function () {
     'use strict';
@@ -7,17 +8,17 @@
     /* In solar-sidereal-day-math.js, section earthRotation.                 */
     /* Constants follow the site settings (orbit-settings-panel.js).      */
     /* ================================================================== */
-    const OM = window.OrbitMath;   // its sections follow the constants setting
+    
     let {
         D2R, SOLAR_DAY, TROPICAL_YEAR, REAL_ORBIT_RATE, SIDEREAL_DAY, SPIN_RATE, SOLAR_DAY_ROTATION,
         EXTRA_ROTATION_PER_DAY, timeForRotation, orbitTravelDuring
-    } = OM.earthRotation;
+    } = getEarthRotationModel();
     // Read the math again after the constants setting changes.
     function rebindMath() {
         ({
             D2R, SOLAR_DAY, TROPICAL_YEAR, REAL_ORBIT_RATE, SIDEREAL_DAY, SPIN_RATE, SOLAR_DAY_ROTATION,
             EXTRA_ROTATION_PER_DAY, timeForRotation, orbitTravelDuring
-        } = OM.earthRotation);
+        } = getEarthRotationModel());
     }
 
     /* ================================================================== */

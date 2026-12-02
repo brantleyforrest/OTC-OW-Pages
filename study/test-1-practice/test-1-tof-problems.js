@@ -2,8 +2,8 @@
 // Distance is the angle swept along the orbit, Rate is the mean motion n, and Time is the flight
 // time. One kind finds the time to sweep from u_0 to u_1 (T = D / n). The other finds where the
 // satellite is after a given time (D = n T, then u_1 = u_0 + D). The worked steps follow the
-// Time of Flight & Orbit Prediction lesson, with the course constants (mu and R_earth from
-// test-1-practice-math.js, section course), and its order: mean motion, angular distance, then time or
+// Time of Flight & Orbit Prediction lesson, with the OTC Constants (mu and R_earth from
+// test-1-practice-math.js, section otc), and its order: mean motion, angular distance, then time or
 // position.
 // Load as a classic script, after test-1-rendezvous-problems.js (for its time parser).
 (function (global) {
@@ -13,10 +13,10 @@
     const Rendezvous = global.Test1RendezvousProblems;
     const { math, prose, calc, note } = global.PracticeMath;
 
-    const { MU, R_EARTH, meanMotion } = global.TestReviewMath.course;
+    const { MU, R_EARTH, meanMotion } = global.TestReviewMath.otc;
     const D2R = Math.PI / 180;
     const R2D = 180 / Math.PI;
-    const { MU_TEX, RE_TEX } = global.TestReviewMath.course;
+    const { MU_TEX, RE_TEX } = global.TestReviewMath.otc;
 
     // The orbit: a semi-major axis from low Earth orbit out to the middle of MEO, picked evenly
     // in its logarithm so that low orbits come up as often as high ones. Sometimes the orbit is

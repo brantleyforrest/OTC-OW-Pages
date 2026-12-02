@@ -2,7 +2,7 @@
 
 A starting point for new interactive tools. It runs as is, using a placeholder moving point.
 
-**This folder is not published.** GitHub Pages builds this site with Jekyll, which skips folders whose names start with an underscore. Do not link to this folder from any page. Do not add a `.nojekyll` file to the repository, because that would publish this folder.
+**This is a starter template, not a public navigation entry.** The repository uses `.nojekyll`; underscore prefixes do not hide files. Do not link to this folder from the tool index.
 
 ## Start a New Tool
 
@@ -10,7 +10,7 @@ A starting point for new interactive tools. It runs as is, using a placeholder m
 2. In the copy, keep `index.html`, keep one script and rename it `<tool-name>.js`, and rename `tool-template-math.js` to `<tool-name>-math.js`:
    - `tool-template-2d.js` for a tool drawn on a 2D canvas.
    - `tool-template-3d.js` for a tool drawn in 3D with Three.js. It includes the shared 3D Earth and stars.
-   - `tool-template-math.js` for the math only this tool uses, as its own `OrbitMath` section. Delete it, and its line in `index.html`, if the tool needs none.
+   - `tool-template-math.js` for the math only this tool uses, with explicit imports from the canonical library. Delete it, and its line in `index.html`, if the tool needs none.
 3. In the HTML:
    - Remove the `robots` line.
    - Replace the title, description, tool name, and all placeholder text.
@@ -18,9 +18,9 @@ A starting point for new interactive tools. It runs as is, using a placeholder m
    - Keep `../../../assets/vendor.js` first in the script list. It loads KaTeX from `vendor/`, and Three.js from `vendor/three/` when present and from the CDN otherwise. Never link a CDN file or Google Fonts directly.
 4. In the script, replace the sections marked `REPLACE`.
 5. Remove controls and panels the tool does not need. Add only what the user asked for.
-6. Register the tool as described in `AGENTS.md` section 6.
+6. Add the tool to the index; follow `AGENTS.md` and `ARCHITECTURE.md`.
 
-To preview the template itself, open `tool-template/index.html` from a local file. To preview the 3D version, change which `<script>` lines are active.
+To preview the template itself, serve the repository over HTTP and open `tool-template/index.html`. To preview the 3D version, change which `<script>` lines are active.
 
 ## What You Get
 
@@ -29,9 +29,9 @@ To preview the template itself, open `tool-template/index.html` from a local fil
 | `assets/tool-theme.css` | Navigation bar, one-screen layout, view box, labels, status box, panels, controls, and phone layout |
 | `assets/tool-kit.js` | Canvas sizing, animation loop, button groups, and label placement |
 | `assets/earth-scene.js` | 3D Earth with land outlines and atmosphere, and the star field. Needs `assets/earth-land.js` |
-| `math/constants/` | Every orbital constant: the course set (default), the WGS-84 set, and the numbers both use |
-| `math/settings.js` | The settings store: the reader's choices, saved in the browser |
-| `math/` | The math several tools use, in sections (`OrbitMath.rpo`, `OrbitMath.propagate`, and so on) that follow the constants setting; `math/index.js` lists the files in the order to load them |
+| `math/foundations/constants/` | Every orbital constant: the OTC set (default), the WGS-84 set, and the numbers both use |
+| `app/settings.mjs` | The settings store: the reader's choices, saved in the browser |
+| `math/` | Canonical mathematics: explicitly import from `math/index.mjs` and supply the profile parameters |
 | `assets/orbit-settings-panel.js` | The Model badge in the top bar and the settings panel it opens: constants, propagator and forces, relative-motion model, Share |
 
 Put a style or helper in these shared files only if more than one tool needs it.
@@ -63,7 +63,7 @@ Upright phones match `(max-width: 640px) and (orientation: portrait)`. Rotated p
 
 ## Rules That Prevent Known Problems
 
-- **Load local scripts through the dynamic cache-busting loader.** Always keep the `<meta http-equiv="Cache-Control"...>` tags in `<head>` and load local scripts using the `s.src = src + '?t=' + t; s.async = false;` loader from `tool-template/index.html`. This ensures users and mobile devices always fetch the latest scripts on normal page refresh without having to hard-reload with Ctrl+Shift+R.
+- **Use the native loader.** Keep the cache-busting loader for classic presentation assets and the cache-control metadata. Native module imports must use the same URL for one shared settings instance; avoid per-module timestamp query strings.
 - **Size canvases with `ToolKit.observeSize`.** It reports the area inside the border. Measuring the outer box stretches and blurs the drawing.
 - **Draw inside the resize callback.** Resizing clears a canvas, so waiting for the next frame shows a blank frame.
 - **Keep the top of the 3D scene in view.** Check that long axes and their arrows are not clipped. Move the camera target if needed.
@@ -72,15 +72,17 @@ Upright phones match `(max-width: 640px) and (orientation: portrait)`. Rotated p
 - **Do not set a full-height minimum on each side column.** Stacked columns then add blank space. `.tool-side` already has the minimum height.
 - **Keep text short.** These tools build intuition. Give the idea, and leave fine detail to the lesson. Shorten text rather than hiding it in tabs or a scrolling box.
 - **Respect the page's fixed height.** Controls should stay compact, because each line they add takes height from the view.
-- **No constants or formulas in a tool's script.** Read them from `OrbitMath` (and `OrbitConstants`), and register with `OrbitSettingsPanel.registerPage` so the tool redraws when the settings change. Add a formula the tool alone needs to its `<tool-name>-math.js`, with a test; move it to `math/` once a second page needs it. Practice pages use the practice math (`math/practice-common.js` and their own `<page>-math.js`) instead.
-- **Store satellites as r and v.** Move them with `OrbitMath.propagate`, which follows the propagator setting; a slider that sets an angle sets where the satellite starts.
+- **No constants or formulas in a tool's script.** Import reusable equations from `math/index.mjs`, and register UI callbacks with `OrbitSettingsPanel.registerPage`. Compose calculations in `<tool-name>-math.js`; add reusable equations in the appropriate scientific subsystem with tests and traceability. Practice pages retain their documented course conventions.
+- **Store satellites as r and v.** Move them with the canonical propagation engine or `app/trajectory.mjs` for the current display contract, which follows the propagator setting; a slider that sets an angle sets where the satellite starts.
 - **Write division with a slash.** Use `/`, never `÷`, on every page and in every document.
 
 ## Before You Finish
 
-- Test from a local file and from a server. Load local scripts as classic scripts, because browsers block external modules on pages opened from disk.
+- Test through an HTTP server and on the hosted development site. Native imports are not supported reliably by file:// pages.
 - Test at 1920x1080, 1536x730, 1366x768, 1366x650, 1100x800, 820x1180, 390x844, and 844x390.
 - Use every control in every mode, and try restarting, zooming, and resizing while it plays.
 - Check for console errors, sideways scrolling, cut-off text, and overlapping labels.
 - Check displayed numbers against the calculations.
-- Check that the page contains no identifying information, as required by `AGENTS.md` section 2.1.
+- Check that the page contains no identifying information, as required by the project contribution rules.
+
+Declare each standalone engineering tool's supported model choices in `app/tool-capabilities.mjs` before deployment. The template has no selectable propagation model by default. A tool must not import course-specific problem solvers from `study/`; reuse canonical functions and retain scientifically valid assumptions.

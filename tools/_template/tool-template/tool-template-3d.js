@@ -8,12 +8,12 @@
     const Kit = window.ToolKit;
 
     /* Orbital math. Every constant is in ../../math/constants and the shared formulas are in
-       ../../math (window.OrbitMath). Math that only this tool needs goes in tool-template-math.js
-       beside this file, as its own OrbitMath section. Put none in this file: take what the tool
-       needs from a section of OrbitMath, and take it again when the settings change, because the
+       ../../math (window.canonical math). Math that only this tool needs goes in tool-template-math.js
+       beside this file, as its own canonical math section. Put none in this file: take what the tool
+       needs from a section of canonical math, and take it again when the settings change, because the
        sections follow the constants setting. Satellites are stored as r and v and moved with
-       OrbitMath.propagate (Kepler, or Cowell with the chosen forces). */
-    const OM = window.OrbitMath;
+       canonical math.propagate (Kepler, or Cowell with the chosen forces). */
+    
 
     const status = $('status');
     function showStatus(text) {
@@ -288,7 +288,7 @@
     });
 
     // The Model settings badge and panel (../assets/orbit-settings-panel.js). onSettingsChange:
-    // read OrbitMath again and redraw. A share link saves every input by default; add getShareState()
+    // read canonical math again and redraw. A share link saves every input by default; add getShareState()
     // and applyShareState(obj) when the tool's options live somewhere else.
     if (window.OrbitSettingsPanel) window.OrbitSettingsPanel.registerPage({
         onSettingsChange() {

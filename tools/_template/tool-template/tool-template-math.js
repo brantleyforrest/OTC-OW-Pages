@@ -1,20 +1,16 @@
-// tool-template-math.js
-// REPLACE: this tool's own math, the formulas only this page uses. It joins OrbitMath as its own
-// section, built from the constants the reader chose, like the shared sections in math/. If a
-// second page comes to need it, move it to math/. Delete this file, and its line in index.html,
-// if the tool needs no math of its own.
-// No DOM. Load after the math/ files (math/index.js lists them in order).
-(function (global) {
-    'use strict';
+// Tool-local mathematical composition. Reusable scientific relationships are implemented
+// in the canonical math library (see MATHEMATICS.md and its equation-to-source references).
+// Inputs use the selected profile; preserve the tool’s displayed degrees, km, km/s and seconds.
+// The model owns no DOM or rendering; the controller calls its exported functions.
+import * as API from '../../../math/index.mjs';
+import {modelInputs} from '../../../app/model-inputs.mjs';
+import {perProfile} from '../../../app/profile-cache.mjs';
 
-    const OM = global.OrbitMath;
-    if (!OM) throw new Error('tool-template-math.js: load math/common.js first');
+export function createToolTemplateModel(C, OC){
+    const MU = C.mu;
+    // Period of a circular orbit of radius r km, s.
+    const circularPeriod = (r) => API.ellipsePeriod(r,MU);
+    return { circularPeriod };
+}
+export const getToolTemplateModel=perProfile(C=>createToolTemplateModel(C,modelInputs));
 
-    /* REPLACE: the section name (OrbitMath.toolTemplate) and its formulas ------------------------- */
-    OM.define('toolTemplate', [], function (C, OC) {
-        const MU = C.mu;
-        // Period of a circular orbit of radius r km, s.
-        const circularPeriod = (r) => 2 * Math.PI * Math.sqrt(r * r * r / MU);
-        return { circularPeriod };
-    });
-})(typeof window !== 'undefined' ? window : globalThis);

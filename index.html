@@ -1797,12 +1797,11 @@
     </script>
     <script>
         // The Settings button in the nav bar opens the same settings popup as the tools' Model badge.
-        document.write('<script src="math/constants/shared.js?t=' + Date.now() + '"><\/script>');
-        document.write('<script src="math/constants/course.js?t=' + Date.now() + '"><\/script>');
-        document.write('<script src="math/constants/wgs84.js?t=' + Date.now() + '"><\/script>');
-        document.write('<script src="math/propagation/solvers.js?t=' + Date.now() + '"><\/script>');
-        document.write('<script src="math/settings.js?t=' + Date.now() + '"><\/script>');
-        document.write('<script src="assets/orbit-settings-panel.js?t=' + Date.now() + '"><\/script>');
+
+
+
+
+        import('./assets/orbit-settings-panel.js').catch(console.error);
     </script>
 </body>
 </html>

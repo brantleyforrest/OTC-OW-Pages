@@ -653,7 +653,7 @@
                             <button type="button" class="btn" id="new-problem">New Problem</button>
                         </div>
                         <p class="ctl-caption mode-caption" id="mode-caption"></p>
-                        <p class="ctl-caption course-note">Course material: course constants and two-body motion, whatever the model settings.</p>
+                        <p class="ctl-caption course-note">Course material: OTC Constants and two-body motion, whatever the model settings.</p>
                         <div class="segmented sections" id="section" role="group" aria-label="Choose a section">
                             <button type="button" data-value="rv" aria-pressed="true">R-V to COEs</button>
                             <button type="button" data-value="coebox" aria-pressed="false">COE Boxes</button>
@@ -758,43 +758,108 @@
             v.src = '../../assets/vendor.js?t=' + t;
             v.onload = v.onerror = function () {
                 (window.Vendor ? Vendor.script('katex') : Promise.resolve()).then(function () {
-                    [
-                        '../../assets/tool-kit.js',
-                        '../../assets/earth-land.js',
-                        '../../assets/earth-scene.js',
-                        '../../math/constants/shared.js',
-                        '../../math/constants/course.js',
-                        '../../math/constants/wgs84.js',
-                        '../../math/propagation/solvers.js',
-                        '../../math/settings.js',
-                        '../../math/practice-common.js',
-                        'test-1-practice-math.js',
-                        '../../assets/orbit-settings-panel.js',
-                        '../answer-check.js',
-                        '../../assets/tex-render.js',
-                        'satellite-motion.js',
-                        'rv-coe-problems.js',
-                        'rv-coe-scene.js',
-                        'maneuvers-problems.js',
-                        'test-1-maneuver-problems.js',
-                        'test-1-maneuver-scene.js',
-                        '../../tools/inertial-frame/inertial-rendezvous/inertial-rendezvous-scene.js',
-                        'test-1-rendezvous-problems.js',
-                        'test-1-rendezvous-scene.js',
-                        'test-1-tof-problems.js',
-                        'test-1-tof-scene.js',
-                        'test-1-ground-track-problems.js',
-                        'test-1-ground-track-scene.js',
-                        'test-1-coe-box-problems.js',
-                        'test-1-propulsion-problems.js',
-                        'test-1-law-matching.js',
-                        'test-1-practice.js'
-                    ].forEach(function (src) {
-                        const s = document.createElement('script');
-                        s.src = src + '?t=' + t;
-                        s.async = false;
-                        document.body.appendChild(s);
-                    });
+                    import('../../app/load-page.mjs').then(({loadPage}) => loadPage([
+    [
+        "../../assets/tool-kit.js",
+        "classic"
+    ],
+    [
+        "../../assets/earth-land.js",
+        "classic"
+    ],
+    [
+        "../../assets/earth-scene.js",
+        "classic"
+    ],
+    [
+        "../practice-common.js",
+        "module"
+    ],
+    [
+        "test-1-practice-math.js",
+        "module"
+    ],
+    [
+        "../../assets/orbit-settings-panel.js",
+        "module"
+    ],
+    [
+        "../answer-check.js",
+        "classic"
+    ],
+    [
+        "../../assets/tex-render.js",
+        "classic"
+    ],
+    [
+        "satellite-motion.js",
+        "classic"
+    ],
+    [
+        "rv-coe-problems.js",
+        "classic"
+    ],
+    [
+        "rv-coe-scene.js",
+        "classic"
+    ],
+    [
+        "maneuvers-problems.js",
+        "module"
+    ],
+    [
+        "test-1-maneuver-problems.js",
+        "classic"
+    ],
+    [
+        "test-1-maneuver-scene.js",
+        "classic"
+    ],
+    [
+        "../../tools/inertial-frame/inertial-rendezvous/inertial-rendezvous-scene.js",
+        "module"
+    ],
+    [
+        "test-1-rendezvous-problems.js",
+        "classic"
+    ],
+    [
+        "test-1-rendezvous-scene.js",
+        "classic"
+    ],
+    [
+        "test-1-tof-problems.js",
+        "classic"
+    ],
+    [
+        "test-1-tof-scene.js",
+        "classic"
+    ],
+    [
+        "test-1-ground-track-problems.js",
+        "classic"
+    ],
+    [
+        "test-1-ground-track-scene.js",
+        "classic"
+    ],
+    [
+        "test-1-coe-box-problems.js",
+        "classic"
+    ],
+    [
+        "test-1-propulsion-problems.js",
+        "module"
+    ],
+    [
+        "test-1-law-matching.js",
+        "classic"
+    ],
+    [
+        "test-1-practice.js",
+        "classic"
+    ]
+], document.baseURI, t)).catch(console.error);
                 });
             };
             document.body.appendChild(v);

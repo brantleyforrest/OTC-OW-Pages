@@ -1,3 +1,4 @@
+import {constants} from "../../math/foundations/constants/profiles.mjs";
 // Problem definitions, generators, and math walkthroughs for Orbital Maneuvers:
 // Hohmann Transfers and Simple Plane Changes (Inclination and Polar Orbit RAAN).
 // Strictly adheres to the fundamental formulas taught in class:
@@ -17,7 +18,7 @@
     // The solvers are course math: test-1-practice-math.js, section maneuver.
     const MAN = global.TestReviewMath.maneuver;
     const { MU, R_EARTH, solveHohmann, solveInclinationChange, solvePolarRaanChange, solveCombined } = MAN;
-    const GEO = global.OrbitConstants.LESSON.rGeo;
+    const GEO = constants.LESSON.rGeo;
     const D2R = Math.PI / 180;
     const R2D = 180 / Math.PI;
 

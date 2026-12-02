@@ -1,13 +1,16 @@
+import * as math from '../../math/index.mjs';
+import {createCwDisplay} from '../../app/cw-display.mjs';
+import {angles} from '../../app/orbit-units.mjs';
 // test-2-practice-math.js
 // Test 2 Practice's own math, written as the course teaches it: relative motion with CW, RMOEs, the element-difference method and the names of the motions.
-// It joins TestReviewMath (math/practice-common.js), built from the course constants whatever the
-// site's settings say, and never calls OrbitMath, so the tests can check the two against each other.
-// No DOM. Load after math/practice-common.js.
+// It joins TestReviewMath (study/practice-common.js), built from the OTC Constants whatever the
+// site's settings say, and uses canonical scientific functions and retains documented course-specific conventions.
+// No DOM. Load after study/practice-common.js.
 (function (global) {
     'use strict';
 
     const TRM = global.TestReviewMath;
-    if (!TRM) throw new Error('test-2-practice-math.js: load math/practice-common.js first');
+    if (!TRM) throw new Error('test-2-practice-math.js: load study/practice-common.js first');
 
     /* Relative motion: CW, RMOEs, element differences (Test 2) ------------------------------------ */
     TRM.define('rpo', ['vec', 'kepler'], function (C, OC, V, K) {
@@ -23,8 +26,8 @@
 
         const ORBITS = OC.ORBIT_PRESETS;
 
-        function meanMotion(a) { return Math.sqrt(MU / (a * a * a)); }
-        function period(a) { return TWO_PI / meanMotion(a); }
+        function meanMotion(a) { return math.circularMeanMotion(a,MU); }
+        function period(a) { return math.ellipsePeriod(a,MU); }
         function wrap360(deg) {
             const w = ((deg % 360) + 360) % 360;
             return w === 360 ? 0 : w;
@@ -43,165 +46,25 @@
         // ---------- vectors ----------
         const { dot, cross, norm, unit, sub } = V;
 
-        // ---------- RMOEs (course model) ----------
-        function rmoeFromState(state, n) {
-            const [x0, y0, z0, vx, vy, vz] = state;
-            const xc = 4 * x0 + 2 * vy / n;
-            const yc0 = y0 - 2 * vx / n;
-            const C = Math.hypot(xc - x0, vx / n);
-            const zmax = Math.hypot(z0, vz / n);
-            return {
-                xc, yc0, C, zmax,
-                M0: C < TINY ? null : wrap360(Math.atan2(vx / n, xc - x0) * R2D),
-                dM0: zmax < TINY ? null : wrap360(Math.atan2(z0, vz / n) * R2D)
-            };
-        }
-
-        function stateFromRmoe(rmoe, n, t) {
-            t = t || 0;
-            const M = n * t + (rmoe.M0 === null ? 0 : rmoe.M0) * D2R;
-            const dM = n * t + (rmoe.dM0 === null ? 0 : rmoe.dM0) * D2R;
-            const ycDot = -1.5 * n * rmoe.xc;
-            return [
-                rmoe.xc - rmoe.C * Math.cos(M),
-                rmoe.yc0 + ycDot * t + 2 * rmoe.C * Math.sin(M),
-                rmoe.zmax * Math.sin(dM),
-                n * rmoe.C * Math.sin(M),
-                ycDot + 2 * n * rmoe.C * Math.cos(M),
-                n * rmoe.zmax * Math.cos(dM)
-            ];
-        }
-
-        // The whole NMC that chase is on right now: one revolution of the course model from these
-        // RMOEs with the drift held still, so the loop sits around the current center and moves with
-        // chase. count + 1 points [x, y, z, ...] in km, the last repeating the first to close it.
-        function nmcLoop(rmoe, count) {
-            count = count || 120;
-            const out = new Float64Array(3 * (count + 1));
-            const m0 = (rmoe.M0 === null ? 0 : rmoe.M0) * D2R, d0 = (rmoe.dM0 === null ? 0 : rmoe.dM0) * D2R;
-            for (let k = 0; k <= count; k++) {
-                const a = 2 * Math.PI * k / count;
-                out[3 * k] = rmoe.xc - rmoe.C * Math.cos(m0 + a);
-                out[3 * k + 1] = rmoe.yc0 + 2 * rmoe.C * Math.sin(m0 + a);
-                out[3 * k + 2] = rmoe.zmax * Math.sin(d0 + a);
-            }
-            return out;
-        }
-
-        function rmoeAt(rmoe, n, t) {
-            const adv = n * t * R2D;
-            return {
-                xc: rmoe.xc,
-                yc0: rmoe.yc0 - 1.5 * n * rmoe.xc * t,
-                C: rmoe.C,
-                zmax: rmoe.zmax,
-                M0: rmoe.M0 === null ? null : wrap360(rmoe.M0 + adv),
-                dM0: rmoe.dM0 === null ? null : wrap360(rmoe.dM0 + adv)
-            };
-        }
-
-        function driftRate(rmoe, n, aTarget) {
-            return {
-                kmPerSec: -1.5 * n * rmoe.xc,
-                kmPerRev: -3 * Math.PI * rmoe.xc,
-                degPerRev: -(540 / aTarget) * rmoe.xc
-            };
-        }
-
-        function boundaryTable(rmoe, n) {
-            const ycDot = -1.5 * n * rmoe.xc;
-            const { xc, yc0, C, zmax } = rmoe;
-            return {
-                inPlane: [
-                    { name: 'Bottom', angle: 0, x: xc - C, y: yc0, vx: 0, vy: ycDot + 2 * n * C },
-                    { name: 'Front', angle: 90, x: xc, y: yc0 + 2 * C, vx: n * C, vy: ycDot },
-                    { name: 'Top', angle: 180, x: xc + C, y: yc0, vx: 0, vy: ycDot - 2 * n * C },
-                    { name: 'Back', angle: 270, x: xc, y: yc0 - 2 * C, vx: -n * C, vy: ycDot }
-                ],
-                cross: [
-                    { name: '+P.C.', angle: 0, z: 0, vz: n * zmax },
-                    { name: 'Left', angle: 90, z: zmax, vz: 0 },
-                    { name: '−P.C.', angle: 180, z: 0, vz: -n * zmax },
-                    { name: 'Right', angle: 270, z: -zmax, vz: 0 }
-                ]
-            };
-        }
-
-        function timeToAngle(nowDeg, targetDeg, n) {
-            return wrap360(targetDeg - nowDeg) / 360 * (TWO_PI / n);
-        }
-
-        // ---------- CW equations (course model) ----------
-        function cwPropagate(state, n, t) {
-            const [x0, y0, z0, vx, vy, vz] = state;
-            const c = Math.cos(n * t);
-            const s = Math.sin(n * t);
-            return [
-                4 * x0 + 2 * vy / n - (3 * x0 + 2 * vy / n) * c + (vx / n) * s,
-                y0 - 2 * vx / n - (3 * vy + 6 * n * x0) * t + (2 * vx / n) * c + (4 * vy / n + 6 * x0) * s,
-                z0 * c + (vz / n) * s,
-                (3 * n * x0 + 2 * vy) * s + vx * c,
-                -(3 * vy + 6 * n * x0) - 2 * vx * s + (4 * vy + 6 * n * x0) * c,
-                -n * z0 * s + vz * c
-            ];
-        }
-
-        function stm(n, t) {
-            const c = Math.cos(n * t);
-            const s = Math.sin(n * t);
-            return {
-                rr: [[4 - 3 * c, 0, 0], [6 * (s - n * t), 1, 0], [0, 0, c]],
-                rv: [[s / n, 2 * (1 - c) / n, 0], [-2 * (1 - c) / n, (4 * s - 3 * n * t) / n, 0], [0, 0, s / n]],
-                vr: [[3 * n * s, 0, 0], [-6 * n * (1 - c), 0, 0], [0, 0, -n * s]],
-                vv: [[c, 2 * s, 0], [-2 * s, 4 * c - 3, 0], [0, 0, c]]
-            };
-        }
-
-        // The velocity needed at r0 to arrive at r1 after time t, or null where no answer exists.
-        function transferVelocity(r0, r1, n, t) {
-            const m = stm(n, t);
-            const bx = r1[0] - (m.rr[0][0] * r0[0]);
-            const by = r1[1] - (m.rr[1][0] * r0[0] + r0[1]);
-            const bz = r1[2] - m.rr[2][2] * r0[2];
-            const a = m.rv[0][0], b = m.rv[0][1], c = m.rv[1][0], d = m.rv[1][1];
-            const det = a * d - b * c;                       // (8(1 - cos) - 3 nt sin) / n^2
-            if (Math.abs(det) * n * n < 1e-9) return null;
-            let vz = 0;
-            const sz = m.rv[2][2];                           // sin(nt) / n
-            if (Math.abs(sz) * n < 1e-9) {
-                if (Math.abs(bz) > 1e-9) return null;
-            } else {
-                vz = bz / sz;
-            }
-            return [(d * bx - b * by) / det, (-c * bx + a * by) / det, vz];
-        }
-
-        function applyBurn(state, dv) {
-            return [state[0], state[1], state[2], state[3] + dv[0], state[4] + dv[1], state[5] + dv[2]];
-        }
-
-        // Rules of thumb. Results are km/s; "d" means want minus have.
-        const rule = {
-            recenter: (n, dyc) => -(n / 2) * dyc,
-            resize: (n, dC, xdotSign) => (xdotSign < 0 ? -1 : 1) * n * dC,
-            raise: (n, dxc) => (n / 2) * dxc,
-            driftOverRevs: (n, dyc, k) => -(n / (6 * Math.PI)) * (dyc / k),
-            crossTrack: (n, dzmax, zdotSign) => (zdotSign < 0 ? -1 : 1) * n * dzmax
-        };
+        // Equations (97–119, 126–127): use the same canonical CW/modal implementation
+        // as the explorer. The display boundary preserves course degrees, labels,
+        // singular-targeting policy and typed position buffers. No live settings are read.
+        const {rmoeFromState,stateFromRmoe,nmcLoop,rmoeAt,driftRate,boundaryTable,
+            timeToAngle,cwPropagate,stm,transferVelocity,applyBurn,rule,
+            classifyMotion,sampleTrajectory}=createCwDisplay(C,OC,angles);
 
         // ---------- orbits (exact model) ----------
         function keplerE(M, e) { return K.solve(wrapPi(M), e); }
 
         function meanFromTrue(nuDeg, e) {
-            const h = nuDeg * D2R / 2;
-            const E = 2 * Math.atan2(Math.sqrt(1 - e) * Math.sin(h), Math.sqrt(1 + e) * Math.cos(h));
-            return E - e * Math.sin(E);
+            // Equation (120), convert the course's degrees to radians; preserve the signed revolution.
+            const m=math.ellipticMeanFromTrue(nuDeg*D2R,e);
+            return nuDeg>=0&&m<0?m+TWO_PI:nuDeg<0&&m>0?m-TWO_PI:m;
         }
 
         function trueFromMean(M, e) {
-            const E = keplerE(M, e);
-            const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
-            return wrap360(nu * R2D);
+            // Equation (121): solve Kepler, then return a principal degree angle.
+            return wrap360(math.ellipticTrueFromEccentric(keplerE(M,e),e)*R2D);
         }
 
         // The same orbit t seconds later. Always computed from the elements, never stepped.
@@ -218,152 +81,73 @@
         }
 
         function coesToRv(coe) {
-            const i = coe.i * D2R, O = coe.raan * D2R, w = coe.argp * D2R, nu = coe.nu * D2R;
-            const cO = Math.cos(O), sO = Math.sin(O), cw = Math.cos(w), sw = Math.sin(w);
-            const ci = Math.cos(i), si = Math.sin(i);
-            const P = [cO * cw - sO * sw * ci, sO * cw + cO * sw * ci, sw * si];
-            const Q = [-cO * sw - sO * cw * ci, -sO * sw + cO * cw * ci, cw * si];
-            const p = coe.a * (1 - coe.e * coe.e);
-            const r = p / (1 + coe.e * Math.cos(nu));
-            const k = Math.sqrt(MU / p);
-            const cn = Math.cos(nu), sn = Math.sin(nu);
-            return {
-                r: [r * (cn * P[0] + sn * Q[0]), r * (cn * P[1] + sn * Q[1]), r * (cn * P[2] + sn * Q[2])],
-                v: [k * (-sn * P[0] + (coe.e + cn) * Q[0]), k * (-sn * P[1] + (coe.e + cn) * Q[1]), k * (-sn * P[2] + (coe.e + cn) * Q[2])]
-            };
+            // Equations (46–48): p-based canonical conic state, ECI km and km/s.
+            return math.stateFromElements({p:coe.a*(1-coe.e*coe.e),e:coe.e,
+                i:coe.i*D2R,raan:coe.raan*D2R,argp:coe.argp*D2R,nu:coe.nu*D2R},MU);
         }
 
         // The conic through an ECI state: semi-latus rectum p, eccentricity e, perifocal unit
         // vectors P (toward perigee, or along r for a circle) and Q, and the true anomaly nu0 (rad)
         // of r. null when the state does not define an orbit.
         function conicFromRv(r, v) {
-            const h = cross(r, v);
-            const hn = norm(h), rn = norm(r);
-            if (hn === 0 || rn === 0) return null;
-            const ev = cross(v, h).map((x, k) => x / MU - r[k] / rn);   // eccentricity vector
-            const e = norm(ev);
-            const P = e > 1e-9 ? ev.map((x) => x / e) : r.map((x) => x / rn);
-            const Q = cross(h.map((x) => x / hn), P);
-            return { p: hn * hn / MU, e, P, Q, nu0: Math.atan2(dot(r, Q), dot(r, P)) };
+            // Equations (38–42): canonical invariants; circular drawing chooses R as P.
+            if(norm(r)===0)return null;
+            const q=math.orbitalInvariants(Array.from(r),Array.from(v),MU);
+            if(q.planeUnresolved)return null;
+            const P=q.e>1e-9?unit(q.eVec):unit(r),Q=cross(unit(q.h),P);
+            return {p:q.p,e:q.e,P,Q,nu0:Math.atan2(dot(r,Q),dot(r,P))};
         }
 
         // The RIC axes at time t, as ECI unit vectors, with the target's state and the frame's turn rate.
         function ricBasis(targetCoe, t) {
-            const rv = coesToRv(t ? coeAt(targetCoe, t) : targetCoe);
-            const h = cross(rv.r, rv.v);
-            const R = unit(rv.r);
-            const C = unit(h);
-            const I = cross(C, R);
-            const rr = dot(rv.r, rv.r);
-            return { R, I, C, r: rv.r, v: rv.v, omega: norm(h) / rr };
+            const rv=coesToRv(t?coeAt(targetCoe,t):targetCoe);
+            // Equations (34–35): two-body reference has no out-of-plane acceleration.
+            const {Q,omega}=math.ricFrame(rv.r,rv.v,[0,0,0]);
+            const [R,I,C]=Q;
+            return {R,I,C,r:rv.r,v:rv.v,omega:omega[2]};
         }
 
         function ricToEci(rho, basis) {
-            return [
-                rho[0] * basis.R[0] + rho[1] * basis.I[0] + rho[2] * basis.C[0],
-                rho[0] * basis.R[1] + rho[1] * basis.I[1] + rho[2] * basis.C[1],
-                rho[0] * basis.R[2] + rho[1] * basis.I[2] + rho[2] * basis.C[2]
-            ];
+            // Equation (32): position components transformed through the inverse rotation.
+            return math.matVec(math.transpose([basis.R,basis.I,basis.C]),Array.from(rho).slice(0,3));
         }
 
         // Chase's ECI state from its RIC state: r = rT + rho, v = vT + omega x rho + rho dot,
         // with the frame turning at basis.omega about C.
         function chaseRvFromRic(state, basis) {
-            const w = basis.omega;
-            const rho = ricToEci(state, basis);
-            const rel = ricToEci([state[3] - w * state[1], state[4] + w * state[0], state[5]], basis);
-            return { r: basis.r.map((x, k) => x + rho[k]), v: basis.v.map((x, k) => x + rel[k]) };
+            // Equation (37): include rotating-frame velocity before translating to ECI.
+            const q=math.inertialState(Array.from(state).slice(0,3),Array.from(state).slice(3,6),
+                [basis.R,basis.I,basis.C],[0,0,basis.omega]);
+            return {r:math.add(basis.r,q.r),v:math.add(basis.v,q.v)};
         }
 
         // Linear mapping from element differences to RMOEs (the method the course teaches).
         function rmoeFromCoes(targetCoe, chaseCoe) {
-            const a = targetCoe.a;
-            const n = meanMotion(a);
-            const i = targetCoe.i * D2R;
-            const u = (targetCoe.argp + targetCoe.nu) * D2R;
-            const Mc = meanFromTrue(chaseCoe.nu, chaseCoe.e);
-            const du = wrapPi(chaseCoe.argp * D2R + Mc - u);
-            const di = (chaseCoe.i - targetCoe.i) * D2R;
-            const dO = wrapPi((chaseCoe.raan - targetCoe.raan) * D2R);
-            let z, zDotOverN;
-            if (Math.abs(Math.sin(i)) < EQUATORIAL) {
-                // A (nearly) equatorial target: chase's node can be anywhere, so the small-angle form in
-                // di and dO does not hold. Use chase's orbit normal h: z = -a h.R and z'/n = -a h.I,
-                // scaled by theta / sin theta (theta the angle between the planes), so a plain
-                // inclination difference gives exactly a di sin u, as in the small-angle form.
-                const b = ricBasis(targetCoe, 0);
-                const h = orbitNormal(chaseCoe);
-                const hR = dot(h, b.R), hI = dot(h, b.I), s = Math.min(1, Math.hypot(hR, hI));
-                const f = s > 1e-12 ? Math.asin(s) / s : 1;
-                z = -a * f * hR;
-                zDotOverN = -a * f * hI;
-            } else {
-                z = a * (di * Math.sin(u) - dO * Math.sin(i) * Math.cos(u));
-                zDotOverN = a * (di * Math.cos(u) + dO * Math.sin(i) * Math.sin(u));
-            }
-            const C = chaseCoe.a * chaseCoe.e;
-            const zmax = Math.hypot(z, zDotOverN);
-            return {
-                xc: chaseCoe.a - a,
-                yc0: a * wrapPi(du + dO * Math.cos(i)),
-                C,
-                zmax,
-                M0: C < TINY ? null : wrap360(Mc * R2D),
-                dM0: zmax < TINY ? null : wrap360(Math.atan2(z, zDotOverN) * R2D),
-                n
-            };
+            // Equations (122–123): course near-circular map; no nonlinear equivalence claimed.
+            const m=math.rmoeFromCoes(toRad(targetCoe),toRad(chaseCoe),MU);
+            return {...m,M0:m.C<TINY?null:wrap360(m.M0*R2D),dM0:m.zmax<TINY?null:wrap360(m.dM0*R2D)};
         }
 
-        const EQUATORIAL = 0.02;   // |sin i| below this (about 1.1°) counts as an equatorial target
-        function orbitNormal(coe) {
-            const i = coe.i * D2R, O = coe.raan * D2R;
-            return [Math.sin(i) * Math.sin(O), -Math.sin(i) * Math.cos(O), Math.cos(i)];
-        }
+        const toRad=c=>({...c,i:c.i*D2R,raan:c.raan*D2R,argp:c.argp*D2R,nu:c.nu*D2R});
+        const toDeg=c=>({...c,i:c.i*R2D,raan:wrap360(c.raan*R2D),argp:wrap360(c.argp*R2D),nu:wrap360(c.nu*R2D)});
 
         // The inverse of rmoeFromCoes: chase's elements for a circular target and a set of RMOEs, so
         // that rmoeFromCoes(target, coesFromRmoe(target, rmoe)) gives the same RMOEs back. An
         // undefined M0 or dM0 (null) is taken as 0.
         function coesFromRmoe(targetCoe, rmoe) {
-            const a = targetCoe.a;
-            const i = targetCoe.i * D2R;
-            const u = (targetCoe.argp + targetCoe.nu) * D2R;
-            const aC = a + rmoe.xc;
-            const eC = rmoe.C / aC;
-            const Mc = (rmoe.M0 === null || rmoe.M0 === undefined ? 0 : rmoe.M0) * D2R;
-            const dM = (rmoe.dM0 === null || rmoe.dM0 === undefined ? 0 : rmoe.dM0) * D2R;
-            const z = rmoe.zmax * Math.sin(dM), zd = rmoe.zmax * Math.cos(dM);
-            let iC, raanC;
-            if (Math.abs(Math.sin(i)) < EQUATORIAL) {
-                // Tilt the target's plane by theta about the line dM behind the target.
-                const b = ricBasis(targetCoe, 0);
-                const th = Math.min(Math.PI / 2, rmoe.zmax / a), s = Math.sin(th), c = Math.cos(th);
-                const Mhat = [0, 1, 2].map(k => Math.sin(dM) * b.R[k] + Math.cos(dM) * b.I[k]);
-                const h = [0, 1, 2].map(k => c * b.C[k] - s * Mhat[k]);
-                iC = Math.acos(Math.max(-1, Math.min(1, h[2])));
-                raanC = Math.hypot(h[0], h[1]) < 1e-12 ? targetCoe.raan * D2R : Math.atan2(h[0], -h[1]);
-            } else {
-                iC = i + (z * Math.sin(u) + zd * Math.cos(u)) / a;
-                raanC = targetCoe.raan * D2R + (zd * Math.sin(u) - z * Math.cos(u)) / (a * Math.sin(i));
-            }
-            const dO = wrapPi(raanC - targetCoe.raan * D2R);
-            const argpC = u + rmoe.yc0 / a - dO * Math.cos(i) - Mc;
-            return {
-                a: aC, e: eC, i: iC * R2D, raan: wrap360(raanC * R2D),
-                argp: wrap360(argpC * R2D), nu: wrap360(trueFromMean(Mc, eC))
-            };
+            // Equations (124–125): inverse course map, only supported nearby elliptic orbits.
+            const m={...rmoe,M0:rmoe.M0==null?(rmoe.C===0?null:0):rmoe.M0*D2R,
+                dM0:rmoe.dM0==null?(rmoe.zmax===0?null:0):rmoe.dM0*D2R};
+            return toDeg(math.coesFromRmoe(toRad(targetCoe),m));
         }
 
         // Exact relative position and its rate in the RIC frame at time t.
         function relativeState(targetCoe, chaseCoe, t) {
-            const basis = ricBasis(targetCoe, t);
-            const c = coesToRv(t ? coeAt(chaseCoe, t) : chaseCoe);
-            const dr = sub(c.r, basis.r);
-            const dv = sub(c.v, basis.v);
-            const rho = [dot(dr, basis.R), dot(dr, basis.I), dot(dr, basis.C)];
-            const w = basis.omega;
-            // omega x rho with omega along C is [-w y, w x, 0]. Leaving this out gives the wrong rate.
-            const rhoDot = [dot(dv, basis.R) + w * rho[1], dot(dv, basis.I) - w * rho[0], dot(dv, basis.C)];
-            return { rho, rhoDot, range: norm(dr), basis, rT: basis.r, rC: c.r };
+            const basis=ricBasis(targetCoe,t),c=coesToRv(t?coeAt(chaseCoe,t):chaseCoe);
+            const dr=sub(c.r,basis.r),dv=sub(c.v,basis.v);
+            // Equation (36): velocity relative to rotating two-body RIC axes.
+            const q=math.rotatingState(dr,dv,[basis.R,basis.I,basis.C],[0,0,basis.omega]);
+            return {rho:q.r,rhoDot:q.v,range:norm(dr),basis,rT:basis.r,rC:c.r};
         }
 
         function sampleRelative(targetCoe, chaseCoe, t0, t1, count) {
@@ -377,14 +161,12 @@
         }
 
         function coeDifference(targetCoe, chaseCoe) {
-            return {
-                da: chaseCoe.a - targetCoe.a,
-                de: chaseCoe.e - targetCoe.e,
-                di: chaseCoe.i - targetCoe.i,
-                draan: wrap180(chaseCoe.raan - targetCoe.raan),
-                dargp: wrap180(chaseCoe.argp - targetCoe.argp),
-                dnu: wrap180(chaseCoe.nu - targetCoe.nu)
-            };
+            // Equation (128), signed angular differences; display in degrees.
+            const valid=c=>[c.a,c.e,c.i,c.raan,c.argp,c.nu].every(Number.isFinite)&&c.a>0&&c.e>=0&&c.e<1&&c.i>=0&&c.i<=180;
+            // The editor may supply an unvalidated candidate; only compare its raw fields.
+            if(!valid(targetCoe)||!valid(chaseCoe))return {da:chaseCoe.a-targetCoe.a,de:chaseCoe.e-targetCoe.e,di:chaseCoe.i-targetCoe.i,draan:wrap180(chaseCoe.raan-targetCoe.raan),dargp:wrap180(chaseCoe.argp-targetCoe.argp),dnu:wrap180(chaseCoe.nu-targetCoe.nu)};
+            const d=math.coeDifference(toRad(targetCoe),toRad(chaseCoe));
+            return {...d,di:d.di*R2D,draan:wrap180(d.draan*R2D),dargp:wrap180(d.dargp*R2D),dnu:wrap180(d.dnu*R2D)};
         }
 
         function coeFromDifference(targetCoe, diff) {
@@ -399,36 +181,6 @@
         }
 
         // ---------- description, sampling, plans ----------
-        const MOTIONS = {
-            '000': ['perch', 'Perch'],
-            '100': ['linear-drift', 'Drift'],
-            '010': ['stationary-nmc', 'NMC'],
-            '110': ['drifting-nmc', 'Drifting NMC'],
-            '001': ['cross-track', 'Cross-track motion'],
-            '101': ['drifting-cross-track', 'Snake'],
-            '011': ['nmc-cross-track', 'Cross-Track NMC'],
-            '111': ['corkscrew', 'Corkscrew']
-        };
-
-        function classifyMotion(rmoe) {
-            const eps = Math.max(0.01, 0.002 * Math.max(Math.abs(rmoe.xc), rmoe.C, rmoe.zmax, 1));
-            const code = (Math.abs(rmoe.xc) > eps ? '1' : '0') + (rmoe.C > eps ? '1' : '0') + (rmoe.zmax > eps ? '1' : '0');
-            const [key, label] = MOTIONS[code];
-            if (key === 'perch' && Math.abs(rmoe.yc0) <= eps) return { key, label: 'At the target' };
-            return { key, label };
-        }
-
-        function sampleTrajectory(rmoe, n, t0, t1, count) {
-            const out = new Float64Array(count * 3);
-            for (let k = 0; k < count; k++) {
-                const t = count > 1 ? t0 + (t1 - t0) * k / (count - 1) : t0;
-                const s = stateFromRmoe(rmoe, n, t);
-                out[3 * k] = s[0]; out[3 * k + 1] = s[1]; out[3 * k + 2] = s[2];
-            }
-            return out;
-        }
-
-
         // toFixed of a tiny negative number gives '-0.000'; show it as '0.000'.
         const noNegZero = (text) => Number(text) === 0 ? text.replace('-', '') : text;
         const fmt = {

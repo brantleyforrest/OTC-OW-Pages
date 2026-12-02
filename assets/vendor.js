@@ -1,6 +1,6 @@
-/* Loads third-party libraries from vendor/. KaTeX is committed there. Three.js is not: run
- * scripts/fetch_vendor.py to download it, and without it Three.js loads from the CDN.
- * Keep versions in sync with that script.
+/* Loads third-party libraries from vendor/. Release acceptance requires pinned Three.js
+ * and its MIT license alongside KaTeX and fonts. The CDN is a missing-file recovery
+ * fallback only; offline acceptance rejects any external request. See vendor/three-pin.json.
  *
  *   const THREE = await Vendor.three();   // ES module, local first
  *   Vendor.script('katex').then(...);     // classic script, local first

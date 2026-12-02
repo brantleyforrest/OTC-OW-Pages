@@ -1,0 +1,17 @@
+{
+  "version": "0.170.0",
+  "upstreamTag": "r170",
+  "upstreamTree": "beab9e845f9e5ae11d648f55b24a0e910b56a85a",
+  "files": {
+    "three.module.min.js": {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r170/build/three.module.min.js",
+      "bytes": 691648,
+      "gitBlobSha1": "282d1087068fab752a7e59b65aaa61c8b0a4be8c"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r170/LICENSE",
+      "bytes": 1081,
+      "gitBlobSha1": "d33709fbf00f10b928bae20baf72a5c6da92d03a"
+    }
+  }
+}
