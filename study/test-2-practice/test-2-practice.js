@@ -37,8 +37,10 @@
         // Extra practice beyond the six test topics, kept at the end of the list.
         { key: 'vis-coe', label: 'Visualize from COEs', extra: true, module: window.Test2VisCoeProblems,
           types: [['random', 'Random'], ['in-plane', 'In-Plane'], ['cross', 'Cross-Track'], ['both', 'Both']] },
-        { key: 'later', label: 'RMOE Propagation', extra: true, module: Rmoe && { generate: () => Rmoe.generate('later'), grade: Rmoe.grade },
-          types: [['later', 'RMOE Propagation']] }
+        { key: 'burn-signs', label: 'Burn Effects on RMOEs', extra: true, module: window.Test2BurnSignsProblems,
+          types: [['random', 'Random'], ['in-plane', 'In-Plane'], ['cross', 'Cross-Track']] },
+        { key: 'later', label: 'RMOE Propagation', extra: true, module: Rmoe && { generate: (type) => Rmoe.generate(type === 'plots' ? 'plots' : 'later'), grade: Rmoe.grade },
+          types: [['plots', 'From Plots (GEO)'], ['later', 'From RMOEs']] }
     ].filter(s => s.module && (DEV || PUBLISHED.includes(s.key)));
     const byKey = Object.fromEntries(SECTIONS.map(s => [s.key, s]));
 

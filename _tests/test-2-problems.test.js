@@ -13,6 +13,7 @@ const Rmoe = require('../study/test-2-practice/test-2-rmoe-problems.js');
 const Coeric = require('../study/test-2-practice/test-2-coeric-problems.js');
 const Vis = require('../study/test-2-practice/test-2-visual-problems.js');
 const Burns = require('../study/test-2-practice/test-2-burns-problems.js');
+const BurnSigns = require('../study/test-2-practice/test-2-burn-signs-problems.js');
 
 const COUNT = 200;
 let passed = 0;
@@ -327,6 +328,64 @@ check(`RMOE Propagation: ${COUNT} problems against CW propagation`, () => {
         assert.deepStrictEqual(p.fields.slice(8).map(f => f.key), ['x', 'vx', 'y', 'vy', 'z', 'vz'], 'state in two columns');
     }
     assert.strictEqual(fracs.size, 3, 'a quarter, half, and whole period');
+});
+
+check('RMOE Propagation From Plots: 200 problems, GEO, RMOEs readable off the plot labels', () => {
+    for (let k = 0; k < COUNT; k++) {
+        const p = Rmoe.generate('plots');
+        checkNumeric(Rmoe, p);
+        assert.strictEqual(p.type, 'plots');
+        assert.strictEqual(p.viewIsGiven, true, 'the plots are the given');
+        assert.ok(Math.abs(p.model.a - M.GEO_A) < 1e-9, 'GEO target');
+        const r0 = p.model.rmoe, n = p.model.n;
+        const g = Rmoe.plotReadings(r0, n);
+        near((g.top + g.bottom) / 2, r0.xc, 1e-9, 'xc from top and bottom');
+        near((g.top - g.bottom) / 2, r0.C, 1e-9, 'C from top and bottom');
+        near((g.front + g.back) / 2, r0.yc0, 1e-9, 'yc0 from front and back');
+        near(g.left, r0.zmax, 1e-9, 'zmax from the swing');
+        // Chase's labeled place is the epoch state of these RMOEs.
+        const s0 = M.stateFromRmoe(r0, n, 0);
+        near(g.x, s0[0], 1e-9, 'x'); near(g.y, s0[1], 1e-9, 'y'); near(g.z, s0[2], 1e-9, 'z');
+        assert.ok(!/x_C =|y_\{C0\} =/.test(p.statement), 'the RMOEs are not given as numbers');
+        assert.strictEqual(p.steps[0].key, 'read', 'the walkthrough starts by reading the plots');
+        // The answers match CW propagation of the epoch state.
+        checkState(p, M.cwPropagate(s0, n, p.later * 2 * Math.PI / n), 1e-6, 'plots');
+    }
+});
+
+/* ---------- Burn Effects on RMOEs ---------- */
+check(`Burn Effects on RMOEs: ${COUNT} problems, signs of the change from the sheet's formulas before and after`, () => {
+    const seen = new Set();
+    for (let k = 0; k < COUNT; k++) {
+        const p = BurnSigns.generate('random');
+        checkPicks(BurnSigns, p);
+        seen.add(p.type);
+        assert.deepStrictEqual(p.fields.map(f => f.key), ['xc', 'C', 'zmax', 'yc0', 'drift'], 'homework grid order');
+        assert.ok(Math.abs(p.model.a - M.GEO_A) < 1e-9, 'GEO target');
+        const { n, start, dv } = p.model;
+        const before = sheetRmoe(start, n), after = sheetRmoe(start.map((v, i) => (i < 3 ? v : v + dv[i - 3])), n);
+        const sgn = (v, z) => (Math.abs(v) <= z ? '0' : v > 0 ? '+' : '-');
+        const want = { xc: sgn(after.xc - before.xc, 1e-6), C: sgn(after.C - before.C, 1e-6), zmax: sgn(after.zmax - before.zmax, 1e-6),
+            yc0: sgn(after.yc0 - before.yc0, 1e-6), drift: sgn(-1.5 * n * (after.xc - before.xc), 1e-12) };
+        Object.keys(want).forEach(key => assert.strictEqual(p.answers[key].value, want[key], key + ' in ' + p.type));
+        // A nonzero change is never so small that it could read as zero.
+        ['xc', 'C', 'zmax', 'yc0'].forEach(key => { const d = Math.abs(after[key] - before[key]); assert.ok(d < 1e-6 || d > 0.1, 'clear change in ' + key + ' (' + p.type + ')'); });
+    }
+    assert.strictEqual(seen.size, BurnSigns.templates.length, 'every scenario comes up');
+    ['in-plane', 'cross'].forEach(type => { for (let k = 0; k < 50; k++) assert.strictEqual(BurnSigns.generate(type).fields.length, 5); });
+});
+
+check('Burn Effects on RMOEs: the homework answer-key rows a to f', () => {
+    const row = p => ['xc', 'C', 'zmax', 'yc0', 'drift'].map(k => p.answers[k].value).join('');
+    const lowerAhead = () => { let p; do { p = BurnSigns.generate('lower'); } while (p.model.start[1] < 0); return p; };
+    for (let k = 0; k < 20; k++) {
+        assert.strictEqual(row(BurnSigns.generate('nmc-ahead')), '0+0-0', 'a) perch ahead to a target-centered NMC');
+        assert.strictEqual(row(lowerAhead()), '-+00+', 'b) perch ahead, lower a');
+        assert.strictEqual(row(BurnSigns.generate('east-perigee')), '--00+', 'c) perigee to an eastward drift');
+        assert.strictEqual(row(BurnSigns.generate('west-apogee')), '+-00-', 'd) apogee to a westward drift');
+        assert.strictEqual(row(BurnSigns.generate('nmc-behind')), '0+0+0', 'e) perch behind to a target-centered NMC');
+        assert.strictEqual(row(BurnSigns.generate('inc')), '00+00', 'f) inclination change on an NMC');
+    }
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);
