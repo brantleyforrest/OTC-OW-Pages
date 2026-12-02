@@ -1,4 +1,4 @@
-// The 3D view for time of flight problems on the Test 1 Practice page. Earth, the circular
+// The 3D view for time of flight problems on the Inertial Frame Problems page. Earth, the circular
 // orbit, and the satellite at u_0. The walkthrough plays the motion:
 // one lap at the steady rate n, then the sweep D from u_0, drawn as an arc behind the satellite.
 // A sweep of more than one lap spirals outward, so that each lap stays visible. Computed values

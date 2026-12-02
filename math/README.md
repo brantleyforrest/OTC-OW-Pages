@@ -11,7 +11,7 @@ This folder holds the math that more than one page uses. Math that only one page
 | `common.js` | Vector helpers, angle conversions and Kepler's equation. It also builds every math section (`OrbitMath.<section>`) and rebuilds them all when the reader switches constant sets. |
 | `time.js` | Julian dates, sidereal time, and the positions of the Sun and Moon. |
 | `elements.js` | Converts classical orbital elements to position and velocity, and back. |
-| `practice-common.js` | The math that Test 1 and Test 2 Practice share, written as the course teaches it. It keeps its own copy of each equation and always uses the course constants, so the tests can check it against the tools' math. |
+| `practice-common.js` | The math that Inertial Frame Problems and Relative Frame Problems share, written as the course teaches it. It keeps its own copy of each equation and always uses the course constants, so the tests can check it against the tools' math. |
 
 ## Folders
 

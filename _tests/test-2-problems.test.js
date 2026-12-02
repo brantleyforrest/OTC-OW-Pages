@@ -1,5 +1,5 @@
 // Run with: node _tests/test-2-problems.test.js
-// Generates 200 problems per Test 2 Practice section and checks each answer independently.
+// Generates 200 problems per Relative Frame Problems section and checks each answer independently.
 const assert = require('node:assert');
 globalThis.window = globalThis;
 require('./load-math.js');

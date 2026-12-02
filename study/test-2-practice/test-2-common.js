@@ -1,4 +1,4 @@
-// Test 2 Practice: helpers shared by the problem modules (random picks, target orbits, number
+// Relative Frame Problems: helpers shared by the problem modules (random picks, target orbits, number
 // formats, and the givens table). No DOM access, so the modules also run in Node.
 // Load as a classic script, after test-2-practice-math.js and tex-render.js.
 (function (global) {

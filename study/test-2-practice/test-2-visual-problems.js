@@ -1,4 +1,4 @@
-// Test 2 Practice, the Visualize sections: picture the motion before calculating anything.
+// Relative Frame Problems, the Visualize sections: picture the motion before calculating anything.
 //  - #vis-state: given chase's RIC position and velocity at epoch.
 //  - #vis-rmoe: given chase's six RMOEs.
 //  - #vis-coe: given the COEs of the target and of chase (load after test-2-coeric-problems.js).

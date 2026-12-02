@@ -57,7 +57,7 @@
     // The home page's Settings button. With it, the panel sets the site's settings with no tool open.
     const SITE_BUTTON = document.querySelector('[data-orbit-settings]');
     const PRACTICE = !global.OrbitMath && !SITE_BUTTON;
-    const PRACTICE_NOTE = 'Test 1 and Test 2 Practice always use the course material: course constants, two-body motion, and CW.';
+    const PRACTICE_NOTE = 'Inertial Frame Problems and Relative Frame Problems always use the course material: course constants, two-body motion, and CW.';
 
     /* Propagation choices --------------------------------------------------------------------------- */
     const FORCES = [

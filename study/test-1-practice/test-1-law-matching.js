@@ -1,4 +1,4 @@
-// Test 1 Practice, Laws section: a card-matching drill for Kepler's three laws and Newton's
+// Inertial Frame Problems, Laws section: a card-matching drill for Kepler's three laws and Newton's
 // four laws (his three laws of motion and his law of universal gravitation). The wording and
 // equations follow the lesson "Inertial Frame 2-Body Motion".
 // The student picks a law's name, then the card that describes it (or the other way round).

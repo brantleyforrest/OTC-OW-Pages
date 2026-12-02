@@ -1,4 +1,4 @@
-// Propulsion problems for the Test 1 Practice page. Every problem is solved with only three
+// Propulsion problems for the Inertial Frame Problems page. Every problem is solved with only three
 // equations, their algebraic rearrangements, and mass accounting (m_i = m_dry + m_p,
 // m_p = m_i - m_f):
 //   Ideal rocket equation    dV = Isp g_0 ln(m_i / m_f)

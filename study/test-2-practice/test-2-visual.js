@@ -1,4 +1,4 @@
-// Test 2 Practice: the motion names shared by the Visualize sections, and the number of revs every
+// Relative Frame Problems: the motion names shared by the Visualize sections, and the number of revs every
 // picture problem shows. No DOM access. Load after test-2-common.js.
 (function (global) {
     'use strict';

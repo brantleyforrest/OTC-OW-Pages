@@ -1,4 +1,4 @@
-// Test 2 Practice, ρ̄, ρ̄̇ to RMOEs (#rmoe), RMOEs to ρ̄, ρ̄̇ (#state), and RMOE Propagation (#later).
+// Relative Frame Problems, ρ̄, ρ̄̇ to RMOEs (#rmoe), RMOEs to ρ̄, ρ̄̇ (#state), and RMOE Propagation (#later).
 //  - forward: given a_target and chase's RIC position and velocity at epoch, find the six RMOEs and
 //    the drift rate (m/s and km/rev).
 //  - reverse: given the RMOEs with chase at a corner of the NMC, find its position and velocity.

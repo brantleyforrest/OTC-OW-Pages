@@ -1,4 +1,4 @@
-// Test 2 Practice, Burn Effects on RMOEs (#burn-signs). A one-sentence scenario at GEO: chase is
+// Relative Frame Problems, Burn Effects on RMOEs (#burn-signs). A one-sentence scenario at GEO: chase is
 // somewhere and makes one burn for a stated purpose. The student fills the homework's grid with
 // the sign of the change (+ up, − down, 0 unchanged) in x_C, C, z_max, y_C0, and the drift rate ẏ_C
 // from just before to just after the burn. Each problem is built from a starting state and the burn

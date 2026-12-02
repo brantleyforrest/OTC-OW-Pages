@@ -1,4 +1,4 @@
-// Test 1 Practice: seven problem sections on one page, the R-V problems, the COE box problems
+// Inertial Frame Problems: seven problem sections on one page, the R-V problems, the COE box problems
 // (test-1-coe-box-problems.js, checkboxes instead of typed answers), the orbital maneuver
 // problems, the rendezvous problems, the time of flight problems, the ground track problems,
 // and the propulsion problems,

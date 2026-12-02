@@ -1,4 +1,4 @@
-// Test 2 Practice, COE to RIC Signs (#coeric). The problem gives the classical orbital
+// Relative Frame Problems, COE to RIC Signs (#coeric). The problem gives the classical orbital
 // elements of a circular target and of a chase that differs a little, both with ω = 0 and the same
 // true anomaly (0°, 90°, 180°, or 270°; only 0° or 180° when chase's e differs, so chase is at its
 // perigee or apogee). The student gives the sign (+, −, or 0) of each part of chase's RIC position

@@ -1,4 +1,4 @@
-// R-V vector problems for Test 1 Practice. Each problem gives a position and a velocity with at
+// R-V vector problems for Inertial Frame Problems. Each problem gives a position and a velocity with at
 // most three nonzero components in total and at most two in either vector. The orbit is either
 // circular, or the satellite is at perigee or apogee. Every angle is a multiple of 45 degrees, so
 // a vector with two components has equal components. All six elements are asked for, and an

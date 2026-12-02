@@ -1,5 +1,5 @@
 // Run with: node _tests/test-1-problems.test.js
-// Generates 200 problems per Test 1 Practice section and checks each answer by a separate route.
+// Generates 200 problems per Inertial Frame Problems section and checks each answer by a separate route.
 // The givens are read back from the problem statement, as a student sees them, and the answers
 // are worked again from those numbers with formulas written here: Vallado's acos-and-quadrant
 // route for R-V to COEs and back, velocity vectors for plane changes, flying each rendezvous
@@ -35,7 +35,7 @@ Math.random = () => {
 };
 
 const COUNT = 200;
-// The course constants, which Test 1 Practice always uses (math/constants/course.js).
+// The course constants, which Inertial Frame Problems always uses (math/constants/course.js).
 const { mu: MU, re: R_EARTH } = globalThis.OrbitConstants.SETS.course;
 const G0 = 9.81;
 const D2R = Math.PI / 180;

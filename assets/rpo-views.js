@@ -1,4 +1,4 @@
-/* Drawing shared by the RIC tools and Test 2 Practice. It never owns time or state:
+/* Drawing shared by the RIC tools and Relative Frame Problems. It never owns time or state:
  * the page works out the motion and passes it in.
  *
  * Contents: the three flat RIC views (createRicPlane), the rule that fits several views to
@@ -16,7 +16,7 @@
     'use strict';
 
     // The relative-motion math these views draw with: the page passes its own (OrbitMath
-    // on the tools, TestReviewMath on Test 2 Practice) through RpoViews.useMath.
+    // on the tools, TestReviewMath on Relative Frame Problems) through RpoViews.useMath.
     let viewMath = null;
     function rpoMath() {
         return viewMath || (window.OrbitMath && window.OrbitMath.rpo) || (window.TestReviewMath && window.TestReviewMath.rpo);

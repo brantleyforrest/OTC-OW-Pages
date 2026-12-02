@@ -1,4 +1,4 @@
-// Test 2 Practice: the view beside each problem. The dual stage from RpoViews (the view from the
+// Relative Frame Problems: the view beside each problem. The dual stage from RpoViews (the view from the
 // left, a second RIC view, and the inertial view) for problems whose model holds a target and a
 // chase (model.kind 'motion'), or only RMOEs and the target's a (model.kind 'rel', the course
 // model alone).

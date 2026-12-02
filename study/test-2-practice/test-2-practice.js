@@ -1,4 +1,4 @@
-// Test 2 Practice: the page controller, modeled on test-1-practice.js. A section is one entry in
+// Relative Frame Problems: the page controller, modeled on test-1-practice.js. A section is one entry in
 // SECTIONS plus one problem module (window.Test2<Name>Problems with generate(type) and grade).
 // A section that is not built yet is simply not in the list, so it never shows in the selector.
 // Each section is one kind of homework problem: generate makes a new one, grade checks an answer.

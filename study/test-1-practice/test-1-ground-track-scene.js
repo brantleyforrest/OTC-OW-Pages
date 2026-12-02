@@ -1,4 +1,4 @@
-// The map view for ground track problems on the Test 1 Practice page. A flat world map with one
+// The map view for ground track problems on the Inertial Frame Problems page. A flat world map with one
 // period of the track, from ascending node 1 to node 2, arrows for the direction of travel, the
 // two labeled ascending nodes, and the satellite. There are no time marks, as on the test.
 // Latitude lines every 15° let the peaks be read. Each walkthrough step adds what it reads: the

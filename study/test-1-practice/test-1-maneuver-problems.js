@@ -1,4 +1,4 @@
-// Orbital maneuver problems for the Test 1 Practice page. The solvers and the
+// Orbital maneuver problems for the Inertial Frame Problems page. The solvers and the
 // worked math come from maneuvers-problems.js. This file picks the numbers and writes the
 // problem text in the same voice as the R-V problems. Every orbit is given by its radius from
 // Earth's center, never by its altitude.

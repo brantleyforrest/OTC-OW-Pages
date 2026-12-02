@@ -12,7 +12,7 @@
     /* In inertial-rendezvous-math.js, section rendezvousGeometry.            */
     /* Geometry only: no constants.                                       */
     /* ================================================================== */
-    // Test 1 Practice loads TestReviewMath (the practice math) instead of OrbitMath.
+    // Inertial Frame Problems loads TestReviewMath (the practice math) instead of OrbitMath.
     const OM = window.TestReviewMath || window.OrbitMath;   // practice passes its own copy
     const {
         D2R, R2D, TWO_PI, circularPeriod, conicRadius, pointAtAngle, departureAngle,
@@ -1466,7 +1466,7 @@
     /* Export                                                             */
     /* ------------------------------------------------------------------ */
     // The rendezvous math this scene uses: the page passes its own (OrbitMath on the tool,
-    // TestReviewMath on Test 1 Practice) through useMath.
+    // TestReviewMath on Inertial Frame Problems) through useMath.
     let sceneMath = null;
     function rendezvousMath() {
         return sceneMath || (global.OrbitMath && global.OrbitMath.rendezvous) || (global.TestReviewMath && global.TestReviewMath.rendezvous);

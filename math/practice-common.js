@@ -1,5 +1,5 @@
 // practice-common.js
-// The math Test 1 and Test 2 Practice both use, written as the course teaches it, and the plumbing
+// The math Inertial Frame Problems and Relative Frame Problems both use, written as the course teaches it, and the plumbing
 // that holds the rest. Each practice page keeps its own math in its folder
 // (study/test-1-practice/test-1-practice-math.js, study/test-2-practice/test-2-practice-math.js).
 // The practice math has its own copy of every equation and never calls OrbitMath, so the tests can
