@@ -1,4 +1,4 @@
-// Test 2 Practice, Burn Trajectories (#burns). Chase starts at rest relative to the target, either at
+// Relative Frame Problems, Burn Trajectories (#burns). Chase starts at rest relative to the target, either at
 // the target or perched ahead of or behind it (x_C = C = 0), picked at random, and makes one burn
 // straight up (+R), down (−R), forward (+I), or back (−I). The motion is drawn over
 // two revs in the view from the left. The student draws it on paper, then shows the answer (the

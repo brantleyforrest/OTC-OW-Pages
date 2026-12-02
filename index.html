@@ -862,10 +862,6 @@
                 max-width: none;
                 margin: 0;
             }
-
-            #view-guides .portal-card p.desc {
-                flex-grow: 1;
-            }
         }
 
         /* Mobile / Phone Responsive Optimization */
@@ -1488,10 +1484,7 @@
                     </svg>
                 </div>
 
-                <h2>Test 1 Practice</h2>
-                <p class="desc">
-                    R-V vectors to orbital elements, COE box problems (check every box that describes the orbit and the spacecraft's position), orbital maneuvers (Hohmann transfers, simple plane changes, and combined plane changes), coplanar and co-orbital rendezvous, time of flight with D = RT, reading orbital elements from the ground tracks of standard orbits, and propulsion (the rocket equation, F = ma, and burn time), plus a card-matching drill for Kepler's three laws and Newton's four laws. Practice mode builds each problem in 3D as it walks through the steps. Test mode accepts answers only, then shows the solution.
-                </p>
+                <h2>Inertial Frame Problems</h2>
 
                 <div style="margin-top: 1.75rem; display: flex; justify-content: center;">
                     <a href="study/test-1-practice/" class="btn-launch">
@@ -1514,42 +1507,13 @@
                     </svg>
                 </div>
 
-                <h2>Test 2 Practice</h2>
-                <p class="desc">
-                    Homework-style problems on relative motion in the RIC frame: signs of chase's position and velocity from two element sets, picturing the motion from element sets, a state, or RMOEs, converting between position and velocity and RMOEs, finding them a fraction of a period later, and the motion after a radial or in-track burn. Practice mode walks through the steps beside the picture. Test mode accepts answers only, then shows the solution.
-                </p>
+                <h2>Relative Frame Problems</h2>
 
                 <div style="margin-top: 1.75rem; display: flex; justify-content: center;">
                     <a href="study/test-2-practice/" data-dev-href="study/test-2-practice/?dev" class="btn-launch">
                         Launch Tool
                         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <div class="portal-card">
-                <div class="portal-card-icon gold">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                </div>
-
-                <h2>Study Materials</h2>
-                <p class="desc">
-                    The study materials can be accessed by clicking the link on the website.
-                </p>
-
-                <div style="margin-top: 1.75rem; display: flex; justify-content: center;">
-                    <a href="https://sites.google.com/view/limaotccrew/study-materials" target="_blank" rel="noopener noreferrer" class="btn-launch">
-                        Open Website
-                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                         </svg>
                     </a>
                 </div>
@@ -1790,7 +1754,7 @@
 
         initDevMode();
 
-        // Test 2 Practice: the card shows to everyone once a section is published.
+        // Relative Frame Problems: the card shows to everyone once a section is published.
         if (window.Test2Release && window.Test2Release.published.length) {
             document.getElementById('card-test-2').classList.remove('dev-only');
         }

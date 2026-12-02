@@ -1,4 +1,4 @@
-// Time of flight problems for the Test 1 Practice page, solved with D = RT on a circular orbit:
+// Time of flight problems for the Inertial Frame Problems page, solved with D = RT on a circular orbit:
 // Distance is the angle swept along the orbit, Rate is the mean motion n, and Time is the flight
 // time. One kind finds the time to sweep from u_0 to u_1 (T = D / n). The other finds where the
 // satellite is after a given time (D = n T, then u_1 = u_0 + D). The worked steps follow the

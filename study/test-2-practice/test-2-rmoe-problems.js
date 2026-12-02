@@ -1,9 +1,12 @@
-// Test 2 Practice, ρ̄, ρ̄̇ to RMOEs (#rmoe), RMOEs to ρ̄, ρ̄̇ (#state), and RMOE Propagation (#later).
+// Relative Frame Problems, ρ̄, ρ̄̇ to RMOEs (#rmoe), RMOEs to ρ̄, ρ̄̇ (#state), and RMOE Propagation (#later).
 //  - forward: given a_target and chase's RIC position and velocity at epoch, find the six RMOEs and
 //    the drift rate (m/s and km/rev).
 //  - reverse: given the RMOEs with chase at a corner of the NMC, find its position and velocity.
 //  - later (#later): given the RMOEs at epoch, find the RMOEs, drift rate, position and velocity
 //    1/4, 1/2, or 1 period later.
+//  - plots (#later, From Plots): the homework form of the same problem. The target is GEO and the
+//    RMOEs are not given; the view (from the left and from behind) is the given, with the plot's
+//    labeled values listed beside it, and the first step reads the RMOEs off the plots.
 // The answer is picked first from round values; the givens are computed from it with TestReviewMath.rpo and
 // rounded to 4 decimals (km) and 6 decimals (m/s), so the given numbers give back the round answer.
 // No DOM access. Load after test-2-practice-math.js, tex-render.js, and test-2-common.js.
@@ -184,8 +187,51 @@
      * find the RMOEs, the drift rate, and chase's position and velocity 1/4, 1/2, or 1 period later.
      * Every angle moves by the same fraction of 360°, so chase is at a corner again. */
     const LATER = [[0.25, '¼ period', '90°'], [0.5, '½ period', '180°'], [1, '1 period', '360°']];
-    function later() {
-        const a = C2.pickTargetA();
+
+    // The values the homework labels on its plots, for RMOEs r at epoch: the NMC's top, bottom,
+    // front, and back (from the left), the swing's two sides (from behind), and chase's place.
+    function plotReadings(r, n) {
+        const s = M.stateFromRmoe(r, n, 0);
+        return {
+            top: r.xc + r.C, bottom: r.xc - r.C, front: r.yc0 + 2 * r.C, back: r.yc0 - 2 * r.C,
+            left: r.zmax, right: -r.zmax, x: s[0], y: s[1], z: s[2],
+            // Which way chase moves across the target's plane (only matters at a plane crossing).
+            zDir: Math.abs(s[5]) < 1e-12 ? 0 : Math.sign(s[5])
+        };
+    }
+    function plotGiven(r, n) {
+        const g = plotReadings(r, n);
+        const k = v => C2.texNum(C2.plain(Math.abs(v) < 1e-9 ? 0 : v, 3));
+        const item = html => '<div class="given-item given-wide">' + prose(html) + '</div>';
+        const zText = r.zmax > 0
+            ? 'chase swings between $z = ' + k(g.left) + '$ km (left) and $z = ' + k(g.right) + '$ km (right)'
+            : 'chase stays in the target’s plane, $z = 0$';
+        const zNow = r.zmax > 0 ? ', $z = ' + k(g.z) + '$ km' + (g.zDir > 0 ? ', moving left' : g.zDir < 0 ? ', moving right' : '') : '';
+        return item('<b>From the left</b> (the NMC at epoch): top $x = ' + k(g.top) + '$ km, bottom $x = ' + k(g.bottom) + '$ km, front $y = ' + k(g.front) + '$ km, back $y = ' + k(g.back) + '$ km.') +
+            item('<b>From behind:</b> ' + zText + '.') +
+            item('<b>Chase at epoch:</b> $x = ' + k(g.x) + '$ km, $y = ' + k(g.y) + '$ km' + zNow + '.');
+    }
+    // The first step of a From Plots problem: the RMOEs at epoch, read off the plots.
+    function readStep(r, n) {
+        const g = plotReadings(r, n);
+        const q = v => p(v, 3);
+        const corner = C2.cornerName(r.M0);
+        const sw = r.zmax > 0 ? C2.swingName(r.dM0) : null;
+        return { key: 'read', title: 'Read the RMOEs off the plots', result: 'RMOEs at epoch',
+            caption: 'The NMC’s middle is its center, its height is 2C, and chase’s place on it gives M<sub>0</sub>.',
+            methods: [{ name: 'Read', html:
+                calc('x_C = \frac{x_{top} + x_{bottom}}{2}', ['\frac{' + q(g.top) + ' + ' + q(g.bottom) + '}{2}'], C2.fixed(r.xc, 3) + '\ \text{km}') +
+                calc('C = \frac{x_{top} - x_{bottom}}{2}', ['\frac{' + q(g.top) + ' - ' + q(g.bottom) + '}{2}'], C2.fixed(r.C, 3) + '\ \text{km}') +
+                calc('y_{C0} = \frac{y_{front} + y_{back}}{2}', ['\frac{' + q(g.front) + ' + ' + q(g.back) + '}{2}'], C2.fixed(r.yc0, 3) + '\ \text{km}') +
+                rule('Chase is at the ' + corner + ' of the NMC (0° bottom, 90° front, 180° top, 270° back).', '$M_0 = ' + C2.fixed(r.M0, 0) + '°$') +
+                (r.zmax > 0
+                    ? calc('z_{max} = z_{left}', [], C2.fixed(r.zmax, 3) + '\ \text{km}') +
+                      rule('Chase is at its ' + sw + ' (0° +P.C. moving left, 90° far left, 180° −P.C. moving right, 270° far right).', '$\Delta M_0 = ' + C2.fixed(r.dM0, 0) + '°$')
+                    : rule('No swing: $z_{max} = 0$ and $\Delta M_0$ is undefined.')) }] };
+    }
+
+    function later(fromPlots) {
+        const a = fromPlots ? M.GEO_A : C2.pickTargetA();
         const n = M.meanMotion(a);
         let truth = pickRmoe(a, true);
         if (truth.C === 0) truth = Object.assign(truth, { C: 1, M0: 90 * C2.randInt(0, 3) });
@@ -199,7 +245,7 @@
         const ms = v => C2.fixed(v * 1000, 4);
         const angleAfter = v => (v === null ? 'undefined' : C2.fixed(v, 0) + '°');
 
-        const steps = [nStep(a, n)];
+        const steps = fromPlots ? [readStep(truth, n), nStep(a, n)] : [nStep(a, n)];
         steps.push({ key: 'drift', title: 'Drift rate', result: '$' + C2.texNum(C2.fixed(drift.kmPerRev, 3)) + '$ km/rev',
             caption: 'x<sub>C</sub>, C, and z<sub>max</sub> do not change in natural motion; the center drifts at this rate.',
             methods: [{ name: 'Per second', html: calc('\\dot y_C = -\\tfrac{3}{2} n x_C', ['-1.5 \\times ' + sci(n) + ' \\times ' + p(truth.xc, 3) + '\\times 1000'], ms(drift.kmPerSec) + '\\ \\text{m/s}') },
@@ -225,25 +271,31 @@
             driftRev: { value: drift.kmPerRev, text: C2.fixed(drift.kmPerRev, 3) + ' km/rev' }
         });
         return {
-            type: 'later',
+            type: fromPlots ? 'plots' : 'later',
             model: { kind: 'rel', a, n, rmoe: truth, revs: 2, showStart: true, before: truth },
             title: 'RMOE Propagation',
-            prompt: prose('The target is in a circular ' + C2.orbitName(a) + ' orbit with $a = ' + C2.plain(a, 2) + '$ km. Chase’s RMOEs at epoch are given, and the view shows its natural motion. ' +
-                'Find the RMOEs, the drift rate, and chase’s position and velocity in the RIC frame <b>' + fracText + ' later</b>.'),
-            statement: C2.givenRmoe(truth),
-            overviewCaption: 'Chase (gold triangle) at epoch, on its natural motion (faint).',
+            prompt: fromPlots
+                ? prose('The target is geostationary ($a = ' + C2.plain(a, 2) + '$ km). The plots show chase’s natural motion from the left and from behind, with chase at epoch; their labeled values are listed below. ' +
+                    'Determine the RMOEs, the drift rate, and chase’s position and velocity in the RIC frame <b>' + fracText + ' later</b>.')
+                : prose('The target is in a circular ' + C2.orbitName(a) + ' orbit with $a = ' + C2.plain(a, 2) + '$ km. Chase’s RMOEs at epoch are given, and the view shows its natural motion. ' +
+                    'Find the RMOEs, the drift rate, and chase’s position and velocity in the RIC frame <b>' + fracText + ' later</b>.'),
+            statement: fromPlots ? plotGiven(truth, n) : C2.givenRmoe(truth),
+            // From Plots: the view is part of the problem, so Test mode shows it too.
+            viewIsGiven: Boolean(fromPlots),
+            overviewCaption: fromPlots ? 'The given plots: chase (gold triangle) at epoch, on its natural motion (faint).' : 'Chase (gold triangle) at epoch, on its natural motion (faint).',
             limitsHtml: C2.LIMITS,
             fields, answers, steps, later: frac, epochRmoe: truth
         };
     }
 
     function generate(type) {
-        if (type === 'later') return later();
+        if (type === 'later') return later(false);
+        if (type === 'plots') return later(true);
         if (type === 'forward') return forward();
         if (type === 'reverse') return reverse();
         return C2.chance(0.6) ? forward() : reverse();
     }
 
-    global.Test2RmoeProblems = { generate, grade: C2.grade, pickRmoe, roundState };
+    global.Test2RmoeProblems = { generate, grade: C2.grade, pickRmoe, roundState, plotReadings };
 })(typeof window !== 'undefined' ? window : globalThis);
 if (typeof module !== 'undefined') module.exports = globalThis.Test2RmoeProblems;

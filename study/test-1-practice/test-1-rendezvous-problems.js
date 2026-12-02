@@ -1,4 +1,4 @@
-// Rendezvous problems for the Test 1 Practice page: coplanar rendezvous (wait for the right phase
+// Rendezvous problems for the Inertial Frame Problems page: coplanar rendezvous (wait for the right phase
 // angle, then fly a Hohmann transfer) and co-orbital rendezvous (phasing orbits). The numbers come
 // from the course rendezvous solvers (test-1-practice-math.js, section rendezvous). The worked
 // steps follow the Inertial Frame Rendezvous lesson, with the course constants (mu and R_earth

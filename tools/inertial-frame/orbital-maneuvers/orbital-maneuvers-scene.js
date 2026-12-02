@@ -1,5 +1,5 @@
 // The 3D view for the Orbital Maneuvers tool. It is drawn the same way as the maneuver view on
-// the Test 1 Practice page (study/test-1-practice/test-1-maneuver-scene.js): the same colors, tube and arrow
+// the Inertial Frame Problems page (study/test-1-practice/test-1-maneuver-scene.js): the same colors, tube and arrow
 // sizes, camera framing, and labels. Unlike that view, every part is shown at once and is
 // rebuilt whenever a slider moves. A timeline from 0 to 1 moves the spacecraft through the
 // maneuver, and each burn brightens while it happens.

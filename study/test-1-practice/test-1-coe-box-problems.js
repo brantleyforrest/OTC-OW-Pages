@@ -1,4 +1,4 @@
-// COE box problems for the Test 1 Practice page. The problem gives a set of classical orbital
+// COE box problems for the Inertial Frame Problems page. The problem gives a set of classical orbital
 // elements, and the student checks every one of the 14 boxes on the course sheet that describes
 // the orbit or where the spacecraft is. The rules are the HP Prime app's (owBox in
 // ../../HP Prime OW/OTCOW-app.txt):

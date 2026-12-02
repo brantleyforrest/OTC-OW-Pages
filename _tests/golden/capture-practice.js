@@ -1,4 +1,4 @@
-// Records the first problems of every Test 1 and Test 2 Practice section, with a fixed seed, so a
+// Records the first problems of every Inertial Frame Problems and Relative Frame Problems section, with a fixed seed, so a
 // change to the math can be checked for changed answers.
 //   node _tests/golden/capture-practice.js <out.json> [site root]   write a snapshot
 //   node _tests/golden/compare.js <a.json> <b.json>                   compare two snapshots

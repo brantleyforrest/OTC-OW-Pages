@@ -1,5 +1,5 @@
 // test-2-practice-math.js
-// Test 2 Practice's own math, written as the course teaches it: relative motion with CW, RMOEs, the element-difference method and the names of the motions.
+// Relative Frame Problems' own math, written as the course teaches it: relative motion with CW, RMOEs, the element-difference method and the names of the motions.
 // It joins TestReviewMath (math/practice-common.js), built from the course constants whatever the
 // site's settings say, and never calls OrbitMath, so the tests can check the two against each other.
 // No DOM. Load after math/practice-common.js.

@@ -1,4 +1,4 @@
-// The 3D view for rendezvous problems on the Test 1 Practice page. It is the view from the
+// The 3D view for rendezvous problems on the Inertial Frame Problems page. It is the view from the
 // Inertial Rendezvous tool (tools/inertial-frame/inertial-rendezvous/inertial-rendezvous-scene.js), driven by the walkthrough.
 // It starts with only the given orbits, the two spacecraft at their given positions (theta from
 // I-hat), and phi_0. Each step adds what it finds and animates it: an angle sweeps in, or the

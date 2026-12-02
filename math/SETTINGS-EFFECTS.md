@@ -46,8 +46,8 @@ Legend: **Yes** = the setting changes what the page shows. **—** = no effect.
 | Sun-Synchronous | Yes | — | — | — | — |
 | Burn Sandbox | Yes | With Exact (target and chase) | With Cowell and Exact | With Cowell, Exact, drag/SRP | Yes |
 | Relative Motion Explorer | Yes | With Exact | With Cowell and Exact | With Cowell, Exact, drag/SRP | Yes |
-| Test 1 Practice | — | — | — | — | — |
-| Test 2 Practice | — | — | — | — | — |
+| Inertial Frame Problems | — | — | — | — | — |
+| Relative Frame Problems | — | — | — | — | — |
 
 ### Home page
 
@@ -126,9 +126,9 @@ Legend: **Yes** = the setting changes what the page shows. **—** = no effect.
 
 ### Study
 
-**Test 1 Practice** and **Test 2 Practice** (`study/test-1-practice/`, `study/test-2-practice/`)
+**Inertial Frame Problems** and **Relative Frame Problems** (`study/test-1-practice/`, `study/test-2-practice/`)
 - No setting changes these pages. They do not load `OrbitMath`; they use `math/practice-common.js`, which always uses the course constants, two-body motion and CW.
-- The screen opens greyed out with the note: "Test 1 and Test 2 Practice always use the course material: course constants, two-body motion, and CW."
+- The screen opens greyed out with the note: "Inertial Frame Problems and Relative Frame Problems always use the course material: course constants, two-body motion, and CW."
 - A shared link opened here does not apply its settings.
 
 ## Share links

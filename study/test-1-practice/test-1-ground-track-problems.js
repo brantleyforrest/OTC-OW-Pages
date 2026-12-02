@@ -1,4 +1,4 @@
-// Ground track problems for the Test 1 Practice page. The view draws the ground track of one
+// Ground track problems for the Inertial Frame Problems page. The view draws the ground track of one
 // standard orbit on a world map, and the student reads it with the Ground Tracks lesson's
 // checklist: the period from the westward shift between consecutive ascending nodes, then the
 // semi-major axis from Kepler's third law, whether the eccentricity is zero (from whether the

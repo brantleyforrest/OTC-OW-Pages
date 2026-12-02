@@ -1,5 +1,5 @@
 // test-1-practice-math.js
-// Test 1 Practice's own math, written as the course teaches it: constants for the problem sections, Kepler's equation that keeps whole turns, COEs from r and v, Hohmann transfers and plane changes, ground tracks with the course 15 deg/h Earth, coplanar and co-orbital rendezvous with universal-variable Kepler, and the scene geometry.
+// Inertial Frame Problems' own math, written as the course teaches it: constants for the problem sections, Kepler's equation that keeps whole turns, COEs from r and v, Hohmann transfers and plane changes, ground tracks with the course 15 deg/h Earth, coplanar and co-orbital rendezvous with universal-variable Kepler, and the scene geometry.
 // It joins TestReviewMath (math/practice-common.js), built from the course constants whatever the
 // site's settings say, and never calls OrbitMath, so the tests can check the two against each other.
 // No DOM. Load after math/practice-common.js.
