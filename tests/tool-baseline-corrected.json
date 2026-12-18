@@ -1,0 +1,3784 @@
+{
+  "schemaVersion": 1,
+  "epoch": "2026-01-01T00:00:00.000Z",
+  "description": "Original behavior snapshot only; not independent scientific reference.",
+  "pages": [
+    {
+      "file": "index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js"
+      ],
+      "profiles": {
+        "otc": {
+          "constants": 398600.44,
+          "solver": "PD78"
+        },
+        "wgs84": {
+          "constants": 398600.4418,
+          "solver": "PD78"
+        }
+      }
+    },
+    {
+      "file": "study/test-1-practice/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/practice-common.js",
+        "study/test-1-practice/test-1-practice-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "mu": 398600.44,
+          "hohmann": {
+            "type": "hohmann",
+            "R1": 7000,
+            "R2": 14000,
+            "a1": 7000,
+            "a2": 14000,
+            "a_tx": 10500,
+            "v1": 7.546053273069307,
+            "v_tx1": 8.713431777051643,
+            "dv1": 1.1673785039823352,
+            "v_tx2": 4.356715888525821,
+            "v2": 5.335865440582249,
+            "dv2": 0.9791495520564277,
+            "dv_total": 2.146528056038763,
+            "tof_s": 5353.834406958295,
+            "tof_min": 89.23057344930493,
+            "isRaise": true
+          }
+        },
+        "wgs84": {
+          "mu": 398600.44,
+          "hohmann": {
+            "type": "hohmann",
+            "R1": 7000,
+            "R2": 14000,
+            "a1": 7000,
+            "a2": 14000,
+            "a_tx": 10500,
+            "v1": 7.546053273069307,
+            "v_tx1": 8.713431777051643,
+            "dv1": 1.1673785039823352,
+            "v_tx2": 4.356715888525821,
+            "v2": 5.335865440582249,
+            "dv2": 0.9791495520564277,
+            "dv_total": 2.146528056038763,
+            "tof_s": 5353.834406958295,
+            "tof_min": 89.23057344930493,
+            "isRaise": true
+          }
+        }
+      }
+    },
+    {
+      "file": "study/test-2-practice/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/practice-common.js",
+        "study/test-2-practice/test-2-practice-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "mu": 398600.44,
+          "cw": [
+            2.914470692987466,
+            2.232515873993873,
+            4.071133176732511,
+            0.005157521374339702,
+            -0.00212762795400381,
+            0.0004450908309297382
+          ]
+        },
+        "wgs84": {
+          "mu": 398600.44,
+          "cw": [
+            2.914470692987466,
+            2.232515873993873,
+            4.071133176732511,
+            0.005157521374339702,
+            -0.00212762795400381,
+            0.0004450908309297382
+          ]
+        }
+      }
+    },
+    {
+      "file": "tools/frames-and-time/frame-observatory/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/frames-and-time/frame-observatory/frame-observatory-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "r": [
+            3527.551503382054,
+            5062.291465750613,
+            3305.9923633873505
+          ],
+          "ric": {
+            "R": [
+              0.5039359290545793,
+              0.7231844951072307,
+              0.47228462334105026
+            ],
+            "I": [
+              -0.7697432822987583,
+              0.12795549908075024,
+              0.6253980089598383
+            ],
+            "C": [
+              0.39184672866291986,
+              -0.6786984428238331,
+              0.6211477802783104
+            ]
+          },
+          "site": [
+            6372.033171840885,
+            278.971051774872,
+            0
+          ]
+        },
+        "wgs84": {
+          "r": [
+            3527.5514955130134,
+            5062.291467058693,
+            3305.992369780757
+          ],
+          "ric": {
+            "R": [
+              0.5039359279304308,
+              0.7231844952940996,
+              0.47228462425439416
+            ],
+            "I": [
+              -0.7697432830347166,
+              0.12795549802459705,
+              0.6253980082701045
+            ],
+            "C": [
+              0.3918467286629199,
+              -0.6786984428238332,
+              0.6211477802783104
+            ]
+          },
+          "site": [
+            6372.033146733465,
+            278.9716252578563,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "file": "tools/frames-and-time/solar-sidereal-day/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/frames-and-time/solar-sidereal-day/solar-sidereal-day-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "sidereal": 86164.09053899306,
+          "travel": 0.006844773139576971
+        },
+        "wgs84": {
+          "sidereal": 86164.09053899306,
+          "travel": 0.006844773139576971
+        }
+      }
+    },
+    {
+      "file": "tools/inertial-frame/ground-track/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/inertial-frame/ground-track/ground-track-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "position": {
+            "x": 613.790779899849,
+            "y": 5074.866263778244,
+            "z": 5157.857796968695
+          },
+          "shortTime": 1149.0804889940778,
+          "turn": 0.0437526
+        },
+        "wgs84": {
+          "position": {
+            "x": 613.790779899849,
+            "y": 5074.866263778244,
+            "z": 5157.857796968695
+          },
+          "shortTime": 1149.0804863995688,
+          "turn": 0.04375269
+        }
+      }
+    },
+    {
+      "file": "tools/inertial-frame/inertial-rendezvous/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/inertial-frame/inertial-rendezvous/inertial-rendezvous-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "mode": "coplanar",
+          "constants": {
+            "MU": 398600.44,
+            "R_EARTH": 6378.137,
+            "MIN_ALT": 100
+          },
+          "Rchase": 7000,
+          "Rtarget": 14000,
+          "phi0": 30,
+          "phi0_rad": 0.5235987755982988,
+          "n_chase": 0.0010780076104384723,
+          "n_target": 0.00038113324575587493,
+          "omega_drift": 0.0006968743646825974,
+          "T_syn": 9016.238257008297,
+          "a_transfer": 10500,
+          "Period_transfer": 10707.66881391659,
+          "TOF": 5353.834406958295,
+          "V_chase": 7.546053273069307,
+          "V_target": 5.335865440582249,
+          "V_tx1": 8.713431777051643,
+          "V_tx2": 4.356715888525821,
+          "dv1": 1.1673785039823352,
+          "dv2": 0.9791495520564277,
+          "dv_total": 2.146528056038763,
+          "nu_travel": 2.040524284763495,
+          "nu_travel_deg": 116.91342951089922,
+          "phi_desired": 5.182116938353288,
+          "phi_desired_deg": 296.9134295108992,
+          "lead_angle_deg": 63.08657048910078,
+          "WT": 6684.875206848492,
+          "raw_WT": 6684.875206848491,
+          "k_val": 0,
+          "TOF_total": 12038.709613806786,
+          "arrival": 12038.709613806786,
+          "target": {
+            "R": 14000,
+            "inc": 0,
+            "raan": 0,
+            "theta0": -0.5235987755982988,
+            "n": 0.00038113324575587493
+          },
+          "chase": {
+            "R": 7000,
+            "inc": 0,
+            "raan": 0,
+            "theta0": 0,
+            "n": 0.0010780076104384723
+          },
+          "events": [
+            {
+              "t": 6684.875206848492,
+              "r": [
+                4223.115435371126,
+                5582.588648604709,
+                0
+              ],
+              "vBefore": [
+                -6.018073049143304,
+                4.552550579090257,
+                0
+              ],
+              "vAfter": [
+                -6.949072189851437,
+                5.256832604674293,
+                0
+              ],
+              "dv": [
+                -0.930999140708133,
+                0.7042820255840363,
+                0
+              ],
+              "dv_mag": 1.1673785039823352,
+              "dv_signed": 1.1673785039823352,
+              "label": "Burn 1"
+            },
+            {
+              "t": 12038.709613806786,
+              "r": [
+                -8446.230870742254,
+                -11165.177297209417,
+                0
+              ],
+              "vBefore": [
+                3.474536094925718,
+                -2.628416302337147,
+                0
+              ],
+              "vAfter": [
+                4.255420262725232,
+                -3.219139386169465,
+                0
+              ],
+              "dv": [
+                0.7808841677995138,
+                -0.5907230838323181,
+                0
+              ],
+              "dv_mag": 0.9791495520564277,
+              "dv_signed": 0.9791495520564277,
+              "label": "Burn 2"
+            }
+          ],
+          "status": {
+            "ok": true,
+            "warnings": []
+          }
+        },
+        "wgs84": {
+          "mode": "coplanar",
+          "constants": {
+            "MU": 398600.4418,
+            "R_EARTH": 6378.137,
+            "MIN_ALT": 100
+          },
+          "Rchase": 7000,
+          "Rtarget": 14000,
+          "phi0": 30,
+          "phi0_rad": 0.5235987755982988,
+          "n_chase": 0.001078007612872506,
+          "n_target": 0.00038113324661643574,
+          "omega_drift": 0.0006968743662560703,
+          "T_syn": 9016.23823665053,
+          "a_transfer": 10500,
+          "Period_transfer": 10707.668789739744,
+          "TOF": 5353.834394869872,
+          "V_chase": 7.546053290107541,
+          "V_target": 5.335865452630101,
+          "V_tx1": 8.713431796725702,
+          "V_tx2": 4.356715898362851,
+          "dv1": 1.167378506618161,
+          "dv2": 0.9791495542672495,
+          "dv_total": 2.1465280608854105,
+          "nu_travel": 2.040524284763495,
+          "nu_travel_deg": 116.91342951089922,
+          "phi_desired": 5.182116938353288,
+          "phi_desired_deg": 296.9134295108992,
+          "lead_angle_deg": 63.08657048910078,
+          "WT": 6684.875191754709,
+          "raw_WT": 6684.875191754709,
+          "k_val": 0,
+          "TOF_total": 12038.70958662458,
+          "arrival": 12038.70958662458,
+          "target": {
+            "R": 14000,
+            "inc": 0,
+            "raan": 0,
+            "theta0": -0.5235987755982988,
+            "n": 0.00038113324661643574
+          },
+          "chase": {
+            "R": 7000,
+            "inc": 0,
+            "raan": 0,
+            "theta0": 0,
+            "n": 0.001078007612872506
+          },
+          "events": [
+            {
+              "t": 6684.875191754709,
+              "r": [
+                4223.115435371136,
+                5582.588648604701,
+                0
+              ],
+              "vBefore": [
+                -6.018073062731503,
+                4.5525505893694715,
+                0
+              ],
+              "vAfter": [
+                -6.949072205541738,
+                5.25683261654371,
+                0
+              ],
+              "dv": [
+                -0.9309991428102355,
+                0.704282027174238,
+                0
+              ],
+              "dv_mag": 1.167378506618161,
+              "dv_signed": 1.167378506618161,
+              "label": "Burn 1"
+            },
+            {
+              "t": 12038.70958662458,
+              "r": [
+                -8446.230870742273,
+                -11165.1772972094,
+                0
+              ],
+              "vBefore": [
+                3.4745361027708688,
+                -2.628416308271855,
+                0
+              ],
+              "vAfter": [
+                4.255420272333541,
+                -3.2191393934379673,
+                0
+              ],
+              "dv": [
+                0.7808841695626718,
+                -0.5907230851661125,
+                0
+              ],
+              "dv_mag": 0.9791495542672495,
+              "dv_signed": 0.9791495542672495,
+              "label": "Burn 2"
+            }
+          ],
+          "status": {
+            "ok": true,
+            "warnings": []
+          }
+        }
+      }
+    },
+    {
+      "file": "tools/inertial-frame/mechanical-energy/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/inertial-frame/mechanical-energy/mechanical-energy-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "nu": 0.6,
+          "R": 6893.100909685967,
+          "V": 7.940608195282431,
+          "x": 5689.12167793013,
+          "y": 3892.1375470066528,
+          "vx": -4.118079783255429,
+          "vy": 6.7893061066451725,
+          "ke": 31.526629255493255,
+          "pe": -57.82599808453396
+        },
+        "wgs84": {
+          "nu": 0.6,
+          "R": 6893.100909685967,
+          "V": 7.940608213211531,
+          "x": 5689.12167793013,
+          "y": 3892.1375470066528,
+          "vx": -4.118079792553642,
+          "vy": 6.789306121974747,
+          "ke": 31.526629397861214,
+          "pe": -57.825998345664615
+        }
+      }
+    },
+    {
+      "file": "tools/inertial-frame/orbit-equation/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/inertial-frame/orbit-equation/orbit-equation-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "r": 7261.852640371834,
+          "rp": 7200,
+          "ra": 8800,
+          "v": 7.7430107041676255,
+          "vc": 7.408753935880663
+        },
+        "wgs84": {
+          "r": 7261.852640371834,
+          "rp": 7200,
+          "ra": 8800,
+          "v": 7.743010721650571,
+          "vc": 7.4087539526088895
+        }
+      }
+    },
+    {
+      "file": "tools/inertial-frame/orbital-elements/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/inertial-frame/orbital-elements/orbital-elements-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "r": 7261.852640371834,
+          "hp": 821.8630000000003,
+          "ha": 2421.8630000000003,
+          "speed": 7.7430107041676255,
+          "period": 7121.081593656715,
+          "rVec": {
+            "x": 613.790779899849,
+            "y": 5074.866263778244,
+            "z": 5157.857796968695
+          },
+          "vVec": {
+            "x": -7.0630190051528245,
+            "y": -1.5376533519950741,
+            "z": 2.7755358882209973
+          },
+          "direction": "Prograde"
+        },
+        "wgs84": {
+          "r": 7261.852640371834,
+          "hp": 821.8630000000003,
+          "ha": 2421.8630000000003,
+          "speed": 7.743010721650571,
+          "period": 7121.081577578024,
+          "rVec": {
+            "x": 613.790779899849,
+            "y": 5074.866263778244,
+            "z": 5157.857796968695
+          },
+          "vVec": {
+            "x": -7.063019021100416,
+            "y": -1.5376533554669416,
+            "z": 2.775535894487879
+          },
+          "direction": "Prograde"
+        }
+      }
+    },
+    {
+      "file": "tools/inertial-frame/orbital-maneuvers/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/inertial-frame/orbital-maneuvers/orbital-maneuvers-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "type": "hohmann",
+          "R1": 7000,
+          "R2": 14000,
+          "a1": 7000,
+          "a2": 14000,
+          "a_tx": 10500,
+          "v1": 7.546053273069307,
+          "v_tx1": 8.713431777051643,
+          "dv1": 1.1673785039823352,
+          "v_tx2": 4.356715888525821,
+          "v2": 5.335865440582249,
+          "dv2": 0.9791495520564277,
+          "dv_total": 2.146528056038763,
+          "tof_s": 5353.834406958295,
+          "tof_min": 89.23057344930493,
+          "isRaise": true
+        },
+        "wgs84": {
+          "type": "hohmann",
+          "R1": 7000,
+          "R2": 14000,
+          "a1": 7000,
+          "a2": 14000,
+          "a_tx": 10500,
+          "v1": 7.546053290107541,
+          "v_tx1": 8.713431796725702,
+          "dv1": 1.167378506618161,
+          "v_tx2": 4.356715898362851,
+          "v2": 5.335865452630101,
+          "dv2": 0.9791495542672495,
+          "dv_total": 2.1465280608854105,
+          "tof_s": 5353.834394869872,
+          "tof_min": 89.2305732478312,
+          "isRaise": true
+        }
+      }
+    },
+    {
+      "file": "tools/inertial-frame/perturbations/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/inertial-frame/perturbations/perturbations-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "rates": {
+            "p": 7920,
+            "n": 0.0008823358115677953,
+            "nodeDegDay": -2.857418545249915,
+            "perigeeDegDay": 2.1370862735675953
+          },
+          "accel": {
+            "central": 8.185755914819493,
+            "j2": 0.011105517755352222,
+            "j22": 0.00007385692973456861,
+            "moon": 0.0000012046573304437933,
+            "sun": 5.532289410803114e-7,
+            "thirdBody": 0.0000017578862715241046,
+            "srp": 5.9019999999999995e-8,
+            "drag": 9.135984915973996e-8
+          }
+        },
+        "wgs84": {
+          "rates": {
+            "p": 7920,
+            "n": 0.0008823358135600215,
+            "nodeDegDay": -2.857409789123892,
+            "perigeeDegDay": 2.1370797247906355
+          },
+          "accel": {
+            "central": 8.185755951784733,
+            "j2": 0.011105483749251436,
+            "j22": 0.00007449004261111532,
+            "moon": 0.0000012046573304437933,
+            "sun": 5.532289410803114e-7,
+            "thirdBody": 0.0000017578862715241046,
+            "srp": 5.9019999999999995e-8,
+            "drag": 9.135984957230275e-8
+          }
+        }
+      }
+    },
+    {
+      "file": "tools/inertial-frame/sun-synchronous/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/inertial-frame/sun-synchronous/sun-synchronous-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "inclination": 1.708222132158365,
+          "raan": 31.97129466419817
+        },
+        "wgs84": {
+          "inclination": 1.7082225559514812,
+          "raan": 31.971294664198165
+        }
+      }
+    },
+    {
+      "file": "tools/relative-frame/burn-sandbox/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js",
+        "tools/relative-frame/burn-sandbox/burn-sandbox-math.js"
+      ],
+      "profiles": {
+        "otc": {
+          "path": [
+            [
+              9.184850993605148e-16,
+              -10,
+              0
+            ],
+            [
+              -0.2616797812147182,
+              -9.986295347545738,
+              0
+            ],
+            [
+              -0.5226423163382664,
+              -9.945218953682733,
+              0
+            ],
+            [
+              -0.7821723252011534,
+              -9.876883405951379,
+              0
+            ],
+            [
+              -1.0395584540887957,
+              -9.781476007338057,
+              0
+            ],
+            [
+              -1.2940952255126028,
+              -9.659258262890683,
+              0
+            ],
+            [
+              -1.5450849718747361,
+              -9.510565162951535,
+              0
+            ],
+            [
+              -1.7918397477265002,
+              -9.335804264972017,
+              0
+            ],
+            [
+              -2.033683215379,
+              -9.135454576426008,
+              0
+            ],
+            [
+              -2.269952498697733,
+              -8.910065241883679,
+              0
+            ],
+            [
+              -2.4999999999999987,
+              -8.660254037844389,
+              0
+            ],
+            [
+              -2.7231951750751344,
+              -8.386705679454243,
+              0
+            ],
+            [
+              -2.938926261462365,
+              -8.090169943749476,
+              0
+            ],
+            [
+              -3.146601955249187,
+              -7.771459614569709,
+              0
+            ],
+            [
+              -3.34565303179429,
+              -7.431448254773943,
+              0
+            ],
+            [
+              -3.535533905932737,
+              -7.071067811865476,
+              0
+            ],
+            [
+              -3.7157241273869706,
+              -6.691306063588584,
+              0
+            ],
+            [
+              -3.885729807284854,
+              -6.293203910498377,
+              0
+            ],
+            [
+              -4.045084971874736,
+              -5.877852522924734,
+              0
+            ],
+            [
+              -4.193352839727119,
+              -5.446390350150274,
+              0
+            ],
+            [
+              -4.330127018922192,
+              -5.000000000000003,
+              0
+            ],
+            [
+              -4.455032620941839,
+              -4.53990499739547,
+              0
+            ],
+            [
+              -4.567727288213004,
+              -4.067366430758004,
+              0
+            ],
+            [
+              -4.667902132486009,
+              -3.583679495453006,
+              0
+            ],
+            [
+              -4.755282581475767,
+              -3.0901699437494763,
+              0
+            ],
+            [
+              -4.829629131445341,
+              -2.5881904510252114,
+              0
+            ],
+            [
+              -4.8907380036690284,
+              -2.079116908177594,
+              0
+            ],
+            [
+              -4.938441702975689,
+              -1.564344650402311,
+              0
+            ],
+            [
+              -4.972609476841367,
+              -1.0452846326765386,
+              0
+            ],
+            [
+              -4.993147673772869,
+              -0.5233595624294438,
+              0
+            ],
+            [
+              -5,
+              -2.449293598294706e-15,
+              0
+            ],
+            [
+              -4.993147673772869,
+              0.5233595624294343,
+              0
+            ],
+            [
+              -4.972609476841367,
+              1.0452846326765315,
+              0
+            ],
+            [
+              -4.938441702975689,
+              1.5643446504023042,
+              0
+            ],
+            [
+              -4.8907380036690284,
+              2.0791169081775918,
+              0
+            ],
+            [
+              -4.8296291314453415,
+              2.5881904510252047,
+              0
+            ],
+            [
+              -4.755282581475768,
+              3.090169943749472,
+              0
+            ],
+            [
+              -4.6679021324860095,
+              3.583679495452997,
+              0
+            ],
+            [
+              -4.567727288213005,
+              4.067366430757999,
+              0
+            ],
+            [
+              -4.45503262094184,
+              4.539904997395461,
+              0
+            ],
+            [
+              -4.3301270189221945,
+              4.9999999999999964,
+              0
+            ],
+            [
+              -4.193352839727122,
+              5.446390350150269,
+              0
+            ],
+            [
+              -4.045084971874738,
+              5.877852522924728,
+              0
+            ],
+            [
+              -3.8857298072848545,
+              6.293203910498375,
+              0
+            ],
+            [
+              -3.7157241273869714,
+              6.691306063588581,
+              0
+            ],
+            [
+              -3.535533905932738,
+              7.071067811865474,
+              0
+            ],
+            [
+              -3.3456530317942925,
+              7.43144825477394,
+              0
+            ],
+            [
+              -3.1466019552491895,
+              7.771459614569706,
+              0
+            ],
+            [
+              -2.9389262614623672,
+              8.090169943749471,
+              0
+            ],
+            [
+              -2.7231951750751375,
+              8.386705679454238,
+              0
+            ],
+            [
+              -2.5000000000000027,
+              8.660254037844384,
+              0
+            ],
+            [
+              -2.269952498697735,
+              8.910065241883679,
+              0
+            ],
+            [
+              -2.033683215379001,
+              9.13545457642601,
+              0
+            ],
+            [
+              -1.791839747726502,
+              9.335804264972017,
+              0
+            ],
+            [
+              -1.5450849718747384,
+              9.510565162951535,
+              0
+            ],
+            [
+              -1.294095225512606,
+              9.659258262890681,
+              0
+            ],
+            [
+              -1.0395584540887994,
+              9.781476007338055,
+              0
+            ],
+            [
+              -0.782172325201158,
+              9.876883405951377,
+              0
+            ],
+            [
+              -0.5226423163382717,
+              9.945218953682733,
+              0
+            ],
+            [
+              -0.2616797812147244,
+              9.986295347545738,
+              0
+            ],
+            [
+              -1.5308084989341913e-15,
+              10,
+              0
+            ],
+            [
+              0.26167978121471686,
+              9.986295347545738,
+              0
+            ],
+            [
+              0.5226423163382644,
+              9.945218953682733,
+              0
+            ],
+            [
+              0.7821723252011528,
+              9.876883405951379,
+              0
+            ],
+            [
+              1.0395584540887945,
+              9.781476007338057,
+              0
+            ],
+            [
+              1.2940952255126008,
+              9.659258262890685,
+              0
+            ],
+            [
+              1.5450849718747337,
+              9.510565162951538,
+              0
+            ],
+            [
+              1.7918397477265013,
+              9.335804264972017,
+              0
+            ],
+            [
+              2.0336832153790003,
+              9.135454576426008,
+              0
+            ],
+            [
+              2.2699524986977324,
+              8.910065241883679,
+              0
+            ],
+            [
+              2.499999999999998,
+              8.66025403784439,
+              0
+            ],
+            [
+              2.7231951750751344,
+              8.386705679454243,
+              0
+            ],
+            [
+              2.938926261462364,
+              8.090169943749476,
+              0
+            ],
+            [
+              3.1466019552491833,
+              7.771459614569714,
+              0
+            ],
+            [
+              3.3456530317942867,
+              7.431448254773949,
+              0
+            ],
+            [
+              3.535533905932737,
+              7.071067811865478,
+              0
+            ],
+            [
+              3.7157241273869697,
+              6.691306063588586,
+              0
+            ],
+            [
+              3.8857298072848523,
+              6.29320391049838,
+              0
+            ],
+            [
+              4.045084971874733,
+              5.8778525229247425,
+              0
+            ],
+            [
+              4.19335283972712,
+              5.4463903501502715,
+              0
+            ],
+            [
+              4.330127018922192,
+              5.000000000000006,
+              0
+            ],
+            [
+              4.455032620941839,
+              4.539904997395471,
+              0
+            ],
+            [
+              4.567727288213005,
+              4.067366430758002,
+              0
+            ],
+            [
+              4.667902132486008,
+              3.583679495453009,
+              0
+            ],
+            [
+              4.755282581475767,
+              3.090169943749477,
+              0
+            ],
+            [
+              4.8296291314453415,
+              2.5881904510252083,
+              0
+            ],
+            [
+              4.8907380036690284,
+              2.079116908177591,
+              0
+            ],
+            [
+              4.938441702975688,
+              1.5643446504023122,
+              0
+            ],
+            [
+              4.972609476841367,
+              1.0452846326765353,
+              0
+            ],
+            [
+              4.993147673772869,
+              0.5233595624294449,
+              0
+            ],
+            [
+              5,
+              3.673940397442059e-15,
+              0
+            ],
+            [
+              4.99314767377287,
+              -0.5233595624294287,
+              0
+            ],
+            [
+              4.972609476841367,
+              -1.0452846326765282,
+              0
+            ],
+            [
+              4.938441702975689,
+              -1.5643446504022964,
+              0
+            ],
+            [
+              4.890738003669029,
+              -2.0791169081775838,
+              0
+            ],
+            [
+              4.829629131445342,
+              -2.588190451025201,
+              0
+            ],
+            [
+              4.755282581475768,
+              -3.0901699437494705,
+              0
+            ],
+            [
+              4.667902132486009,
+              -3.5836794954530022,
+              0
+            ],
+            [
+              4.567727288213005,
+              -4.067366430757996,
+              0
+            ],
+            [
+              4.45503262094184,
+              -4.539904997395465,
+              0
+            ],
+            [
+              4.330127018922196,
+              -4.999999999999991,
+              0
+            ],
+            [
+              4.1933528397271225,
+              -5.446390350150264,
+              0
+            ],
+            [
+              4.045084971874739,
+              -5.877852522924727,
+              0
+            ],
+            [
+              3.8857298072848545,
+              -6.293203910498374,
+              0
+            ],
+            [
+              3.7157241273869706,
+              -6.691306063588582,
+              0
+            ],
+            [
+              3.535533905932739,
+              -7.071067811865473,
+              0
+            ],
+            [
+              3.3456530317942916,
+              -7.431448254773941,
+              0
+            ],
+            [
+              3.14660195524919,
+              -7.771459614569705,
+              0
+            ],
+            [
+              2.9389262614623677,
+              -8.090169943749471,
+              0
+            ],
+            [
+              2.7231951750751398,
+              -8.386705679454234,
+              0
+            ],
+            [
+              2.500000000000003,
+              -8.660254037844382,
+              0
+            ],
+            [
+              2.269952498697732,
+              -8.91006524188368,
+              0
+            ],
+            [
+              2.0336832153790056,
+              -9.135454576426005,
+              0
+            ],
+            [
+              1.7918397477265047,
+              -9.335804264972015,
+              0
+            ],
+            [
+              1.5450849718747435,
+              -9.510565162951533,
+              0
+            ],
+            [
+              1.2940952255126088,
+              -9.659258262890681,
+              0
+            ],
+            [
+              1.0395584540888045,
+              -9.781476007338053,
+              0
+            ],
+            [
+              0.7821723252011608,
+              -9.876883405951375,
+              0
+            ],
+            [
+              0.5226423163382767,
+              -9.945218953682732,
+              0
+            ],
+            [
+              0.2616797812147228,
+              -9.986295347545738,
+              0
+            ],
+            [
+              2.1431318985078682e-15,
+              -10,
+              0
+            ]
+          ],
+          "from": [
+            0,
+            -10,
+            0
+          ],
+          "dv": [
+            -0.005390038052192361,
+            0,
+            0
+          ]
+        },
+        "wgs84": {
+          "path": [
+            [
+              9.184850993605148e-16,
+              -10,
+              0
+            ],
+            [
+              -0.2616797812147182,
+              -9.986295347545738,
+              0
+            ],
+            [
+              -0.5226423163382664,
+              -9.945218953682733,
+              0
+            ],
+            [
+              -0.7821723252011534,
+              -9.876883405951379,
+              0
+            ],
+            [
+              -1.0395584540887957,
+              -9.781476007338057,
+              0
+            ],
+            [
+              -1.2940952255126028,
+              -9.659258262890683,
+              0
+            ],
+            [
+              -1.5450849718747361,
+              -9.510565162951535,
+              0
+            ],
+            [
+              -1.7918397477265005,
+              -9.335804264972017,
+              0
+            ],
+            [
+              -2.033683215379,
+              -9.135454576426008,
+              0
+            ],
+            [
+              -2.269952498697733,
+              -8.910065241883679,
+              0
+            ],
+            [
+              -2.4999999999999987,
+              -8.660254037844389,
+              0
+            ],
+            [
+              -2.7231951750751344,
+              -8.386705679454243,
+              0
+            ],
+            [
+              -2.938926261462365,
+              -8.090169943749476,
+              0
+            ],
+            [
+              -3.146601955249187,
+              -7.771459614569709,
+              0
+            ],
+            [
+              -3.3456530317942903,
+              -7.431448254773943,
+              0
+            ],
+            [
+              -3.535533905932737,
+              -7.071067811865476,
+              0
+            ],
+            [
+              -3.7157241273869706,
+              -6.691306063588584,
+              0
+            ],
+            [
+              -3.8857298072848536,
+              -6.293203910498377,
+              0
+            ],
+            [
+              -4.045084971874736,
+              -5.877852522924734,
+              0
+            ],
+            [
+              -4.193352839727119,
+              -5.446390350150274,
+              0
+            ],
+            [
+              -4.330127018922192,
+              -5.000000000000003,
+              0
+            ],
+            [
+              -4.455032620941839,
+              -4.539904997395472,
+              0
+            ],
+            [
+              -4.567727288213004,
+              -4.067366430758004,
+              0
+            ],
+            [
+              -4.667902132486009,
+              -3.583679495453006,
+              0
+            ],
+            [
+              -4.755282581475767,
+              -3.0901699437494763,
+              0
+            ],
+            [
+              -4.8296291314453415,
+              -2.588190451025209,
+              0
+            ],
+            [
+              -4.8907380036690284,
+              -2.079116908177594,
+              0
+            ],
+            [
+              -4.938441702975689,
+              -1.564344650402311,
+              0
+            ],
+            [
+              -4.972609476841367,
+              -1.0452846326765364,
+              0
+            ],
+            [
+              -4.993147673772869,
+              -0.5233595624294416,
+              0
+            ],
+            [
+              -5,
+              -2.449293598294706e-15,
+              0
+            ],
+            [
+              -4.993147673772869,
+              0.5233595624294343,
+              0
+            ],
+            [
+              -4.972609476841367,
+              1.0452846326765315,
+              0
+            ],
+            [
+              -4.938441702975689,
+              1.5643446504023064,
+              0
+            ],
+            [
+              -4.8907380036690284,
+              2.0791169081775895,
+              0
+            ],
+            [
+              -4.8296291314453415,
+              2.5881904510252065,
+              0
+            ],
+            [
+              -4.755282581475768,
+              3.090169943749472,
+              0
+            ],
+            [
+              -4.667902132486009,
+              3.583679495453001,
+              0
+            ],
+            [
+              -4.567727288213005,
+              4.067366430757999,
+              0
+            ],
+            [
+              -4.455032620941839,
+              4.539904997395466,
+              0
+            ],
+            [
+              -4.3301270189221945,
+              4.9999999999999964,
+              0
+            ],
+            [
+              -4.193352839727122,
+              5.446390350150269,
+              0
+            ],
+            [
+              -4.045084971874739,
+              5.877852522924725,
+              0
+            ],
+            [
+              -3.8857298072848554,
+              6.293203910498371,
+              0
+            ],
+            [
+              -3.7157241273869714,
+              6.691306063588581,
+              0
+            ],
+            [
+              -3.535533905932738,
+              7.071067811865474,
+              0
+            ],
+            [
+              -3.3456530317942925,
+              7.43144825477394,
+              0
+            ],
+            [
+              -3.1466019552491895,
+              7.771459614569706,
+              0
+            ],
+            [
+              -2.9389262614623672,
+              8.090169943749471,
+              0
+            ],
+            [
+              -2.7231951750751375,
+              8.386705679454238,
+              0
+            ],
+            [
+              -2.5000000000000004,
+              8.660254037844386,
+              0
+            ],
+            [
+              -2.269952498697735,
+              8.910065241883679,
+              0
+            ],
+            [
+              -2.033683215379001,
+              9.13545457642601,
+              0
+            ],
+            [
+              -1.7918397477265042,
+              9.335804264972015,
+              0
+            ],
+            [
+              -1.5450849718747384,
+              9.510565162951535,
+              0
+            ],
+            [
+              -1.294095225512606,
+              9.659258262890681,
+              0
+            ],
+            [
+              -1.0395584540887974,
+              9.781476007338057,
+              0
+            ],
+            [
+              -0.782172325201158,
+              9.876883405951377,
+              0
+            ],
+            [
+              -0.5226423163382695,
+              9.945218953682733,
+              0
+            ],
+            [
+              -0.26167978121471996,
+              9.986295347545738,
+              0
+            ],
+            [
+              -1.5308084989341913e-15,
+              10,
+              0
+            ],
+            [
+              0.26167978121471686,
+              9.986295347545738,
+              0
+            ],
+            [
+              0.5226423163382644,
+              9.945218953682733,
+              0
+            ],
+            [
+              0.7821723252011528,
+              9.876883405951379,
+              0
+            ],
+            [
+              1.0395584540887945,
+              9.781476007338057,
+              0
+            ],
+            [
+              1.2940952255126008,
+              9.659258262890685,
+              0
+            ],
+            [
+              1.5450849718747355,
+              9.510565162951536,
+              0
+            ],
+            [
+              1.7918397477264991,
+              9.335804264972019,
+              0
+            ],
+            [
+              2.033683215378998,
+              9.13545457642601,
+              0
+            ],
+            [
+              2.26995249869773,
+              8.91006524188368,
+              0
+            ],
+            [
+              2.4999999999999996,
+              8.660254037844387,
+              0
+            ],
+            [
+              2.7231951750751326,
+              8.386705679454245,
+              0
+            ],
+            [
+              2.938926261462364,
+              8.090169943749476,
+              0
+            ],
+            [
+              3.1466019552491833,
+              7.771459614569714,
+              0
+            ],
+            [
+              3.3456530317942903,
+              7.431448254773943,
+              0
+            ],
+            [
+              3.535533905932735,
+              7.07106781186548,
+              0
+            ],
+            [
+              3.7157241273869697,
+              6.691306063588586,
+              0
+            ],
+            [
+              3.8857298072848523,
+              6.29320391049838,
+              0
+            ],
+            [
+              4.0450849718747355,
+              5.8778525229247345,
+              0
+            ],
+            [
+              4.19335283972712,
+              5.4463903501502715,
+              0
+            ],
+            [
+              4.330127018922192,
+              5.000000000000006,
+              0
+            ],
+            [
+              4.455032620941839,
+              4.539904997395471,
+              0
+            ],
+            [
+              4.567727288213005,
+              4.067366430758002,
+              0
+            ],
+            [
+              4.667902132486008,
+              3.583679495453009,
+              0
+            ],
+            [
+              4.755282581475766,
+              3.090169943749486,
+              0
+            ],
+            [
+              4.8296291314453415,
+              2.5881904510252083,
+              0
+            ],
+            [
+              4.890738003669028,
+              2.0791169081775998,
+              0
+            ],
+            [
+              4.9384417029756875,
+              1.564344650402321,
+              0
+            ],
+            [
+              4.972609476841367,
+              1.0452846326765353,
+              0
+            ],
+            [
+              4.99314767377287,
+              0.5233595624294362,
+              0
+            ],
+            [
+              5,
+              3.673940397442059e-15,
+              0
+            ],
+            [
+              4.993147673772869,
+              -0.5233595624294376,
+              0
+            ],
+            [
+              4.972609476841367,
+              -1.0452846326765282,
+              0
+            ],
+            [
+              4.938441702975689,
+              -1.564344650402305,
+              0
+            ],
+            [
+              4.890738003669029,
+              -2.0791169081775838,
+              0
+            ],
+            [
+              4.829629131445342,
+              -2.588190451025201,
+              0
+            ],
+            [
+              4.755282581475768,
+              -3.0901699437494705,
+              0
+            ],
+            [
+              4.66790213248601,
+              -3.583679495452994,
+              0
+            ],
+            [
+              4.567727288213005,
+              -4.067366430757996,
+              0
+            ],
+            [
+              4.45503262094184,
+              -4.539904997395465,
+              0
+            ],
+            [
+              4.330127018922194,
+              -4.999999999999999,
+              0
+            ],
+            [
+              4.1933528397271225,
+              -5.446390350150264,
+              0
+            ],
+            [
+              4.045084971874739,
+              -5.877852522924727,
+              0
+            ],
+            [
+              3.885729807284857,
+              -6.293203910498367,
+              0
+            ],
+            [
+              3.7157241273869706,
+              -6.691306063588582,
+              0
+            ],
+            [
+              3.535533905932742,
+              -7.0710678118654675,
+              0
+            ],
+            [
+              3.3456530317942947,
+              -7.431448254773936,
+              0
+            ],
+            [
+              3.14660195524919,
+              -7.771459614569705,
+              0
+            ],
+            [
+              2.9389262614623677,
+              -8.090169943749471,
+              0
+            ],
+            [
+              2.7231951750751358,
+              -8.38670567945424,
+              0
+            ],
+            [
+              2.500000000000003,
+              -8.660254037844382,
+              0
+            ],
+            [
+              2.26995249869774,
+              -8.910065241883673,
+              0
+            ],
+            [
+              2.0336832153790017,
+              -9.13545457642601,
+              0
+            ],
+            [
+              1.7918397477265007,
+              -9.335804264972019,
+              0
+            ],
+            [
+              1.5450849718747435,
+              -9.510565162951533,
+              0
+            ],
+            [
+              1.2940952255126088,
+              -9.659258262890681,
+              0
+            ],
+            [
+              1.0395584540888003,
+              -9.781476007338055,
+              0
+            ],
+            [
+              0.7821723252011565,
+              -9.876883405951377,
+              0
+            ],
+            [
+              0.522642316338268,
+              -9.945218953682733,
+              0
+            ],
+            [
+              0.26167978121472724,
+              -9.986295347545738,
+              0
+            ],
+            [
+              2.1431318985078682e-15,
+              -10,
+              0
+            ]
+          ],
+          "from": [
+            0,
+            -10,
+            0
+          ],
+          "dv": [
+            -0.00539003806436253,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "file": "tools/relative-frame/relative-motion-explorer/index.html",
+      "mathScripts": [
+        "math/constants/shared.js",
+        "math/constants/course.js",
+        "math/constants/wgs84.js",
+        "math/propagation/solvers.js",
+        "math/settings.js",
+        "math/common.js",
+        "math/time.js",
+        "math/elements.js",
+        "math/propagation/kepler.js",
+        "math/propagation/perturbations.js",
+        "math/propagation/cowell.js",
+        "math/propagation/propagate.js",
+        "math/relative-motion/cw.js",
+        "math/relative-motion/exact.js",
+        "math/relative-motion/rpo.js"
+      ],
+      "profiles": {
+        "otc": {
+          "cw": [
+            2.914470692987466,
+            2.232515873993873,
+            4.071133176732511,
+            0.005157521374339702,
+            -0.00212762795400381,
+            0.0004450908309297382
+          ],
+          "exact": {
+            "rho": [
+              2.9151450584608116,
+              2.232531706134803,
+              4.07157647609668
+            ],
+            "rhoDot": [
+              0.005159827051357613,
+              -0.002127856390867727,
+              0.00044696501580214075
+            ],
+            "rect": {
+              "rho": [
+                2.9151450584608116,
+                2.232531706134803,
+                4.07157647609668
+              ],
+              "rhoDot": [
+                0.005159827051357613,
+                -0.002127856390867727,
+                0.00044696501580214075
+              ]
+            },
+            "basis": {
+              "R": [
+                -0.48465180440078404,
+                0.421598039451088,
+                0.7663991920807739
+              ],
+              "I": [
+                -0.7820286246213959,
+                -0.6013514087781808,
+                -0.16373061238896375
+              ],
+              "C": [
+                0.3918467286629198,
+                -0.6786984428238333,
+                0.6211477802783102
+              ],
+              "r": [
+                -3392.5626308054866,
+                2951.1862761576144,
+                5364.794344565415
+              ],
+              "v": [
+                -5.901229662458169,
+                -4.537829766475433,
+                -1.235519923519388
+              ],
+              "omega": 0.001078007610438473
+            },
+            "range": 5.482700386804802,
+            "rT": [
+              -3392.5626308054866,
+              2951.1862761576144,
+              5364.794344565415
+            ],
+            "rC": [
+              -3394.1259308950725,
+              2948.309386898186,
+              5369.192026289955
+            ],
+            "chase": {
+              "r": [
+                -3394.1259308950725,
+                2948.309386898186,
+                5369.192026289955
+              ],
+              "v": [
+                -5.903182353695246,
+                -4.537582588702153,
+                -1.2332984234146198
+              ],
+              "t": 600,
+              "props": null
+            },
+            "target": {
+              "r": [
+                -3392.5626308054866,
+                2951.1862761576144,
+                5364.794344565415
+              ],
+              "v": [
+                -5.901229662458169,
+                -4.537829766475433,
+                -1.235519923519388
+              ],
+              "t": 600,
+              "props": null
+            }
+          }
+        },
+        "wgs84": {
+          "cw": [
+            2.91447069702008,
+            2.2325158699881724,
+            4.071133173548787,
+            0.005157521386290913,
+            -0.002127627972017959,
+            0.0004450908201198392
+          ],
+          "exact": {
+            "rho": [
+              2.915145062497307,
+              2.232531702127731,
+              4.071576472915076
+            ],
+            "rhoDot": [
+              0.0051598270633172755,
+              -0.0021278564088870137,
+              0.000446965005000783
+            ],
+            "rect": {
+              "rho": [
+                2.915145062497307,
+                2.232531702127731,
+                4.071576472915076
+              ],
+              "rhoDot": [
+                0.0051598270633172755,
+                -0.0021278564088870137,
+                0.000446965005000783
+              ]
+            },
+            "basis": {
+              "R": [
+                -0.48465180554287457,
+                0.4215980385728622,
+                0.7663991918416584
+              ],
+              "I": [
+                -0.7820286239136005,
+                -0.6013514093938912,
+                -0.16373061350822868
+              ],
+              "C": [
+                0.39184672866291986,
+                -0.6786984428238333,
+                0.6211477802783102
+              ],
+              "r": [
+                -3392.562638800119,
+                2951.1862700100332,
+                5364.794342891604
+              ],
+              "v": [
+                -5.901229670441493,
+                -4.537829781367583,
+                -1.235519934755103
+              ],
+              "omega": 0.0010780076128725066
+            },
+            "range": 5.482700384956608,
+            "rT": [
+              -3392.562638800119,
+              2951.1862700100332,
+              5364.794342891604
+            ],
+            "rC": [
+              -3394.1259388915237,
+              2948.309380752941,
+              5369.192024614722
+            ],
+            "chase": {
+              "r": [
+                -3394.1259388915237,
+                2948.309380752941,
+                5369.192024614722
+              ],
+              "v": [
+                -5.903182361685345,
+                -4.537582603581491,
+                -1.23329843464945
+              ],
+              "t": 600,
+              "props": null
+            },
+            "target": {
+              "r": [
+                -3392.562638800119,
+                2951.1862700100332,
+                5364.794342891604
+              ],
+              "v": [
+                -5.901229670441493,
+                -4.537829781367583,
+                -1.235519934755103
+              ],
+              "t": 600,
+              "props": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "settings": {
+    "switch": "wgs84",
+    "reload": "wgs84",
+    "shared": "otc",
+    "afterSharedReload": "wgs84"
+  },
+  "pilot": {
+    "sync": {
+      "readyBeforeDependent": true,
+      "energy": -24.94292
+    },
+    "delayed": {
+      "readyBeforeDependent": false,
+      "energy": -24.94292
+    }
+  },
+  "propagationModes": {
+    "otc": {
+      "kepler": {
+        "rect": {
+          "rho": [
+            2.9151450584608116,
+            2.232531706134803,
+            4.07157647609668
+          ],
+          "rhoDot": [
+            0.005159827051357613,
+            -0.002127856390867727,
+            0.00044696501580214075
+          ],
+          "rect": {
+            "rho": [
+              2.9151450584608116,
+              2.232531706134803,
+              4.07157647609668
+            ],
+            "rhoDot": [
+              0.005159827051357613,
+              -0.002127856390867727,
+              0.00044696501580214075
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.48465180440078404,
+              0.421598039451088,
+              0.7663991920807739
+            ],
+            "I": [
+              -0.7820286246213959,
+              -0.6013514087781808,
+              -0.16373061238896375
+            ],
+            "C": [
+              0.3918467286629198,
+              -0.6786984428238333,
+              0.6211477802783102
+            ],
+            "r": [
+              -3392.5626308054866,
+              2951.1862761576144,
+              5364.794344565415
+            ],
+            "v": [
+              -5.901229662458169,
+              -4.537829766475433,
+              -1.235519923519388
+            ],
+            "omega": 0.001078007610438473
+          },
+          "range": 5.482700386804802,
+          "rT": [
+            -3392.5626308054866,
+            2951.1862761576144,
+            5364.794344565415
+          ],
+          "rC": [
+            -3394.1259308950725,
+            2948.309386898186,
+            5369.192026289955
+          ],
+          "chase": {
+            "r": [
+              -3394.1259308950725,
+              2948.309386898186,
+              5369.192026289955
+            ],
+            "v": [
+              -5.903182353695246,
+              -4.537582588702153,
+              -1.2332984234146198
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.5626308054866,
+              2951.1862761576144,
+              5364.794344565415
+            ],
+            "v": [
+              -5.901229662458169,
+              -4.537829766475433,
+              -1.235519923519388
+            ],
+            "t": 600,
+            "props": null
+          }
+        },
+        "curv": {
+          "rho": [
+            2.9166845552272207,
+            2.2316022813066696,
+            4.069880911375212
+          ],
+          "rhoDot": [
+            0.005159407426466419,
+            -0.0021286146689638097,
+            0.00044378044224420746
+          ],
+          "rect": {
+            "rho": [
+              2.9151450584608116,
+              2.232531706134803,
+              4.07157647609668
+            ],
+            "rhoDot": [
+              0.005159827051357613,
+              -0.002127856390867727,
+              0.00044696501580214075
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.48465180440078404,
+              0.421598039451088,
+              0.7663991920807739
+            ],
+            "I": [
+              -0.7820286246213959,
+              -0.6013514087781808,
+              -0.16373061238896375
+            ],
+            "C": [
+              0.3918467286629198,
+              -0.6786984428238333,
+              0.6211477802783102
+            ],
+            "r": [
+              -3392.5626308054866,
+              2951.1862761576144,
+              5364.794344565415
+            ],
+            "v": [
+              -5.901229662458169,
+              -4.537829766475433,
+              -1.235519923519388
+            ],
+            "omega": 0.001078007610438473
+          },
+          "range": 5.482700386804802,
+          "rT": [
+            -3392.5626308054866,
+            2951.1862761576144,
+            5364.794344565415
+          ],
+          "rC": [
+            -3394.1259308950725,
+            2948.309386898186,
+            5369.192026289955
+          ],
+          "chase": {
+            "r": [
+              -3394.1259308950725,
+              2948.309386898186,
+              5369.192026289955
+            ],
+            "v": [
+              -5.903182353695246,
+              -4.537582588702153,
+              -1.2332984234146198
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.5626308054866,
+              2951.1862761576144,
+              5364.794344565415
+            ],
+            "v": [
+              -5.901229662458169,
+              -4.537829766475433,
+              -1.235519923519388
+            ],
+            "t": 600,
+            "props": null
+          }
+        }
+      },
+      "pd78-central": {
+        "rect": {
+          "rho": [
+            2.915145058449064,
+            2.23253170613407,
+            4.071576476093391
+          ],
+          "rhoDot": [
+            0.005159827051945519,
+            -0.002127856390425922,
+            0.00044696501579548917
+          ],
+          "rect": {
+            "rho": [
+              2.915145058449064,
+              2.23253170613407,
+              4.071576476093391
+            ],
+            "rhoDot": [
+              0.005159827051945519,
+              -0.002127856390425922,
+              0.00044696501579548917
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.48465180440078404,
+              0.4215980394510881,
+              0.7663991920807739
+            ],
+            "I": [
+              -0.7820286246213937,
+              -0.6013514087781849,
+              -0.16373061238895992
+            ],
+            "C": [
+              0.3918467286629245,
+              -0.6786984428238296,
+              0.6211477802783113
+            ],
+            "r": [
+              -3392.562630805455,
+              2951.1862761575876,
+              5364.794344565365
+            ],
+            "v": [
+              -5.9012296624678555,
+              -4.537829766466831,
+              -1.2355199235038048
+            ],
+            "omega": 0.0010780076104384617
+          },
+          "range": 5.482700386795814,
+          "rT": [
+            -3392.562630805455,
+            2951.1862761575876,
+            5364.794344565365
+          ],
+          "rC": [
+            -3394.1259308950357,
+            2948.309386898157,
+            5369.192026289894
+          ],
+          "chase": {
+            "r": [
+              -3394.1259308950357,
+              2948.309386898157,
+              5369.192026289894
+            ],
+            "v": [
+              -5.903182353705556,
+              -4.537582588693557,
+              -1.2332984233986597
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.562630805455,
+              2951.1862761575876,
+              5364.794344565365
+            ],
+            "v": [
+              -5.9012296624678555,
+              -4.537829766466831,
+              -1.2355199235038048
+            ],
+            "t": 600,
+            "props": null
+          }
+        },
+        "curv": {
+          "rho": [
+            2.9166845552153973,
+            2.2316022813059413,
+            4.069880911371931
+          ],
+          "rhoDot": [
+            0.0051594074270544564,
+            -0.0021286146685223764,
+            0.00044378044223722493
+          ],
+          "rect": {
+            "rho": [
+              2.915145058449064,
+              2.23253170613407,
+              4.071576476093391
+            ],
+            "rhoDot": [
+              0.005159827051945519,
+              -0.002127856390425922,
+              0.00044696501579548917
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.48465180440078404,
+              0.4215980394510881,
+              0.7663991920807739
+            ],
+            "I": [
+              -0.7820286246213937,
+              -0.6013514087781849,
+              -0.16373061238895992
+            ],
+            "C": [
+              0.3918467286629245,
+              -0.6786984428238296,
+              0.6211477802783113
+            ],
+            "r": [
+              -3392.562630805455,
+              2951.1862761575876,
+              5364.794344565365
+            ],
+            "v": [
+              -5.9012296624678555,
+              -4.537829766466831,
+              -1.2355199235038048
+            ],
+            "omega": 0.0010780076104384617
+          },
+          "range": 5.482700386795814,
+          "rT": [
+            -3392.562630805455,
+            2951.1862761575876,
+            5364.794344565365
+          ],
+          "rC": [
+            -3394.1259308950357,
+            2948.309386898157,
+            5369.192026289894
+          ],
+          "chase": {
+            "r": [
+              -3394.1259308950357,
+              2948.309386898157,
+              5369.192026289894
+            ],
+            "v": [
+              -5.903182353705556,
+              -4.537582588693557,
+              -1.2332984233986597
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.562630805455,
+              2951.1862761575876,
+              5364.794344565365
+            ],
+            "v": [
+              -5.9012296624678555,
+              -4.537829766466831,
+              -1.2355199235038048
+            ],
+            "t": 600,
+            "props": null
+          }
+        }
+      },
+      "rk4-central": {
+        "rect": {
+          "rho": [
+            2.915145058448264,
+            2.2325317061336007,
+            4.071576476086152
+          ],
+          "rhoDot": [
+            0.005159827051948771,
+            -0.002127856390515079,
+            0.00044696501576878885
+          ],
+          "rect": {
+            "rho": [
+              2.915145058448264,
+              2.2325317061336007,
+              4.071576476086152
+            ],
+            "rhoDot": [
+              0.005159827051948771,
+              -0.002127856390515079,
+              0.00044696501576878885
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.48465180440060845,
+              0.4215980394512225,
+              0.7663991920808111
+            ],
+            "I": [
+              -0.7820286246215032,
+              -0.6013514087780889,
+              -0.16373061238878947
+            ],
+            "C": [
+              0.3918467286629232,
+              -0.6786984428238313,
+              0.6211477802783103
+            ],
+            "r": [
+              -3392.562630803628,
+              2951.1862761580082,
+              5364.79434456468
+            ],
+            "v": [
+              -5.901229662465068,
+              -4.537829766466542,
+              -1.235519923505274
+            ],
+            "omega": 0.0010780076104383498
+          },
+          "range": 5.482700386789823,
+          "rT": [
+            -3392.562630803628,
+            2951.1862761580082,
+            5364.79434456468
+          ],
+          "rC": [
+            -3394.125930893211,
+            2948.309386898583,
+            5369.1920262892045
+          ],
+          "chase": {
+            "r": [
+              -3394.125930893211,
+              2948.309386898583,
+              5369.1920262892045
+            ],
+            "v": [
+              -5.90318235370271,
+              -4.537582588693193,
+              -1.2332984234001274
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.562630803628,
+              2951.1862761580082,
+              5364.79434456468
+            ],
+            "v": [
+              -5.901229662465068,
+              -4.537829766466542,
+              -1.235519923505274
+            ],
+            "t": 600,
+            "props": null
+          }
+        },
+        "curv": {
+          "rho": [
+            2.9166845552153973,
+            2.2316022813054714,
+            4.069880911364695
+          ],
+          "rhoDot": [
+            0.0051594074270576665,
+            -0.002128614668611497,
+            0.0004437804422105376
+          ],
+          "rect": {
+            "rho": [
+              2.915145058448264,
+              2.2325317061336007,
+              4.071576476086152
+            ],
+            "rhoDot": [
+              0.005159827051948771,
+              -0.002127856390515079,
+              0.00044696501576878885
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.48465180440060845,
+              0.4215980394512225,
+              0.7663991920808111
+            ],
+            "I": [
+              -0.7820286246215032,
+              -0.6013514087780889,
+              -0.16373061238878947
+            ],
+            "C": [
+              0.3918467286629232,
+              -0.6786984428238313,
+              0.6211477802783103
+            ],
+            "r": [
+              -3392.562630803628,
+              2951.1862761580082,
+              5364.79434456468
+            ],
+            "v": [
+              -5.901229662465068,
+              -4.537829766466542,
+              -1.235519923505274
+            ],
+            "omega": 0.0010780076104383498
+          },
+          "range": 5.482700386789823,
+          "rT": [
+            -3392.562630803628,
+            2951.1862761580082,
+            5364.79434456468
+          ],
+          "rC": [
+            -3394.125930893211,
+            2948.309386898583,
+            5369.1920262892045
+          ],
+          "chase": {
+            "r": [
+              -3394.125930893211,
+              2948.309386898583,
+              5369.1920262892045
+            ],
+            "v": [
+              -5.90318235370271,
+              -4.537582588693193,
+              -1.2332984234001274
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.562630803628,
+              2951.1862761580082,
+              5364.79434456468
+            ],
+            "v": [
+              -5.901229662465068,
+              -4.537829766466542,
+              -1.235519923505274
+            ],
+            "t": 600,
+            "props": null
+          }
+        }
+      },
+      "pd78-j2": {
+        "rect": {
+          "rho": [
+            2.9185791800670904,
+            2.2312496374096122,
+            4.075033269585107
+          ],
+          "rhoDot": [
+            0.005169809173529272,
+            -0.002132894703048118,
+            0.00045912278040339285
+          ],
+          "rect": {
+            "rho": [
+              2.9185791800670904,
+              2.2312496374096122,
+              4.075033269585107
+            ],
+            "rhoDot": [
+              0.005169809173529272,
+              -0.002132894703048118,
+              0.00045912278040339285
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.48464341421396323,
+              0.42185513177614464,
+              0.7662630154543311
+            ],
+            "I": [
+              -0.7823987260544245,
+              -0.6007677125820059,
+              -0.16410481098187754
+            ],
+            "C": [
+              0.3911176223688295,
+              -0.6790555229972847,
+              0.6212170330564333
+            ],
+            "r": [
+              -3393.0409028115773,
+              2953.453353944672,
+              5364.690156710638
+            ],
+            "v": [
+              -5.904202495704352,
+              -4.530659505741517,
+              -1.2352071454232365
+            ],
+            "omega": 0.001077546275953385,
+            "omegaR": -0.0000013831782915177085
+          },
+          "range": 5.486572292696698,
+          "rT": [
+            -3393.0409028115773,
+            2953.453353944672,
+            5364.690156710638
+          ],
+          "rC": [
+            -3394.6072825404035,
+            2950.576934960303,
+            5369.091877271336
+          ],
+          "chase": {
+            "r": [
+              -3394.6072825404035,
+              2950.576934960303,
+              5369.091877271336
+            ],
+            "v": [
+              -5.906160634691005,
+              -4.530413893807501,
+              -1.2329717215770089
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3393.0409028115773,
+              2953.453353944672,
+              5364.690156710638
+            ],
+            "v": [
+              -5.904202495704352,
+              -4.530659505741517,
+              -1.2352071454232365
+            ],
+            "t": 600,
+            "props": null
+          }
+        },
+        "curv": {
+          "rho": [
+            2.9201200343431992,
+            2.2303197998273614,
+            4.073334536164858
+          ],
+          "rhoDot": [
+            0.0051693948860343664,
+            -0.0021336514660866717,
+            0.0004559259607773951
+          ],
+          "rect": {
+            "rho": [
+              2.9185791800670904,
+              2.2312496374096122,
+              4.075033269585107
+            ],
+            "rhoDot": [
+              0.005169809173529272,
+              -0.002132894703048118,
+              0.00045912278040339285
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.48464341421396323,
+              0.42185513177614464,
+              0.7662630154543311
+            ],
+            "I": [
+              -0.7823987260544245,
+              -0.6007677125820059,
+              -0.16410481098187754
+            ],
+            "C": [
+              0.3911176223688295,
+              -0.6790555229972847,
+              0.6212170330564333
+            ],
+            "r": [
+              -3393.0409028115773,
+              2953.453353944672,
+              5364.690156710638
+            ],
+            "v": [
+              -5.904202495704352,
+              -4.530659505741517,
+              -1.2352071454232365
+            ],
+            "omega": 0.001077546275953385,
+            "omegaR": -0.0000013831782915177085
+          },
+          "range": 5.486572292696698,
+          "rT": [
+            -3393.0409028115773,
+            2953.453353944672,
+            5364.690156710638
+          ],
+          "rC": [
+            -3394.6072825404035,
+            2950.576934960303,
+            5369.091877271336
+          ],
+          "chase": {
+            "r": [
+              -3394.6072825404035,
+              2950.576934960303,
+              5369.091877271336
+            ],
+            "v": [
+              -5.906160634691005,
+              -4.530413893807501,
+              -1.2329717215770089
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3393.0409028115773,
+              2953.453353944672,
+              5364.690156710638
+            ],
+            "v": [
+              -5.904202495704352,
+              -4.530659505741517,
+              -1.2352071454232365
+            ],
+            "t": 600,
+            "props": null
+          }
+        }
+      }
+    },
+    "wgs84": {
+      "kepler": {
+        "rect": {
+          "rho": [
+            2.915145062497307,
+            2.232531702127731,
+            4.071576472915076
+          ],
+          "rhoDot": [
+            0.0051598270633172755,
+            -0.0021278564088870137,
+            0.000446965005000783
+          ],
+          "rect": {
+            "rho": [
+              2.915145062497307,
+              2.232531702127731,
+              4.071576472915076
+            ],
+            "rhoDot": [
+              0.0051598270633172755,
+              -0.0021278564088870137,
+              0.000446965005000783
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.48465180554287457,
+              0.4215980385728622,
+              0.7663991918416584
+            ],
+            "I": [
+              -0.7820286239136005,
+              -0.6013514093938912,
+              -0.16373061350822868
+            ],
+            "C": [
+              0.39184672866291986,
+              -0.6786984428238333,
+              0.6211477802783102
+            ],
+            "r": [
+              -3392.562638800119,
+              2951.1862700100332,
+              5364.794342891604
+            ],
+            "v": [
+              -5.901229670441493,
+              -4.537829781367583,
+              -1.235519934755103
+            ],
+            "omega": 0.0010780076128725066
+          },
+          "range": 5.482700384956608,
+          "rT": [
+            -3392.562638800119,
+            2951.1862700100332,
+            5364.794342891604
+          ],
+          "rC": [
+            -3394.1259388915237,
+            2948.309380752941,
+            5369.192024614722
+          ],
+          "chase": {
+            "r": [
+              -3394.1259388915237,
+              2948.309380752941,
+              5369.192024614722
+            ],
+            "v": [
+              -5.903182361685345,
+              -4.537582603581491,
+              -1.23329843464945
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.562638800119,
+              2951.1862700100332,
+              5364.794342891604
+            ],
+            "v": [
+              -5.901229670441493,
+              -4.537829781367583,
+              -1.235519934755103
+            ],
+            "t": 600,
+            "props": null
+          }
+        },
+        "curv": {
+          "rho": [
+            2.9166845592608297,
+            2.2316022772999795,
+            4.069880908192588
+          ],
+          "rhoDot": [
+            0.005159407438415071,
+            -0.002128614686975226,
+            0.00044378043144249155
+          ],
+          "rect": {
+            "rho": [
+              2.915145062497307,
+              2.232531702127731,
+              4.071576472915076
+            ],
+            "rhoDot": [
+              0.0051598270633172755,
+              -0.0021278564088870137,
+              0.000446965005000783
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.48465180554287457,
+              0.4215980385728622,
+              0.7663991918416584
+            ],
+            "I": [
+              -0.7820286239136005,
+              -0.6013514093938912,
+              -0.16373061350822868
+            ],
+            "C": [
+              0.39184672866291986,
+              -0.6786984428238333,
+              0.6211477802783102
+            ],
+            "r": [
+              -3392.562638800119,
+              2951.1862700100332,
+              5364.794342891604
+            ],
+            "v": [
+              -5.901229670441493,
+              -4.537829781367583,
+              -1.235519934755103
+            ],
+            "omega": 0.0010780076128725066
+          },
+          "range": 5.482700384956608,
+          "rT": [
+            -3392.562638800119,
+            2951.1862700100332,
+            5364.794342891604
+          ],
+          "rC": [
+            -3394.1259388915237,
+            2948.309380752941,
+            5369.192024614722
+          ],
+          "chase": {
+            "r": [
+              -3394.1259388915237,
+              2948.309380752941,
+              5369.192024614722
+            ],
+            "v": [
+              -5.903182361685345,
+              -4.537582603581491,
+              -1.23329843464945
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.562638800119,
+              2951.1862700100332,
+              5364.794342891604
+            ],
+            "v": [
+              -5.901229670441493,
+              -4.537829781367583,
+              -1.235519934755103
+            ],
+            "t": 600,
+            "props": null
+          }
+        }
+      },
+      "pd78-central": {
+        "rect": {
+          "rho": [
+            2.91514506249004,
+            2.232531702123653,
+            4.0715764729141775
+          ],
+          "rhoDot": [
+            0.005159827063889809,
+            -0.002127856408481894,
+            0.0004469650050202798
+          ],
+          "rect": {
+            "rho": [
+              2.91514506249004,
+              2.232531702123653,
+              4.0715764729141775
+            ],
+            "rhoDot": [
+              0.005159827063889809,
+              -0.002127856408481894,
+              0.0004469650050202798
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.4846518055428745,
+              0.42159803857286215,
+              0.7663991918416586
+            ],
+            "I": [
+              -0.7820286239136001,
+              -0.6013514093938923,
+              -0.16373061350822765
+            ],
+            "C": [
+              0.39184672866292114,
+              -0.6786984428238324,
+              0.6211477802783104
+            ],
+            "r": [
+              -3392.5626388000865,
+              2951.1862700100046,
+              5364.794342891554
+            ],
+            "v": [
+              -5.901229670451201,
+              -4.537829781358959,
+              -1.2355199347395376
+            ],
+            "omega": 0.0010780076128724964
+          },
+          "range": 5.482700384950417,
+          "rT": [
+            -3392.5626388000865,
+            2951.1862700100046,
+            5364.794342891554
+          ],
+          "rC": [
+            -3394.1259388914846,
+            2948.309380752912,
+            5369.1920246146665
+          ],
+          "chase": {
+            "r": [
+              -3394.1259388914846,
+              2948.309380752912,
+              5369.1920246146665
+            ],
+            "v": [
+              -5.903182361695635,
+              -4.537582603572876,
+              -1.2332984346334954
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.5626388000865,
+              2951.1862700100046,
+              5364.794342891554
+            ],
+            "v": [
+              -5.901229670451201,
+              -4.537829781358959,
+              -1.2355199347395376
+            ],
+            "t": 600,
+            "props": null
+          }
+        },
+        "curv": {
+          "rho": [
+            2.9166845592535537,
+            2.2316022772959054,
+            4.069880908191695
+          ],
+          "rhoDot": [
+            0.005159407438987742,
+            -0.002128614686570454,
+            0.00044378043146165325
+          ],
+          "rect": {
+            "rho": [
+              2.91514506249004,
+              2.232531702123653,
+              4.0715764729141775
+            ],
+            "rhoDot": [
+              0.005159827063889809,
+              -0.002127856408481894,
+              0.0004469650050202798
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.4846518055428745,
+              0.42159803857286215,
+              0.7663991918416586
+            ],
+            "I": [
+              -0.7820286239136001,
+              -0.6013514093938923,
+              -0.16373061350822765
+            ],
+            "C": [
+              0.39184672866292114,
+              -0.6786984428238324,
+              0.6211477802783104
+            ],
+            "r": [
+              -3392.5626388000865,
+              2951.1862700100046,
+              5364.794342891554
+            ],
+            "v": [
+              -5.901229670451201,
+              -4.537829781358959,
+              -1.2355199347395376
+            ],
+            "omega": 0.0010780076128724964
+          },
+          "range": 5.482700384950417,
+          "rT": [
+            -3392.5626388000865,
+            2951.1862700100046,
+            5364.794342891554
+          ],
+          "rC": [
+            -3394.1259388914846,
+            2948.309380752912,
+            5369.1920246146665
+          ],
+          "chase": {
+            "r": [
+              -3394.1259388914846,
+              2948.309380752912,
+              5369.1920246146665
+            ],
+            "v": [
+              -5.903182361695635,
+              -4.537582603572876,
+              -1.2332984346334954
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.5626388000865,
+              2951.1862700100046,
+              5364.794342891554
+            ],
+            "v": [
+              -5.901229670451201,
+              -4.537829781358959,
+              -1.2355199347395376
+            ],
+            "t": 600,
+            "props": null
+          }
+        }
+      },
+      "rk4-central": {
+        "rect": {
+          "rho": [
+            2.9151450624857893,
+            2.2325317021292763,
+            4.071576472905445
+          ],
+          "rhoDot": [
+            0.005159827063830752,
+            -0.00212785640857009,
+            0.0004469650049323151
+          ],
+          "rect": {
+            "rho": [
+              2.9151450624857893,
+              2.2325317021292763,
+              4.071576472905445
+            ],
+            "rhoDot": [
+              0.005159827063830752,
+              -0.00212785640857009,
+              0.0004469650049323151
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.4846518055426987,
+              0.4215980385729969,
+              0.7663991918416955
+            ],
+            "I": [
+              -0.7820286239137056,
+              -0.601351409393803,
+              -0.16373061350805052
+            ],
+            "C": [
+              0.39184672866292775,
+              -0.6786984428238277,
+              0.6211477802783114
+            ],
+            "r": [
+              -3392.56263879826,
+              2951.1862700104293,
+              5364.794342890871
+            ],
+            "v": [
+              -5.901229670448382,
+              -4.537829781358685,
+              -1.2355199347409167
+            ],
+            "omega": 0.0010780076128723798
+          },
+          "range": 5.4827003849439615,
+          "rT": [
+            -3392.56263879826,
+            2951.1862700104293,
+            5364.794342890871
+          ],
+          "rC": [
+            -3394.1259388896638,
+            2948.3093807533382,
+            5369.192024613974
+          ],
+          "chase": {
+            "r": [
+              -3394.1259388896638,
+              2948.3093807533382,
+              5369.192024613974
+            ],
+            "v": [
+              -5.903182361692746,
+              -4.537582603572512,
+              -1.2332984346349634
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.56263879826,
+              2951.1862700104293,
+              5364.794342890871
+            ],
+            "v": [
+              -5.901229670448382,
+              -4.537829781358685,
+              -1.2355199347409167
+            ],
+            "t": 600,
+            "props": null
+          }
+        },
+        "curv": {
+          "rho": [
+            2.9166845592490063,
+            2.231602277301528,
+            4.069880908182968
+          ],
+          "rhoDot": [
+            0.005159407438928605,
+            -0.0021286146866586002,
+            0.00044378043137376474
+          ],
+          "rect": {
+            "rho": [
+              2.9151450624857893,
+              2.2325317021292763,
+              4.071576472905445
+            ],
+            "rhoDot": [
+              0.005159827063830752,
+              -0.00212785640857009,
+              0.0004469650049323151
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.4846518055426987,
+              0.4215980385729969,
+              0.7663991918416955
+            ],
+            "I": [
+              -0.7820286239137056,
+              -0.601351409393803,
+              -0.16373061350805052
+            ],
+            "C": [
+              0.39184672866292775,
+              -0.6786984428238277,
+              0.6211477802783114
+            ],
+            "r": [
+              -3392.56263879826,
+              2951.1862700104293,
+              5364.794342890871
+            ],
+            "v": [
+              -5.901229670448382,
+              -4.537829781358685,
+              -1.2355199347409167
+            ],
+            "omega": 0.0010780076128723798
+          },
+          "range": 5.4827003849439615,
+          "rT": [
+            -3392.56263879826,
+            2951.1862700104293,
+            5364.794342890871
+          ],
+          "rC": [
+            -3394.1259388896638,
+            2948.3093807533382,
+            5369.192024613974
+          ],
+          "chase": {
+            "r": [
+              -3394.1259388896638,
+              2948.3093807533382,
+              5369.192024613974
+            ],
+            "v": [
+              -5.903182361692746,
+              -4.537582603572512,
+              -1.2332984346349634
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3392.56263879826,
+              2951.1862700104293,
+              5364.794342890871
+            ],
+            "v": [
+              -5.901229670448382,
+              -4.537829781358685,
+              -1.2355199347409167
+            ],
+            "t": 600,
+            "props": null
+          }
+        }
+      },
+      "pd78-j2": {
+        "rect": {
+          "rho": [
+            2.9185791735869953,
+            2.231249637338413,
+            4.075033255815535
+          ],
+          "rhoDot": [
+            0.005169809154945653,
+            -0.0021328947055477034,
+            0.0004591227324132718
+          ],
+          "rect": {
+            "rho": [
+              2.9185791735869953,
+              2.231249637338413,
+              4.075033255815535
+            ],
+            "rhoDot": [
+              0.005169809154945653,
+              -0.0021328947055477034,
+              0.0004591227324132718
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.4846434153818904,
+              0.4218551301109635,
+              0.7662630156323862
+            ],
+            "I": [
+              -0.7823987242137755,
+              -0.6007677149868402,
+              -0.16410481095369134
+            ],
+            "C": [
+              0.3911176246036896,
+              -0.6790555219041757,
+              0.6212170328442506
+            ],
+            "r": [
+              -3393.0409093442922,
+              2953.4533408554885,
+              5364.690155357806
+            ],
+            "v": [
+              -5.90420249459967,
+              -4.530659542590231,
+              -1.2352071576072277
+            ],
+            "omega": 0.0010775462797986567,
+            "omegaR": -0.000001383174054364696
+          },
+          "range": 5.486572278993608,
+          "rT": [
+            -3393.0409093442922,
+            2953.4533408554885,
+            5364.690155357806
+          ],
+          "rC": [
+            -3394.6072890655023,
+            2950.5769218720075,
+            5369.0918759047145
+          ],
+          "chase": {
+            "r": [
+              -3394.6072890655023,
+              2950.5769218720075,
+              5369.0918759047145
+            ],
+            "v": [
+              -5.906160633576444,
+              -4.530413930638689,
+              -1.2329717338027193
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3393.0409093442922,
+              2953.4533408554885,
+              5364.690155357806
+            ],
+            "v": [
+              -5.90420249459967,
+              -4.530659542590231,
+              -1.2352071576072277
+            ],
+            "t": 600,
+            "props": null
+          }
+        },
+        "curv": {
+          "rho": [
+            2.9201200278557735,
+            2.230319799757805,
+            4.073334522403975
+          ],
+          "rhoDot": [
+            0.005169394867423424,
+            -0.0021336514685830732,
+            0.0004559259128244078
+          ],
+          "rect": {
+            "rho": [
+              2.9185791735869953,
+              2.231249637338413,
+              4.075033255815535
+            ],
+            "rhoDot": [
+              0.005169809154945653,
+              -0.0021328947055477034,
+              0.0004591227324132718
+            ]
+          },
+          "basis": {
+            "R": [
+              -0.4846434153818904,
+              0.4218551301109635,
+              0.7662630156323862
+            ],
+            "I": [
+              -0.7823987242137755,
+              -0.6007677149868402,
+              -0.16410481095369134
+            ],
+            "C": [
+              0.3911176246036896,
+              -0.6790555219041757,
+              0.6212170328442506
+            ],
+            "r": [
+              -3393.0409093442922,
+              2953.4533408554885,
+              5364.690155357806
+            ],
+            "v": [
+              -5.90420249459967,
+              -4.530659542590231,
+              -1.2352071576072277
+            ],
+            "omega": 0.0010775462797986567,
+            "omegaR": -0.000001383174054364696
+          },
+          "range": 5.486572278993608,
+          "rT": [
+            -3393.0409093442922,
+            2953.4533408554885,
+            5364.690155357806
+          ],
+          "rC": [
+            -3394.6072890655023,
+            2950.5769218720075,
+            5369.0918759047145
+          ],
+          "chase": {
+            "r": [
+              -3394.6072890655023,
+              2950.5769218720075,
+              5369.0918759047145
+            ],
+            "v": [
+              -5.906160633576444,
+              -4.530413930638689,
+              -1.2329717338027193
+            ],
+            "t": 600,
+            "props": null
+          },
+          "target": {
+            "r": [
+              -3393.0409093442922,
+              2953.4533408554885,
+              5364.690155357806
+            ],
+            "v": [
+              -5.90420249459967,
+              -4.530659542590231,
+              -1.2352071576072277
+            ],
+            "t": 600,
+            "props": null
+          }
+        }
+      }
+    }
+  }
+}

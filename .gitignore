@@ -1,0 +1,63 @@
+# Local Claude Code settings (never commit)
+.claude/
+
+# Markdown stays local unless it is public documentation. Every .md file is ignored, then the
+# public ones are named here. Plans, notes and working instructions are never committed: do not
+# add them below, and do not use "git add -f" on a .md file. tests/public-markdown.test.js checks it.
+*.md
+!/README.md
+!/ARCHITECTURE.md
+!/CHANGELOG.md
+!/MATHEMATICS.md
+!/docs/DEPLOYMENT.md
+!/docs/EDUCATIONAL_MATHEMATICS.md
+!/docs/KNOWN_LIMITATIONS.md
+!/docs/SCIENTIFIC_ACCEPTANCE.md
+!/docs/VERIFICATION.md
+!/docs/mathematics/README.md
+!/docs/mathematics/chapter-[0-9][0-9].md
+!/app/README.md
+!/math/**/README.md
+!/math/**/*.README.md
+!/math/SETTINGS-EFFECTS.md
+!/tools/**/README.md
+
+# Microsoft Word documents and lock files
+*.doc
+*.docx
+*.docm
+*.dotx
+*.dotm
+~$*.doc*
+
+# PDF files
+*.pdf
+
+# PowerPoint presentations and lock files
+*.ppt
+*.pptx
+*.pptm
+*.potx
+*.potm
+*.pps
+*.ppsx
+~$*.ppt*
+
+
+# Server: private files, local data, generated deploy files, and packages (never commit)
+_server/secrets/
+_server/data/
+_server/deploy/out/
+node_modules/
+
+# Third-party assets in vendor/three/, vendor/fonts/ and vendor/katex/ are committed.
+# Temporary fetch directories only.
+/vendor/*-*/
+/vendor-*/
+
+# Temporary repository update patches
+/*.patch
+
+# Local browser acceptance screenshots and logs
+/browser-acceptance-output/
+__pycache__/
